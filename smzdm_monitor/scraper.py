@@ -440,6 +440,7 @@ class SmzdmScraper:
         self.timeout = timeout
         self.delay_seconds = delay_seconds
         self.max_retries = max_retries
+        self.last_expired_ids: set[str] = set()
 
     def _get(
         self,
@@ -542,6 +543,15 @@ class SmzdmScraper:
         source_name = "search_api" if keyword else f"wxapp_{order}"
         deals: List[Deal] = []
         for r in rows:
+            # Track expired/sold-out IDs observed in live feeds so morning digest can drop them without WAF
+            aid = _extract_article_id(r, str(r.get("article_url") or ""))
+            if aid:
+                for out_key in ("article_is_sold_out", "article_is_timeout", "is_out", "is_timeout"):
+                    val = r.get(out_key)
+                    sval = str(val).strip().lower() if val is not None else ""
+                    if sval and sval not in ("0", "false", "none", "null"):
+                        self.last_expired_ids.add(aid)
+                        break
             d = parse_json_item(r, source=source_name, now_iso=now_iso)
             if d:
                 if category_name and d.category == "其他":
@@ -735,6 +745,8 @@ class SmzdmScraper:
                 # Fail-open on transient blocks/errors so valid deals aren't falsely dropped
                 return True, f"check_skipped_status_{resp.status_code}"
             body = resp.text
+            if "captcha" in body[:500].lower() or "x-waf" in str(resp.headers).lower():
+                return True, "waf_rate_limited"
             for pat in EXPIRED_PATTERNS:
                 if re.search(pat, body, flags=re.IGNORECASE):
                     return False, "expired_or_sold_out"
@@ -747,14 +759,24 @@ class SmzdmScraper:
         """Verify top buffered deals before morning digest; returns (valid_deals, expired_count)."""
         valid: List[Deal] = []
         expired_count = 0
+        waf_blocked = False
         for idx, deal in enumerate(deals):
-            if idx >= max_checks:
+            # Fast-path: drop immediately if already observed as expired/sold-out in today's wxapp feed
+            if deal.article_id in self.last_expired_ids:
+                expired_count += 1
+                logger.info("早报校验剔除已失效商品(API标记): [%s] %s", deal.article_id, deal.title)
+                continue
+            if waf_blocked or idx >= max_checks:
                 valid.append(deal)
                 continue
             if idx > 0 and self.delay_seconds > 0:
                 time.sleep(min(self.delay_seconds, 0.4))
             ok, reason = self.check_deal_available(deal)
-            if ok:
+            if reason == "waf_rate_limited":
+                waf_blocked = True
+                logger.info("详情页触发频控，跳过剩余网页复查（仍保留 API 失效过滤结果）")
+                valid.append(deal)
+            elif ok:
                 valid.append(deal)
             else:
                 expired_count += 1
@@ -777,8 +799,19 @@ class SmzdmScraper:
             existing.collections = incoming.collections
         if not existing.image_url and incoming.image_url:
             existing.image_url = incoming.image_url
+        if not existing.pub_date_text and incoming.pub_date_text:
+            existing.pub_date_text = incoming.pub_date_text
+        if incoming.pub_timestamp > existing.pub_timestamp:
+            existing.pub_timestamp = incoming.pub_timestamp
         if existing.category == "其他" and incoming.category != "其他":
             existing.category = incoming.category
+        existing.is_super_deal = existing.is_super_deal or incoming.is_super_deal
+        existing.is_price_drop = existing.is_price_drop or incoming.is_price_drop
+        if existing.previous_price is None:
+            existing.previous_price = incoming.previous_price
+        for rule in incoming.matched_rules:
+            if rule not in existing.matched_rules:
+                existing.matched_rules.append(rule)
         for tag in incoming.official_tags:
             if tag not in existing.official_tags:
                 existing.official_tags.append(tag)

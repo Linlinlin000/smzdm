@@ -107,9 +107,9 @@ class TestProcessor(unittest.TestCase):
             )
             deals = [
                 _make_deal("1", "普通好价键盘", 199.0, mall="京东", worthy=15, unworthy=3),  # fails strict 88%/30
-                _make_deal("2", "大促神价键盘", 199.0, mall="京东", worthy=60, unworthy=3),  # passes strict
-                _make_deal("3", "大促神价键盘 拼多多", 189.0, mall="拼多多百亿补贴", worthy=90, unworthy=2),  # wrong platform
-                _make_deal("4", "二手大促神价键盘", 149.0, mall="京东", worthy=90, unworthy=2),  # blocked
+                _make_deal("2", "大促神价键盘", 199.0, mall="京东", worthy=160, unworthy=5),  # passes strict + super deal
+                _make_deal("3", "大促神价键盘 拼多多", 189.0, mall="拼多多百亿补贴", worthy=190, unworthy=2),  # wrong platform
+                _make_deal("4", "二手大促神价键盘", 149.0, mall="京东", worthy=190, unworthy=2),  # blocked
             ]
             res = process_deals(deals, cfg, state)
             self.assertEqual([d.article_id for d in res.digest_deals], ["2"])
@@ -153,6 +153,13 @@ class TestProcessor(unittest.TestCase):
         self.assertIn("⚠️ 限地区", tags)
         self.assertIn("⚠️ 需领券", tags)
         self.assertEqual(parse_price_value("到手价 549.5元包邮"), 549.5)
+
+    def test_virtual_coupons_routed_to_recharge_category(self) -> None:
+        from smzdm_monitor.categories import classify_category
+
+        self.assertEqual(classify_category("食品生鲜", "每日可领：京东外卖 百亿餐补40-20"), "生活充值")
+        self.assertEqual(classify_category("日用百货", "京东超市 概率弹窗领0.3元超市卡"), "生活充值")
+        self.assertEqual(classify_category("食品生鲜", "京觅 德昌奶油草莓2.4斤"), "食品生鲜")
 
 
 if __name__ == "__main__":

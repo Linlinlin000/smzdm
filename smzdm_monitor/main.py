@@ -213,6 +213,18 @@ def run_monitor(
             now_ts=now_ts,
         )
         buffered = list(state.night_buffer)
+        # Re-apply block words and 24h freshness in case user updated Issue #1 overnight
+        if buffered:
+            filtered_buf: List[Deal] = []
+            for d in buffered:
+                full_text = f"{d.title} {d.mall} {d.snippet}".lower()
+                if any(bw in full_text for bw in config.block_words):
+                    continue
+                if d.pub_timestamp > 0 and (now_ts - d.pub_timestamp) > 30 * 3600:
+                    continue
+                filtered_buf.append(d)
+            buffered = filtered_buf
+
         expired_count = 0
         if buffered:
             buffered, expired_count = scraper.filter_available_deals(buffered, max_checks=25)

@@ -151,8 +151,19 @@ def normalize_mall(mall: str) -> str:
     return raw
 
 
+VIRTUAL_COUPON_TITLE_MARKERS = [
+    "外卖红包", "百亿餐补", "外卖福利", "超市卡", "立减金", "概率弹窗领",
+    "话费充值", "流量包", "视频会员", "大会员", "代金券", "满减券天天领",
+]
+
+
 def classify_category(raw_category: str, title: str = "", snippet: str = "") -> str:
     """Map raw SMZDM category and title text to a supported top-level category."""
+    title_lower = (title or "").lower()
+    # 0. Route recurring digital coupons / food-delivery red packets to 生活充值
+    if any(marker in title_lower for marker in VIRTUAL_COUPON_TITLE_MARKERS):
+        return "生活充值"
+
     raw = (raw_category or "").strip()
     raw_lower = raw.lower()
 

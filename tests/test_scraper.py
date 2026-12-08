@@ -142,6 +142,23 @@ class TestScraper(unittest.TestCase):
         self.assertEqual(expired, 1)
         self.assertEqual([d.article_id for d in valid], ["1", "3"])
 
+    def test_morning_availability_uses_api_expired_ids_and_short_circuits_on_waf(self) -> None:
+        session = MagicMock()
+        resp_waf = MagicMock(status_code=200, text="<script>var seqid='xxx__captcha'</script>", headers={"X-WAF-UUID": "1"})
+        session.get.return_value = resp_waf
+
+        scraper = SmzdmScraper(session=session, delay_seconds=0)
+        scraper.last_expired_ids.add("10")
+        d1 = Deal("10", "夜间售罄商品", "¥10", 10.0, "京东", "京东", "日用百货", "", "https://www.smzdm.com/p/10/")
+        d2 = Deal("20", "在售商品A", "¥20", 20.0, "京东", "京东", "日用百货", "", "https://www.smzdm.com/p/20/")
+        d3 = Deal("30", "在售商品B", "¥30", 30.0, "京东", "京东", "日用百货", "", "https://www.smzdm.com/p/30/")
+
+        valid, expired = scraper.filter_available_deals([d1, d2, d3])
+        self.assertEqual(expired, 1)
+        self.assertEqual([d.article_id for d in valid], ["20", "30"])
+        # Stopped hitting detail pages immediately after first WAF response
+        self.assertEqual(session.get.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

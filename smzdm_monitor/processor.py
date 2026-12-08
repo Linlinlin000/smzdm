@@ -71,11 +71,11 @@ def match_keyword_rule(deal: Deal, rule: KeywordRule) -> bool:
 
 
 def is_super_deal(deal: Deal) -> bool:
-    """Determine if a deal qualifies as a site-wide super deal."""
-    if deal.worthy_rate >= 90.0 and deal.worthy >= 50:
+    """Determine if a deal qualifies as a rare site-wide super deal worthy of a standalone alert."""
+    if deal.worthy_rate >= 92.0 and deal.worthy >= 150:
         return True
     has_super_tag = any(tag in OFFICIAL_SUPER_MARKERS for tag in deal.official_tags)
-    if has_super_tag and deal.worthy >= 30:
+    if has_super_tag and deal.worthy >= 60:
         return True
     return False
 
