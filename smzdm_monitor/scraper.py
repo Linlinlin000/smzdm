@@ -247,9 +247,20 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
         item.get("article_collection") if "article_collection" in item else item.get("collection")
     )
 
-    pub_ts = _to_int(item.get("timesort") or item.get("article_timesort") or item.get("pubdate_ts"))
+    pub_ts = _to_int(
+        item.get("publish_date_lt")
+        or item.get("timesort")
+        or item.get("article_timesort")
+        or item.get("pubdate_ts")
+    )
     if pub_ts > 10**11:  # milliseconds or SMZDM timesort with extra digits
         pub_ts = int(str(pub_ts)[:10])
+
+    pub_date_text = _strip_html_tags(
+        str(item.get("article_format_date") or item.get("article_display_date") or item.get("article_date") or "")
+    )
+    if not pub_date_text and pub_ts > 0:
+        pub_date_text = datetime.fromtimestamp(pub_ts, tz=CST).strftime("%m-%d %H:%M")
 
     image_url = _normalize_image_url(
         str(
@@ -282,6 +293,7 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
         comments=comments,
         collections=collections,
         pub_timestamp=pub_ts,
+        pub_date_text=pub_date_text,
         snippet=snippet,
         official_tags=official_tags,
         threshold_tags=threshold_tags,
@@ -684,11 +696,10 @@ class SmzdmScraper:
                 time.sleep(self.delay_seconds)
             fetched = False
             try:
-                batch = self.fetch_wxapp_list(keyword=query, limit=20)
-                if batch:
-                    fetched = True
-                    for d in batch:
-                        self._merge_raw_deal(collected, d)
+                batch = self.fetch_wxapp_list(keyword=query, order="time", day="1", limit=20)
+                fetched = True
+                for d in batch:
+                    self._merge_raw_deal(collected, d)
             except Exception as exc:
                 logger.warning("关键词 API 搜索「%s」失败，尝试网页降级: %s", query, exc)
                 errors.append(f"search_api({query}): {exc}")

@@ -80,6 +80,8 @@ def _render_deal_card(deal: Deal, index: Optional[int] = None) -> str:
         meta_parts.append(f"💬 {deal.comments}评")
     if deal.collections:
         meta_parts.append(f"⭐ {deal.collections}藏")
+    if deal.pub_date_text:
+        meta_parts.append(f"🕒 {deal.pub_date_text}")
     meta_text = " · ".join(meta_parts) if meta_parts else "最新好价"
 
     link_html = (

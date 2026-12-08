@@ -99,6 +99,7 @@ class Deal:
     comments: int = 0
     collections: int = 0
     pub_timestamp: int = 0
+    pub_date_text: str = ""
     snippet: str = ""
     official_tags: List[str] = field(default_factory=list)
     threshold_tags: List[str] = field(default_factory=list)
@@ -135,6 +136,7 @@ class Deal:
             "comments": self.comments,
             "collections": self.collections,
             "pub_timestamp": self.pub_timestamp,
+            "pub_date_text": self.pub_date_text,
             "snippet": self.snippet,
             "official_tags": list(self.official_tags),
             "threshold_tags": list(self.threshold_tags),
@@ -166,6 +168,7 @@ class Deal:
             comments=int(data.get("comments", 0) or 0),
             collections=int(data.get("collections", 0) or 0),
             pub_timestamp=int(data.get("pub_timestamp", 0) or 0),
+            pub_date_text=str(data.get("pub_date_text", "")),
             snippet=str(data.get("snippet", "")),
             official_tags=list(data.get("official_tags", []) or []),
             threshold_tags=list(data.get("threshold_tags", []) or []),

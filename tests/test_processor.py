@@ -128,6 +128,23 @@ class TestProcessor(unittest.TestCase):
             res = process_deals(deals, cfg, state)
             self.assertEqual([d.article_id for d in res.digest_deals], ["c3"])
 
+    def test_stale_old_deals_rejected_even_when_matching_custom_keyword(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = StateStore(Path(tmp) / "state.json")
+            rule, _ = parse_keyword_rule("- 餐桌椅 | 500-700")
+            assert rule is not None
+            cfg = MonitorConfig(categories=["家居家装"], keyword_rules=[rule])
+            now_ts = 1_796_746_000
+
+            old_table = _make_deal("old1", "全友 餐桌椅组合 一桌四椅", 599.0, category="家居家装")
+            old_table.pub_timestamp = now_ts - 35 * 86400  # 35 days old (e.g. 11-01)
+            fresh_table = _make_deal("new1", "全友 餐桌椅组合 一桌四椅", 599.0, category="家居家装")
+            fresh_table.pub_timestamp = now_ts - 2 * 3600  # 2 hours old
+
+            res = process_deals([old_table, fresh_table], cfg, state, now_ts=now_ts)
+            self.assertEqual(res.stats.stale_filtered, 1)
+            self.assertEqual([d.article_id for d in res.digest_deals], ["new1"])
+
     def test_threshold_tags_and_price_parsing(self) -> None:
         tags = extract_threshold_tags("某零食 拍3件折合19.9元 需凑单 限Plus会员领券 限江浙沪地区")
         self.assertIn("⚠️ 需凑单", tags)

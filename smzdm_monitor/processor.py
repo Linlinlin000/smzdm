@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import re
+import time
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Dict, List, Optional, Tuple
@@ -24,6 +25,7 @@ TITLE_NOISE_PATTERNS = [
 @dataclass
 class ProcessStats:
     total_fetched: int = 0
+    stale_filtered: int = 0
     blocked_count: int = 0
     platform_filtered: int = 0
     scope_filtered: int = 0
@@ -210,15 +212,25 @@ def process_deals(
     max_high_priority: int = 3,
     now_ts: Optional[int] = None,
     skip_dedup: bool = False,
+    max_age_hours: int = 24,
 ) -> ProcessResult:
-    """Run full pure-rule filtering, dedup, price-drop detection, merging, and ranking."""
+    """Run full pure-rule filtering, freshness check, dedup, price-drop detection, merging, and ranking."""
     stats = ProcessStats(total_fetched=len(raw_deals))
     candidates: List[Deal] = []
+
+    effective_now = int(now_ts if now_ts is not None else time.time())
+    max_age_seconds = max_age_hours * 3600 if max_age_hours > 0 else 0
 
     allowed_categories = set(config.categories)
     allowed_platforms = set(config.platforms)
 
     for deal in raw_deals:
+        # 0. Freshness gate: drop stale deals older than max_age_hours (e.g. 1-month-old search hits)
+        if max_age_seconds > 0 and deal.pub_timestamp > 0:
+            if effective_now - deal.pub_timestamp > max_age_seconds:
+                stats.stale_filtered += 1
+                continue
+
         full_text = f"{deal.title} {deal.mall} {deal.snippet}".lower()
 
         # 1. Global block words
