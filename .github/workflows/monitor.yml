@@ -1,0 +1,94 @@
+name: SMZDM Deal Monitor
+
+on:
+  schedule:
+    # 每小时第 55 分钟触发（UTC 23:55 = 北京时间 07:55，抵消整点排队延迟，约 08:00 准点发早报）
+    - cron: '55 * * * *'
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: '运行模式（手动测试默认 normal，立即执行并推送）'
+        required: true
+        default: 'normal'
+        type: choice
+        options:
+          - normal
+          - auto
+          - morning
+          - dry_run
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: smzdm-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Pull state branch into state_data
+        run: |
+          mkdir -p state_data
+          git fetch origin state:state 2>/dev/null || true
+          if git show-ref --verify --quiet refs/heads/state; then
+            git show state:state.json > state_data/state.json 2>/dev/null || echo '{}' > state_data/state.json
+          else
+            echo '{}' > state_data/state.json
+          fi
+
+      - name: Run SMZDM monitor
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+          WXPUSHER_UIDS: ${{ secrets.WXPUSHER_UIDS }}
+          CONFIG_ISSUE_NUMBER: ${{ vars.CONFIG_ISSUE_NUMBER }}
+          STATE_FILE: state_data/state.json
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.run_mode || 'auto' }}
+        run: python -m smzdm_monitor.main
+
+      - name: Push updated state to orphan state branch
+        if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.run_mode != 'dry_run') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f state_data/state.json ]; then
+            exit 0
+          fi
+          TMP_DIR=$(mktemp -d)
+          cp state_data/state.json "$TMP_DIR/new_state.json"
+
+          cd "$TMP_DIR"
+          git init -b state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          if git fetch origin state --depth=1 2>/dev/null; then
+            git checkout -B state FETCH_HEAD
+          fi
+
+          cp "$TMP_DIR/new_state.json" state.json
+          git add state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update monitor state"
+            git push origin state
+          else
+            echo "State unchanged, skip push."
+          fi

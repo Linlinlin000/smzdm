@@ -1,0 +1,98 @@
+from __future__ import annotations
+
+import unittest
+from unittest.mock import MagicMock
+
+from smzdm_monitor.models import Deal
+from smzdm_monitor.scraper import SmzdmScraper, parse_json_item, parse_rss_xml, parse_search_html
+
+
+class TestScraper(unittest.TestCase):
+    def test_parse_json_item_and_skip_sold_out(self) -> None:
+        raw = {
+            "article_id": "123456",
+            "article_title": "Apple AirPods 4 降噪耳机 历史低价",
+            "article_price": "879元包邮",
+            "article_mall": "京东自营",
+            "article_worthy": "88",
+            "article_unworthy": "6",
+            "article_comment": "45",
+            "article_collection": "120",
+            "article_pic": "//qny.smzdm.com/test.jpg",
+            "article_url": "//www.smzdm.com/p/123456/",
+            "top_category": "电脑数码",
+            "article_is_sold_out": 0,
+            "article_is_timeout": 0,
+        }
+        deal = parse_json_item(raw)
+        assert deal is not None
+        self.assertEqual(deal.article_id, "123456")
+        self.assertEqual(deal.price_value, 879.0)
+        self.assertEqual(deal.normalized_mall, "京东")
+        self.assertEqual(deal.image_url, "https://qny.smzdm.com/test.jpg")
+        self.assertEqual(deal.url, "https://www.smzdm.com/p/123456/")
+        self.assertIn("历史低价", deal.official_tags)
+
+        sold_out = dict(raw, article_is_sold_out=1)
+        self.assertIsNone(parse_json_item(sold_out))
+
+    def test_parse_rss_fallback(self) -> None:
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>雀巢 精品咖啡豆 500g ¥39.9</title>
+            <link>https://www.smzdm.com/p/998877/</link>
+            <description><![CDATA[<img src="https://img.smzdm.com/a.jpg"/>好价推荐]]></description>
+          </item>
+        </channel></rss>"""
+        deals = parse_rss_xml(xml)
+        self.assertEqual(len(deals), 1)
+        self.assertEqual(deals[0].article_id, "998877")
+        self.assertEqual(deals[0].price_value, 39.9)
+        self.assertEqual(deals[0].category, "食品生鲜")
+        self.assertEqual(deals[0].image_url, "https://img.smzdm.com/a.jpg")
+
+    def test_parse_search_html_fallback(self) -> None:
+        html = """
+        <ul>
+          <li class="feed-row-wide">
+            <h5 class="feed-block-title"><a href="https://www.smzdm.com/p/556677/">致态 2TB SSD</a></h5>
+            <div class="z-highlight">549元</div>
+            <img data-original="//img.smzdm.com/ssd.jpg" />
+            <div class="feed-block-extras"><span>京东</span></div>
+            <a data-type="worthy"><span>42</span></a>
+            <a data-type="unworthy"><span>2</span></a>
+            <a class="feed-btn-comment">18</a>
+          </li>
+          <li class="feed-row-wide">
+            <h5 class="feed-block-title"><a href="https://www.smzdm.com/p/556678/">已过期商品</a></h5>
+            <span class="sold-out">已售罄</span>
+          </li>
+        </ul>
+        """
+        deals = parse_search_html(html, query="固态硬盘")
+        self.assertEqual(len(deals), 1)
+        self.assertEqual(deals[0].article_id, "556677")
+        self.assertEqual(deals[0].price_value, 549.0)
+        self.assertEqual(deals[0].worthy, 42)
+        self.assertEqual(deals[0].comments, 18)
+
+    def test_morning_availability_checker(self) -> None:
+        session = MagicMock()
+        resp_ok = MagicMock(status_code=200, text="<html><body>正常在售商品详情</body></html>")
+        resp_expired = MagicMock(status_code=200, text='<html><span class="sold-out">已售罄</span></html>')
+        resp_blocked = MagicMock(status_code=403, text="Forbidden")
+        session.get.side_effect = [resp_ok, resp_expired, resp_blocked]
+
+        scraper = SmzdmScraper(session=session, delay_seconds=0)
+        d1 = Deal("1", "商品1", "¥10", 10.0, "京东", "京东", "日用百货", "", "https://www.smzdm.com/p/1/")
+        d2 = Deal("2", "商品2", "¥20", 20.0, "京东", "京东", "日用百货", "", "https://www.smzdm.com/p/2/")
+        d3 = Deal("3", "商品3", "¥30", 30.0, "京东", "京东", "日用百货", "", "https://www.smzdm.com/p/3/")
+
+        valid, expired = scraper.filter_available_deals([d1, d2, d3])
+        self.assertEqual(expired, 1)
+        self.assertEqual([d.article_id for d in valid], ["1", "3"])
+
+
+if __name__ == "__main__":
+    unittest.main()
