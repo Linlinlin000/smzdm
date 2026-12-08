@@ -19,6 +19,20 @@ SUPPORTED_CATEGORIES: List[str] = [
     "生活充值",
 ]
 
+# Empirically verified SMZDM faxian category filter IDs (used in filter=h2s0t0f{id}c5)
+FAXIAN_CATEGORY_IDS: Dict[str, str] = {
+    "电脑数码": "163",
+    "家用电器": "27",
+    "食品生鲜": "95",
+    "日用百货": "1515",
+    "服饰鞋包": "57",
+    "个护化妆": "113",
+    "运动户外": "191",
+    "家居家装": "37",
+    "母婴用品": "75",
+    "图书音像": "7",
+}
+
 # Raw SMZDM category names / keyword hints -> canonical top-level category
 CATEGORY_KEYWORDS: Dict[str, List[str]] = {
     "电脑数码": [

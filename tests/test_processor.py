@@ -115,6 +115,19 @@ class TestProcessor(unittest.TestCase):
             self.assertEqual([d.article_id for d in res.digest_deals], ["2"])
             self.assertEqual([d.article_id for d in res.high_priority_deals], ["2"])
 
+    def test_zero_comment_or_cold_deals_rejected_even_with_official_tag(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = StateStore(Path(tmp) / "state.json")
+            cfg = MonitorConfig(categories=["电脑数码"], min_worthy_count=10, min_comment_count=5)
+            deals = [
+                _make_deal("c0", "0评0值精选冷门货", 99.0, worthy=0, unworthy=0, comments=0, official_tags=["精选"]),
+                _make_deal("c1", "有值但0评论冷门货", 99.0, worthy=25, unworthy=0, comments=0),
+                _make_deal("c2", "有评论但值数太低", 99.0, worthy=3, unworthy=0, comments=20),
+                _make_deal("c3", "真正热门高值高评好价", 199.0, worthy=35, unworthy=2, comments=18),
+            ]
+            res = process_deals(deals, cfg, state)
+            self.assertEqual([d.article_id for d in res.digest_deals], ["c3"])
+
     def test_threshold_tags_and_price_parsing(self) -> None:
         tags = extract_threshold_tags("某零食 拍3件折合19.9元 需凑单 限Plus会员领券 限江浙沪地区")
         self.assertIn("⚠️ 需凑单", tags)

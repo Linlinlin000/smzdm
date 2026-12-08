@@ -71,6 +71,20 @@ class TestWxPusher(unittest.TestCase):
         self.assertEqual(payload["uids"], ["UID_1", "UID_2"])
         self.assertLessEqual(len(payload["summary"]), 96)
 
+    def test_send_html_raises_when_all_uids_fail_inner_status(self) -> None:
+        session = MagicMock()
+        session.post.return_value = MagicMock(
+            status_code=200,
+            json=lambda: {
+                "code": 1000,
+                "msg": "处理成功",
+                "data": [{"uid": "UID_1", "code": 1003, "status": "用户未关注应用"}],
+            },
+        )
+        client = WxPusherClient(app_token="AT_test", uids=["UID_1"], session=session)
+        with self.assertRaises(RuntimeError):
+            client.send_html("test", "<p>hello</p>")
+
 
 if __name__ == "__main__":
     unittest.main()

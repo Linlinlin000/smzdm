@@ -184,20 +184,22 @@ def merge_similar_deals(deals: List[Deal]) -> Tuple[List[Deal], int]:
 
 
 def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
-    """Check whether a deal meets pure-rule quality thresholds."""
+    """Check whether a deal meets pure-rule quality thresholds.
+
+    Custom keyword rules bypass the general heat gate so niche tracked items are not missed.
+    General category deals must meet worthy rate, worthy count, AND comment count simultaneously
+    to prevent cold 0-comment items from leaking into digests.
+    """
     if deal.matched_rules:
         return True
 
+    if deal.worthy < config.effective_min_worthy_count:
+        return False
+    if deal.comments < config.effective_min_comment_count:
+        return False
     if deal.worthy_rate < config.effective_min_worthy_rate:
         return False
-
-    if deal.worthy >= config.effective_min_worthy_count:
-        return True
-    if deal.comments >= config.effective_min_comment_count:
-        return True
-    if deal.official_tags and not config.promo_strict_mode:
-        return True
-    return False
+    return True
 
 
 def process_deals(

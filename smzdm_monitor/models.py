@@ -115,7 +115,7 @@ class Deal:
     def worthy_rate(self) -> float:
         total = self.worthy + self.unworthy
         if total <= 0:
-            return 100.0 if self.official_tags else 0.0
+            return 0.0
         return round((self.worthy / total) * 100.0, 1)
 
     def to_dict(self) -> Dict[str, Any]:

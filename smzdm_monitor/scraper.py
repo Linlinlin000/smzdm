@@ -12,6 +12,7 @@ from urllib.parse import quote
 import requests
 
 from .categories import (
+    FAXIAN_CATEGORY_IDS,
     classify_category,
     extract_official_tags,
     extract_threshold_tags,
@@ -161,13 +162,11 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
     if not isinstance(item, dict):
         return None
 
-    # Skip already expired or sold-out records
-    if _to_int(item.get("article_is_sold_out")) == 1 or _to_int(item.get("article_is_timeout")) == 1:
-        return None
-    if str(item.get("article_is_sold_out", "")).lower() == "true":
-        return None
-    if str(item.get("article_is_timeout", "")).lower() == "true":
-        return None
+    # Skip already expired or sold-out records (covers both wxapp & faxian JSON schemas)
+    for out_key in ("article_is_sold_out", "article_is_timeout", "is_out", "is_timeout"):
+        val = item.get(out_key)
+        if _to_int(val) == 1 or str(val).lower() == "true":
+            return None
 
     raw_url = str(
         item.get("article_url")
@@ -209,7 +208,17 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
     raw_category = _extract_raw_category(item)
     category = classify_category(raw_category, title, snippet)
 
-    worthy = _to_int(item.get("article_worthy") if "article_worthy" in item else item.get("worthy"))
+    # faxian.smzdm.com uses `article_rating` for worthy votes; wxapp uses `article_worthy`
+    raw_worthy = (
+        item.get("article_worthy")
+        if item.get("article_worthy") is not None
+        else (
+            item.get("article_rating")
+            if item.get("article_rating") is not None
+            else item.get("worthy")
+        )
+    )
+    worthy = _to_int(raw_worthy)
     unworthy = _to_int(item.get("article_unworthy") if "article_unworthy" in item else item.get("unworthy"))
     comments = _to_int(item.get("article_comment") if "article_comment" in item else item.get("comment"))
     collections = _to_int(
@@ -222,7 +231,8 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
 
     image_url = _normalize_image_url(
         str(
-            item.get("article_pic")
+            item.get("article_pic_url")
+            or item.get("article_pic")
             or item.get("article_img")
             or item.get("pic")
             or item.get("pic_url")
@@ -389,7 +399,7 @@ class SmzdmScraper:
         self,
         session: Optional[requests.Session] = None,
         timeout: int = 12,
-        delay_seconds: float = 0.6,
+        delay_seconds: float = 1.5,
         max_retries: int = 2,
     ):
         self.session = session or requests.Session()
@@ -451,6 +461,9 @@ class SmzdmScraper:
             )
             if resp.status_code != 200:
                 raise RuntimeError(f"faxian 状态码异常: {resp.status_code}")
+            body_head = resp.text[:400].lower()
+            if "captcha" in body_head or "x-waf" in str(resp.headers).lower():
+                raise RuntimeError("faxian_waf_rate_limited")
             payload = resp.json()
             rows = self._extract_rows_from_payload(payload)
             for row in rows:
@@ -491,7 +504,16 @@ class SmzdmScraper:
             raise RuntimeError(f"homepage 状态码异常: {resp.status_code}")
         payload = resp.json()
         rows = self._extract_rows_from_payload(payload)
-        return [d for r in rows if (d := parse_json_item(r, source="homepage", now_iso=now_iso))]
+        # Filter out community articles (non-numeric IDs or channel_id=11)
+        deals: List[Deal] = []
+        for row in rows:
+            aid = str(row.get("article_id") or "")
+            if not aid.isdigit():
+                continue
+            deal = parse_json_item(row, source="homepage", now_iso=now_iso)
+            if deal:
+                deals.append(deal)
+        return deals
 
     def fetch_rss_feed(self) -> List[Deal]:
         now_iso = datetime.now(CST).isoformat(timespec="seconds")
@@ -522,16 +544,34 @@ class SmzdmScraper:
             raise RuntimeError(f"search HTML 状态码异常: {resp.status_code}")
         return parse_search_html(resp.text, query=keyword, now_iso=now_iso)
 
-    def fetch_site_deals(self) -> Tuple[List[Deal], List[str]]:
-        """Fetch site-wide deals from primary JSON endpoints with multi-source fallback."""
+    def fetch_site_deals(
+        self, categories: Optional[List[str]] = None
+    ) -> Tuple[List[Deal], List[str]]:
+        """Fetch hot site-wide & per-category deals (3h + 12h hot rankings) politely with fallbacks."""
         collected: Dict[str, Deal] = {}
         errors: List[str] = []
         succeeded = 0
 
-        # Source 1: 精选好价 + 发现好价
-        for filter_code, name in [("h1s0t0f0c1", "faxian_jx"), ("h2s0t0f0c5", "faxian_all")]:
+        # Source 1: 全站 3小时热门 (h2, 2页) + 12小时热门 (h3, 1页) — 控制请求频次，避免触发频控
+        feed_plan: List[Tuple[str, int, str]] = [
+            ("h2s0t0f0c5", 2, "faxian_3h_hot"),
+            ("h3s0t0f0c5", 1, "faxian_12h_hot"),
+        ]
+        # 补充最多 3 个非生鲜类已勾选品类的 3小时热门（避免总榜被食品生鲜霸榜）
+        extra_cat_count = 0
+        for cat in categories or []:
+            if cat == "食品生鲜":
+                continue
+            cat_id = FAXIAN_CATEGORY_IDS.get(cat)
+            if cat_id and extra_cat_count < 3:
+                feed_plan.append((f"h2s0t0f{cat_id}c5", 1, f"faxian_cat_{cat_id}"))
+                extra_cat_count += 1
+
+        for idx, (filter_code, pages, name) in enumerate(feed_plan):
+            if idx > 0 and self.delay_seconds > 0:
+                time.sleep(self.delay_seconds)
             try:
-                batch = self.fetch_faxian_feed(filter_code, pages=2, source_name=name)
+                batch = self.fetch_faxian_feed(filter_code, pages=pages, source_name=name)
                 if batch:
                     succeeded += 1
                     for d in batch:
@@ -539,19 +579,23 @@ class SmzdmScraper:
             except Exception as exc:
                 logger.warning("抓取 %s 失败: %s", name, exc)
                 errors.append(f"{name}: {exc}")
+                if "waf_rate_limited" in str(exc):
+                    logger.warning("faxian 触发频控，停止本轮继续请求 faxian 其余分页")
+                    break
 
-        # Source 2: Mobile / wxapp API
-        try:
-            batch = self.fetch_wxapp_list(limit=40)
-            if batch:
-                succeeded += 1
-                for d in batch:
-                    self._merge_raw_deal(collected, d)
-        except Exception as exc:
-            logger.warning("抓取 wxapp_feed 失败: %s", exc)
-            errors.append(f"wxapp_feed: {exc}")
+        # Source 2: Mobile / wxapp API fallback if faxian hot feeds yielded too few items
+        if len(collected) < 10:
+            try:
+                batch = self.fetch_wxapp_list(limit=40)
+                if batch:
+                    succeeded += 1
+                    for d in batch:
+                        self._merge_raw_deal(collected, d)
+            except Exception as exc:
+                logger.warning("抓取 wxapp_feed 失败: %s", exc)
+                errors.append(f"wxapp_feed: {exc}")
 
-        # Source 3: Homepage fallback if primary sources yielded too few items
+        # Source 3: Homepage fallback
         if len(collected) < 10:
             try:
                 batch = self.fetch_homepage_feed()

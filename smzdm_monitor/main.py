@@ -136,8 +136,8 @@ def run_monitor(
     )
     logger.info("当前北京时间 %s | 执行模式: %s", full_time_str, run_mode)
 
-    # 1. Fetch site-wide feed + custom keyword searches
-    site_deals, site_errors = scraper.fetch_site_deals()
+    # 1. Fetch site-wide hot rankings + per-category hot feeds + custom keyword searches
+    site_deals, site_errors = scraper.fetch_site_deals(categories=config.categories)
     kw_deals: List[Deal] = []
     kw_errors: List[str] = []
     if config.keyword_rules:

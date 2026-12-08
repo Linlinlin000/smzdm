@@ -36,6 +36,29 @@ class TestScraper(unittest.TestCase):
         sold_out = dict(raw, article_is_sold_out=1)
         self.assertIsNone(parse_json_item(sold_out))
 
+    def test_parse_faxian_schema_rating_pic_and_out_flags(self) -> None:
+        raw_faxian = {
+            "article_id": 187474660,
+            "article_title": "京觅 德昌奶油草莓2.4斤",
+            "article_price": "43.99元",
+            "article_mall": "京东",
+            "article_rating": "1.2k",
+            "article_comment": 106,
+            "article_collection": 78,
+            "article_pic_url": "https://y.zdmimg.com/test.jpg",
+            "article_url": "https://www.smzdm.com/p/187474660/",
+            "article_top_category": "食品生鲜",
+            "is_out": 0,
+            "is_timeout": 0,
+        }
+        deal = parse_json_item(raw_faxian)
+        assert deal is not None
+        self.assertEqual(deal.worthy, 1200)
+        self.assertEqual(deal.comments, 106)
+        self.assertEqual(deal.image_url, "https://y.zdmimg.com/test.jpg")
+        self.assertIsNone(parse_json_item(dict(raw_faxian, is_out=1)))
+        self.assertIsNone(parse_json_item(dict(raw_faxian, is_timeout=1)))
+
     def test_parse_rss_fallback(self) -> None:
         xml = """<?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel>

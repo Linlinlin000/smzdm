@@ -72,8 +72,10 @@ def _render_deal_card(deal: Deal, index: Optional[int] = None) -> str:
     badges_html = f'<div style="margin-top:4px;">{"".join(badges)}</div>' if badges else ""
 
     meta_parts: List[str] = []
-    if deal.worthy or deal.unworthy:
+    if deal.worthy and deal.unworthy:
         meta_parts.append(f"👍 {deal.worthy_rate:.0f}%值 ({deal.worthy}值/{deal.unworthy}不值)")
+    elif deal.worthy:
+        meta_parts.append(f"👍 {deal.worthy}值")
     if deal.comments:
         meta_parts.append(f"💬 {deal.comments}评")
     if deal.collections:
@@ -269,4 +271,20 @@ class WxPusherClient:
         data = resp.json()
         if int(data.get("code", -1)) != 1000:
             raise RuntimeError(f"WxPusher 返回失败: code={data.get('code')} msg={data.get('msg')}")
+        records = data.get("data")
+        if isinstance(records, list) and records:
+            ok_count = 0
+            failed_msgs: List[str] = []
+            for rec in records:
+                if not isinstance(rec, dict):
+                    continue
+                rec_code = int(rec.get("code", -1))
+                if rec_code == 1000:
+                    ok_count += 1
+                else:
+                    failed_msgs.append(f"{rec.get('uid')}: code={rec_code} {rec.get('status')}")
+            if failed_msgs:
+                logger.warning("WxPusher 部分/全部投递失败: %s", "; ".join(failed_msgs))
+            if ok_count == 0 and failed_msgs:
+                raise RuntimeError("WxPusher 所有接收人投递失败: " + "; ".join(failed_msgs))
         return True
