@@ -129,6 +129,14 @@ def _extract_raw_category(item: Dict[str, Any]) -> str:
             title = val.get("title") or val.get("name")
             if title:
                 return str(title).strip()
+        if isinstance(val, list) and val:
+            first = val[0]
+            if isinstance(first, dict):
+                title = first.get("title") or first.get("name")
+                if title:
+                    return str(title).strip()
+            elif isinstance(first, str) and first.strip():
+                return first.strip()
     gtm = item.get("gtm")
     if isinstance(gtm, dict):
         for key in ("cates_str", "cate_name", "category"):
@@ -162,11 +170,17 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
     if not isinstance(item, dict):
         return None
 
-    # Skip already expired or sold-out records (covers both wxapp & faxian JSON schemas)
+    # Skip already expired or sold-out records (covers both wxapp string flags & faxian int flags)
     for out_key in ("article_is_sold_out", "article_is_timeout", "is_out", "is_timeout"):
         val = item.get(out_key)
-        if _to_int(val) == 1 or str(val).lower() == "true":
+        if val is None or isinstance(val, bool) and not val:
+            continue
+        sval = str(val).strip().lower()
+        if sval and sval not in ("0", "false", "none", "null"):
             return None
+    status_name = str(item.get("article_status_name") or item.get("stock_status_name") or "")
+    if any(mark in status_name for mark in ("售罄", "过期", "失效", "已结束", "无货")):
+        return None
 
     raw_url = str(
         item.get("article_url")
@@ -188,6 +202,8 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
             or ""
         )
     )
+    if price_text.startswith(("过期", "售罄", "已过期", "已售罄")):
+        return None
     price_value = parse_price_value(price_text, title)
     if not price_text and price_value is not None:
         price_text = f"¥{price_value:g}"
@@ -200,6 +216,12 @@ def parse_json_item(item: Dict[str, Any], source: str = "feed", now_iso: str = "
             or ""
         )
     )
+    if (
+        mall == "什么值得买"
+        and price_value is None
+        and any(k in title for k in ("评论有奖", "征集", "有奖活动", "晒单有奖", "征稿"))
+    ):
+        return None
     normalized_mall = normalize_mall(mall)
 
     snippet = _strip_html_tags(
@@ -474,24 +496,46 @@ class SmzdmScraper:
                 time.sleep(self.delay_seconds)
         return deals
 
-    def fetch_wxapp_list(self, keyword: str = "", limit: int = 40) -> List[Deal]:
+    def fetch_wxapp_list(
+        self,
+        keyword: str = "",
+        category_name: str = "",
+        order: str = "time",
+        day: str = "",
+        feed_type: str = "youhui",
+        offset: int = 0,
+        limit: int = 40,
+    ) -> List[Deal]:
         now_iso = datetime.now(CST).isoformat(timespec="seconds")
         params: Dict[str, Any] = {
             "f": "wxapp",
             "wxapp": "zdmapp",
-            "order": "time",
-            "offset": 0,
+            "order": order,
+            "offset": offset,
             "limit": limit,
         }
+        if feed_type:
+            params["type"] = feed_type
         if keyword:
             params["keyword"] = keyword
+        if category_name:
+            params["category_name"] = category_name
+        if day:
+            params["day"] = day
         resp = self._get("https://api.smzdm.com/v1/list", params=params, headers=WXAPP_HEADERS)
         if resp.status_code != 200:
             raise RuntimeError(f"api.smzdm.com 状态码异常: {resp.status_code}")
         payload = resp.json()
         rows = self._extract_rows_from_payload(payload)
-        source_name = "search_api" if keyword else "wxapp_feed"
-        return [d for r in rows if (d := parse_json_item(r, source=source_name, now_iso=now_iso))]
+        source_name = "search_api" if keyword else f"wxapp_{order}"
+        deals: List[Deal] = []
+        for r in rows:
+            d = parse_json_item(r, source=source_name, now_iso=now_iso)
+            if d:
+                if category_name and d.category == "其他":
+                    d.category = category_name
+                deals.append(d)
+        return deals
 
     def fetch_homepage_feed(self) -> List[Deal]:
         now_iso = datetime.now(CST).isoformat(timespec="seconds")
@@ -547,53 +591,50 @@ class SmzdmScraper:
     def fetch_site_deals(
         self, categories: Optional[List[str]] = None
     ) -> Tuple[List[Deal], List[str]]:
-        """Fetch hot site-wide & per-category deals (3h + 12h hot rankings) politely with fallbacks."""
+        """Fetch today's hot site-wide & per-category deals via WAF-free wxapp API, with fallbacks."""
         collected: Dict[str, Deal] = {}
         errors: List[str] = []
         succeeded = 0
 
-        # Source 1: 全站 3小时热门 (h2, 2页) + 12小时热门 (h3, 1页) — 控制请求频次，避免触发频控
-        feed_plan: List[Tuple[str, int, str]] = [
-            ("h2s0t0f0c5", 2, "faxian_3h_hot"),
-            ("h3s0t0f0c5", 1, "faxian_12h_hot"),
+        # Source 1 (Primary, GitHub Actions WAF-free):
+        # 全站今日好价热榜 (2页) + 刚刚蹿升的最新好价 (1页) + 每个勾选品类的专属今日热榜
+        wxapp_jobs: List[Tuple[str, Dict[str, Any]]] = [
+            ("wxapp_hot_p1", {"order": "hot", "day": "1", "offset": 0, "limit": 50}),
+            ("wxapp_hot_p2", {"order": "hot", "day": "1", "offset": 50, "limit": 50}),
+            ("wxapp_recent", {"order": "time", "offset": 0, "limit": 50}),
         ]
-        # 补充最多 3 个非生鲜类已勾选品类的 3小时热门（避免总榜被食品生鲜霸榜）
-        extra_cat_count = 0
         for cat in categories or []:
-            if cat == "食品生鲜":
-                continue
-            cat_id = FAXIAN_CATEGORY_IDS.get(cat)
-            if cat_id and extra_cat_count < 3:
-                feed_plan.append((f"h2s0t0f{cat_id}c5", 1, f"faxian_cat_{cat_id}"))
-                extra_cat_count += 1
+            wxapp_jobs.append(
+                (
+                    f"wxapp_hot_{cat}",
+                    {"order": "hot", "day": "1", "category_name": cat, "offset": 0, "limit": 30},
+                )
+            )
 
-        for idx, (filter_code, pages, name) in enumerate(feed_plan):
+        for idx, (job_name, kwargs) in enumerate(wxapp_jobs):
             if idx > 0 and self.delay_seconds > 0:
-                time.sleep(self.delay_seconds)
+                time.sleep(min(self.delay_seconds, 0.5))
             try:
-                batch = self.fetch_faxian_feed(filter_code, pages=pages, source_name=name)
+                batch = self.fetch_wxapp_list(**kwargs)
                 if batch:
                     succeeded += 1
                     for d in batch:
                         self._merge_raw_deal(collected, d)
             except Exception as exc:
-                logger.warning("抓取 %s 失败: %s", name, exc)
-                errors.append(f"{name}: {exc}")
-                if "waf_rate_limited" in str(exc):
-                    logger.warning("faxian 触发频控，停止本轮继续请求 faxian 其余分页")
-                    break
+                logger.warning("抓取 %s 失败: %s", job_name, exc)
+                errors.append(f"{job_name}: {exc}")
 
-        # Source 2: Mobile / wxapp API fallback if faxian hot feeds yielded too few items
+        # Source 2 (Fallback): faxian 3h hot feed if wxapp yielded too few deals
         if len(collected) < 10:
             try:
-                batch = self.fetch_wxapp_list(limit=40)
+                batch = self.fetch_faxian_feed("h2s0t0f0c5", pages=2, source_name="faxian_3h_hot")
                 if batch:
                     succeeded += 1
                     for d in batch:
                         self._merge_raw_deal(collected, d)
             except Exception as exc:
-                logger.warning("抓取 wxapp_feed 失败: %s", exc)
-                errors.append(f"wxapp_feed: {exc}")
+                logger.warning("抓取 faxian_3h_hot 失败: %s", exc)
+                errors.append(f"faxian_3h_hot: {exc}")
 
         # Source 3: Homepage fallback
         if len(collected) < 10:

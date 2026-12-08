@@ -59,6 +59,32 @@ class TestScraper(unittest.TestCase):
         self.assertIsNone(parse_json_item(dict(raw_faxian, is_out=1)))
         self.assertIsNone(parse_json_item(dict(raw_faxian, is_timeout=1)))
 
+    def test_parse_wxapp_string_soldout_and_category_list(self) -> None:
+        raw_wxapp = {
+            "article_id": "187445557",
+            "article_title": "京东京造 Z9Pro三代人体工学椅",
+            "article_price": "719元",
+            "article_mall": "京东",
+            "article_worthy": "29",
+            "article_unworthy": "3",
+            "article_comment": "27",
+            "article_collection": "58",
+            "article_pic": "https://y.zdmimg.com/chair.jpg",
+            "article_url": "https://www.smzdm.com/p/187445557/",
+            "article_category": [{"title": "家居家装"}, {"title": "家具"}],
+            "article_is_sold_out": "",
+            "article_is_timeout": "",
+        }
+        deal = parse_json_item(raw_wxapp)
+        assert deal is not None
+        self.assertEqual(deal.category, "家居家装")
+        self.assertEqual(deal.worthy, 29)
+        self.assertEqual(deal.unworthy, 3)
+        self.assertEqual(deal.comments, 27)
+        self.assertIsNone(parse_json_item(dict(raw_wxapp, article_is_sold_out="is_sold_out")))
+        self.assertIsNone(parse_json_item(dict(raw_wxapp, article_is_timeout="is_timeout")))
+        self.assertIsNone(parse_json_item(dict(raw_wxapp, article_price="过期 | 719元")))
+
     def test_parse_rss_fallback(self) -> None:
         xml = """<?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel>
