@@ -2,8 +2,8 @@ name: SMZDM Deal Monitor
 
 on:
   schedule:
-    # 每小时第 55 分钟触发（UTC 23:55 = 北京时间 07:55，抵消整点排队延迟，约 08:00 准点发早报）
-    - cron: '55 * * * *'
+    # 每小时第 52 分钟错峰触发（避开整点/5分拥堵队列；UTC 23:52 = 北京时间 07:52，约 08:00 准点发早报）
+    - cron: '52 * * * *'
   workflow_dispatch:
     inputs:
       run_mode:
