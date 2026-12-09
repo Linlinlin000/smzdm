@@ -535,6 +535,20 @@
       "price": 99.9,
       "url": "https://www.smzdm.com/p/187567084",
       "title": "鲁禧海岸 智利车厘子 水果礼盒 送礼 5斤(净重) 大果1J级26-28mm"
+    },
+    "187222216": {
+      "first_seen": 1796821248,
+      "last_pushed": 1796821248,
+      "price": 299.1,
+      "url": "https://www.smzdm.com/p/187222216",
+      "title": "彼奇尼酒庄 意酒好口粮！彼奇尼（PICCINI ）意大利名庄 原瓶进口红酒 彼奇尼基安帝 DOCG级红葡萄酒 750ml*6瓶"
+    },
+    "187566816": {
+      "first_seen": 1796821248,
+      "last_pushed": 1796821248,
+      "price": 39.9,
+      "url": "https://www.smzdm.com/p/187566816",
+      "title": "鲁禧海岸 奶油草莓 红颜草莓 多地次日达 4盒*250g/盒 大果精选 产地直发"
     }
   },
   "seen_urls": {
@@ -623,10 +637,12 @@
     "https://www.smzdm.com/p/187424805": 1796818248,
     "https://www.smzdm.com/p/187561931": 1796818846,
     "https://www.smzdm.com/p/187495563": 1796818846,
-    "https://www.smzdm.com/p/187567084": 1796820648
+    "https://www.smzdm.com/p/187567084": 1796820648,
+    "https://www.smzdm.com/p/187222216": 1796821248,
+    "https://www.smzdm.com/p/187566816": 1796821248
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-09",
-  "last_run_at": "2026-12-09T20:50:48+08:00"
+  "last_run_at": "2026-12-09T21:00:48+08:00"
 }
