@@ -493,6 +493,13 @@
       "price": 25.91,
       "url": "https://www.smzdm.com/p/187537707",
       "title": "清风 抽纸高端金装大尺寸柔韧 3层100抽*24包整箱"
+    },
+    "187565943": {
+      "first_seen": 1796817047,
+      "last_pushed": 1796817047,
+      "price": 59.9,
+      "url": "https://www.smzdm.com/p/187565943",
+      "title": "鲁禧农场 智利车厘子 当季水果 礼盒装3斤(净重) 大果 J 单果26-28mm"
     }
   },
   "seen_urls": {
@@ -575,10 +582,11 @@
     "https://www.smzdm.com/p/187540646": 1796816176,
     "https://www.smzdm.com/p/187559929": 1796816176,
     "https://www.smzdm.com/p/187507059": 1796816447,
-    "https://www.smzdm.com/p/187537707": 1796816447
+    "https://www.smzdm.com/p/187537707": 1796816447,
+    "https://www.smzdm.com/p/187565943": 1796817047
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-09",
-  "last_run_at": "2026-12-09T19:40:47+08:00"
+  "last_run_at": "2026-12-09T19:50:47+08:00"
 }
