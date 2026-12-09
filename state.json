@@ -563,6 +563,20 @@
       "price": 65.93,
       "url": "https://www.smzdm.com/p/187543763",
       "title": "1号会员店 新西兰散养原切羔羊肉卷 2斤"
+    },
+    "187543212": {
+      "first_seen": 1796827245,
+      "last_pushed": 1796827245,
+      "price": 35.95,
+      "url": "https://www.smzdm.com/p/187543212",
+      "title": "1号会员店 大码可生食鲜鸡蛋 40枚 2400g"
+    },
+    "187408761": {
+      "first_seen": 1796827245,
+      "last_pushed": 1796827245,
+      "price": 175.02,
+      "url": "https://www.smzdm.com/p/187408761",
+      "title": "PLUS会员：迪卡侬 NH100 男款棉服 5870252"
     }
   },
   "seen_urls": {
@@ -655,10 +669,12 @@
     "https://www.smzdm.com/p/187222216": 1796821248,
     "https://www.smzdm.com/p/187566816": 1796821248,
     "https://www.smzdm.com/p/187544407": 1796822446,
-    "https://www.smzdm.com/p/187543763": 1796822446
+    "https://www.smzdm.com/p/187543763": 1796822446,
+    "https://www.smzdm.com/p/187543212": 1796827245,
+    "https://www.smzdm.com/p/187408761": 1796827245
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-09",
-  "last_run_at": "2026-12-09T22:30:56+08:00"
+  "last_run_at": "2026-12-09T22:40:45+08:00"
 }
