@@ -528,6 +528,13 @@
       "price": 2.6,
       "url": "https://www.smzdm.com/p/187495563",
       "title": "好丽友 果滋果心 软糖 多口味 70g"
+    },
+    "187567084": {
+      "first_seen": 1796820648,
+      "last_pushed": 1796820648,
+      "price": 99.9,
+      "url": "https://www.smzdm.com/p/187567084",
+      "title": "鲁禧海岸 智利车厘子 水果礼盒 送礼 5斤(净重) 大果1J级26-28mm"
     }
   },
   "seen_urls": {
@@ -615,10 +622,11 @@
     "https://www.smzdm.com/p/187545501": 1796818248,
     "https://www.smzdm.com/p/187424805": 1796818248,
     "https://www.smzdm.com/p/187561931": 1796818846,
-    "https://www.smzdm.com/p/187495563": 1796818846
+    "https://www.smzdm.com/p/187495563": 1796818846,
+    "https://www.smzdm.com/p/187567084": 1796820648
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-09",
-  "last_run_at": "2026-12-09T20:40:50+08:00"
+  "last_run_at": "2026-12-09T20:50:48+08:00"
 }
