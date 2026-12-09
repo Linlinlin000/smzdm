@@ -189,6 +189,7 @@ def run_monitor(
             digest_limit=config.morning_digest_limit,
             max_high_priority=5,
             now_ts=now_ts,
+            max_age_hours=config.max_age_hours,
         )
         added = state.add_to_night_buffer(result.digest_deals)
         logger.info(
@@ -204,6 +205,7 @@ def run_monitor(
 
     # 4. Mode B: 08:00 Morning Digest -> verify night buffer availability + merge with fresh deals
     if run_mode == "morning":
+        morning_max_age = max(config.max_age_hours, 10)
         fresh_result = process_deals(
             raw_deals,
             config,
@@ -211,6 +213,7 @@ def run_monitor(
             digest_limit=config.morning_digest_limit,
             max_high_priority=5,
             now_ts=now_ts,
+            max_age_hours=morning_max_age,
         )
         buffered = list(state.night_buffer)
         # Re-apply block words, strict URL/ID dedup, and freshness in case Issue #1 changed overnight
@@ -220,7 +223,7 @@ def run_monitor(
                 full_text = f"{d.title} {d.mall} {d.snippet}".lower()
                 if any(bw in full_text for bw in config.block_words):
                     continue
-                if d.pub_timestamp > 0 and (now_ts - d.pub_timestamp) > 30 * 3600:
+                if d.pub_timestamp > 0 and (now_ts - d.pub_timestamp) > morning_max_age * 3600:
                     continue
                 is_dup, _, _ = state.check_duplicate(d, now_ts=now_ts)
                 if is_dup:
@@ -282,6 +285,7 @@ def run_monitor(
         digest_limit=config.digest_limit,
         max_high_priority=3,
         now_ts=now_ts,
+        max_age_hours=config.max_age_hours,
     )
 
     deals_to_push = result.digest_deals

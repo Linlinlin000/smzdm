@@ -142,11 +142,11 @@ class TestProcessor(unittest.TestCase):
             now_ts = 1_796_746_000
 
             old_table = _make_deal("old1", "全友 餐桌椅组合 一桌四椅", 599.0, category="家居家装")
-            old_table.pub_timestamp = now_ts - 35 * 86400  # 35 days old (e.g. 11-01)
+            old_table.pub_timestamp = now_ts - 23 * 3600  # 23 hours old (yesterday)
             fresh_table = _make_deal("new1", "全友 餐桌椅组合 一桌四椅", 599.0, category="家居家装")
             fresh_table.pub_timestamp = now_ts - 2 * 3600  # 2 hours old
 
-            res = process_deals([old_table, fresh_table], cfg, state, now_ts=now_ts)
+            res = process_deals([old_table, fresh_table], cfg, state, now_ts=now_ts, max_age_hours=cfg.max_age_hours)
             self.assertEqual(res.stats.stale_filtered, 1)
             self.assertEqual([d.article_id for d in res.digest_deals], ["new1"])
 

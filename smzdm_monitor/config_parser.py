@@ -238,6 +238,12 @@ def parse_issue_config(markdown_body: str) -> MonitorConfig:
                 cfg.min_worthy_count = max(0, int(val))
             elif "评论" in key:
                 cfg.min_comment_count = max(0, int(val))
+            elif "时效" in key or "小时内" in key:
+                hours_num = re.search(r"(\d+)", val)
+                if hours_num:
+                    cfg.max_age_hours = max(1, min(72, int(hours_num.group(1))))
+                else:
+                    cfg.parse_warnings.append(f"最大时效格式错误: {val}")
             elif "早报" in key and "上限" in key:
                 cfg.morning_digest_limit = max(1, min(50, int(val)))
             elif "汇总上限" in key or "常规汇总" in key:

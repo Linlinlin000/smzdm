@@ -61,6 +61,7 @@ class MonitorConfig:
     min_worthy_rate: float = 75.0
     min_worthy_count: int = 0
     min_comment_count: int = 15
+    max_age_hours: int = 6
     digest_limit: int = 12
     morning_digest_limit: int = 18
     quiet_start: Tuple[int, int] = (0, 0)
