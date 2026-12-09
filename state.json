@@ -549,6 +549,20 @@
       "price": 39.9,
       "url": "https://www.smzdm.com/p/187566816",
       "title": "鲁禧海岸 奶油草莓 红颜草莓 多地次日达 4盒*250g/盒 大果精选 产地直发"
+    },
+    "187544407": {
+      "first_seen": 1796822446,
+      "last_pushed": 1796822446,
+      "price": 52.0,
+      "url": "https://www.smzdm.com/p/187544407",
+      "title": "鲜京采 俄罗斯深海狭鳕鱼柳净重2斤 （10-12片）鱼类"
+    },
+    "187543763": {
+      "first_seen": 1796822446,
+      "last_pushed": 1796822446,
+      "price": 65.93,
+      "url": "https://www.smzdm.com/p/187543763",
+      "title": "1号会员店 新西兰散养原切羔羊肉卷 2斤"
     }
   },
   "seen_urls": {
@@ -639,10 +653,12 @@
     "https://www.smzdm.com/p/187495563": 1796818846,
     "https://www.smzdm.com/p/187567084": 1796820648,
     "https://www.smzdm.com/p/187222216": 1796821248,
-    "https://www.smzdm.com/p/187566816": 1796821248
+    "https://www.smzdm.com/p/187566816": 1796821248,
+    "https://www.smzdm.com/p/187544407": 1796822446,
+    "https://www.smzdm.com/p/187543763": 1796822446
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-09",
-  "last_run_at": "2026-12-09T21:10:46+08:00"
+  "last_run_at": "2026-12-09T21:20:46+08:00"
 }
