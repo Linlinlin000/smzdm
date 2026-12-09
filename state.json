@@ -479,6 +479,20 @@
       "price": 22.9,
       "url": "https://www.smzdm.com/p/187559929",
       "title": "清风 悬挂式柔软亲肤抽纸 4层250抽*10提10000张整箱"
+    },
+    "187507059": {
+      "first_seen": 1796816447,
+      "last_pushed": 1796816447,
+      "price": 89.0,
+      "url": "https://www.smzdm.com/p/187507059",
+      "title": "探路者 喀纳 170克超轻碳纤维可伸缩登山杖TEKKBM80741"
+    },
+    "187537707": {
+      "first_seen": 1796816447,
+      "last_pushed": 1796816447,
+      "price": 25.91,
+      "url": "https://www.smzdm.com/p/187537707",
+      "title": "清风 抽纸高端金装大尺寸柔韧 3层100抽*24包整箱"
     }
   },
   "seen_urls": {
@@ -559,10 +573,12 @@
     "https://www.smzdm.com/p/187494272": 1796816176,
     "https://www.smzdm.com/p/187546074": 1796816176,
     "https://www.smzdm.com/p/187540646": 1796816176,
-    "https://www.smzdm.com/p/187559929": 1796816176
+    "https://www.smzdm.com/p/187559929": 1796816176,
+    "https://www.smzdm.com/p/187507059": 1796816447,
+    "https://www.smzdm.com/p/187537707": 1796816447
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-09",
-  "last_run_at": "2026-12-09T19:36:16+08:00"
+  "last_run_at": "2026-12-09T19:40:47+08:00"
 }
