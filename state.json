@@ -514,6 +514,20 @@
       "price": 7.9,
       "url": "https://www.smzdm.com/p/187424805",
       "title": "思念 地道黑糯米黑芝麻大汤圆 454g"
+    },
+    "187561931": {
+      "first_seen": 1796818846,
+      "last_pushed": 1796818846,
+      "price": 6199.0,
+      "url": "https://www.smzdm.com/p/187561931",
+      "title": "英特尔 14代酷睿i5 i5 14600KF+RTX5060Ti +16+512 全丐"
+    },
+    "187495563": {
+      "first_seen": 1796818846,
+      "last_pushed": 1796818846,
+      "price": 2.6,
+      "url": "https://www.smzdm.com/p/187495563",
+      "title": "好丽友 果滋果心 软糖 多口味 70g"
     }
   },
   "seen_urls": {
@@ -599,10 +613,12 @@
     "https://www.smzdm.com/p/187537707": 1796816447,
     "https://www.smzdm.com/p/187565943": 1796817047,
     "https://www.smzdm.com/p/187545501": 1796818248,
-    "https://www.smzdm.com/p/187424805": 1796818248
+    "https://www.smzdm.com/p/187424805": 1796818248,
+    "https://www.smzdm.com/p/187561931": 1796818846,
+    "https://www.smzdm.com/p/187495563": 1796818846
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-09",
-  "last_run_at": "2026-12-09T20:10:48+08:00"
+  "last_run_at": "2026-12-09T20:20:46+08:00"
 }
