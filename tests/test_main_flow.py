@@ -35,29 +35,34 @@ class TestMainFlow(unittest.TestCase):
     def test_determine_run_mode_all_day_schedule(self) -> None:
         cfg = MonitorConfig(quiet_start=(0, 0), quiet_end=(8, 0))
 
-        # 23:55 enters quiet mode for 00:00-08:00
+        # 23:50 is still active 10-min normal mode
         self.assertEqual(
-            determine_run_mode(datetime(2026, 12, 8, 23, 55, tzinfo=CST), cfg, ""),
-            "quiet",
-        )
-        # 02:55 is quiet
-        self.assertEqual(
-            determine_run_mode(datetime(2026, 12, 9, 2, 55, tzinfo=CST), cfg, ""),
-            "quiet",
-        )
-        # 07:55 triggers 08:00 morning digest
-        self.assertEqual(
-            determine_run_mode(datetime(2026, 12, 9, 7, 55, tzinfo=CST), cfg, "2026-12-08"),
-            "morning",
-        )
-        # If morning digest already sent today, 08:15 falls back to normal
-        self.assertEqual(
-            determine_run_mode(datetime(2026, 12, 9, 8, 15, tzinfo=CST), cfg, "2026-12-09"),
+            determine_run_mode(datetime(2026, 12, 8, 23, 50, tzinfo=CST), cfg, "2026-12-08"),
             "normal",
         )
-        # 14:55 is normal
+        # 00:00 enters quiet mode for 00:00-08:00
         self.assertEqual(
-            determine_run_mode(datetime(2026, 12, 9, 14, 55, tzinfo=CST), cfg, "2026-12-09"),
+            determine_run_mode(datetime(2026, 12, 9, 0, 0, tzinfo=CST), cfg, "2026-12-08"),
+            "quiet",
+        )
+        # 07:00 is quiet
+        self.assertEqual(
+            determine_run_mode(datetime(2026, 12, 9, 7, 0, tzinfo=CST), cfg, "2026-12-08"),
+            "quiet",
+        )
+        # 08:00 triggers morning digest
+        self.assertEqual(
+            determine_run_mode(datetime(2026, 12, 9, 8, 0, tzinfo=CST), cfg, "2026-12-08"),
+            "morning",
+        )
+        # 08:10 is normal 10-min fast mode
+        self.assertEqual(
+            determine_run_mode(datetime(2026, 12, 9, 8, 10, tzinfo=CST), cfg, "2026-12-09"),
+            "normal",
+        )
+        # 14:30 is normal
+        self.assertEqual(
+            determine_run_mode(datetime(2026, 12, 9, 14, 30, tzinfo=CST), cfg, "2026-12-09"),
             "normal",
         )
 
@@ -137,32 +142,41 @@ class TestMainFlow(unittest.TestCase):
             run_monitor(cfg, scraper, state, pusher, now_cst=now)
             self.assertEqual(pusher.send_html.call_count, 1)
 
-    def test_normal_hourly_dual_track_push_and_state_dedup(self) -> None:
+    def test_normal_10min_realtime_push_and_url_dedup(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = StateStore(Path(tmp) / "state.json")
             rule, _ = parse_keyword_rule("- AirPods | 500-900")
             assert rule is not None
-            cfg = MonitorConfig(categories=["电脑数码"], keyword_rules=[rule])
+            cfg = MonitorConfig(categories=["电脑数码"], keyword_rules=[rule], min_comment_count=15)
 
             scraper = MagicMock(spec=SmzdmScraper)
             scraper._merge_raw_deal = SmzdmScraper._merge_raw_deal
-            d_kw = _deal("k1", "Apple AirPods 4 主动降噪耳机", 859.0, worthy=30, unworthy=1)
-            d_reg = _deal("r1", "罗技 MX Master 3S 无线鼠标", 499.0, worthy=25, unworthy=2)
-            scraper.fetch_site_deals.return_value = ([d_reg], [])
+            d_kw = _deal("k1", "Apple AirPods 4 主动降噪耳机", 859.0, worthy=3, unworthy=0)
+            d_kw.comments = 2  # Custom keyword hits push even with < 15 comments
+            d_hot = _deal("r1", "罗技 MX Master 3S 无线鼠标", 499.0, worthy=12, unworthy=1)
+            d_hot.comments = 18  # >= 15 comments and >= 75% worthy
+            scraper.fetch_site_deals.return_value = ([d_hot], [])
             scraper.fetch_keyword_deals.return_value = ([d_kw], [])
 
             pusher = MagicMock(spec=WxPusherClient)
-            now = datetime(2026, 12, 9, 14, 55, tzinfo=CST)
+            now = datetime(2026, 12, 9, 14, 30, tzinfo=CST)
             receipt, pushed = run_monitor(cfg, scraper, state, pusher, now_cst=now)
 
             self.assertEqual(pushed, 2)
-            # 1 standalone high-priority alert (AirPods) + 1 combined hourly digest = 2 WxPusher calls
-            self.assertEqual(pusher.send_html.call_count, 2)
-            self.assertIn("关键词命中", pusher.send_html.call_args_list[0].kwargs["summary"])
-            self.assertIn("好价汇总", pusher.send_html.call_args_list[1].kwargs["summary"])
-            self.assertIn("常规每小时", receipt)
+            # Single clean combined real-time fast-alert card (no separate hourly digest spam)
+            self.assertEqual(pusher.send_html.call_count, 1)
+            self.assertIn("自定义命中", pusher.send_html.call_args.kwargs["summary"])
+            self.assertIn("10分钟实时", receipt)
             self.assertIn("k1", state.seen_deals)
             self.assertIn("r1", state.seen_deals)
+            self.assertIn("https://www.smzdm.com/p/k1", state.seen_urls)
+
+            # Second run 10 minutes later with same URLs -> 0 pushed (silent)
+            receipt2, pushed2 = run_monitor(
+                cfg, scraper, state, pusher, now_cst=datetime(2026, 12, 9, 14, 40, tzinfo=CST)
+            )
+            self.assertEqual(pushed2, 0)
+            self.assertEqual(pusher.send_html.call_count, 1)
 
 
 if __name__ == "__main__":

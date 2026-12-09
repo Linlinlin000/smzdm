@@ -9,7 +9,7 @@ from typing import Dict, List, Optional, Tuple
 
 from .categories import OFFICIAL_SUPER_MARKERS
 from .models import Deal, KeywordRule, MonitorConfig
-from .state import StateStore
+from .state import StateStore, normalize_dedup_url
 
 TITLE_NOISE_PATTERNS = [
     r"\[[^\]]*\]",
@@ -186,17 +186,16 @@ def merge_similar_deals(deals: List[Deal]) -> Tuple[List[Deal], int]:
 
 
 def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
-    """Check whether a deal meets pure-rule quality thresholds.
+    """Check whether a deal meets the 10-min real-time push rules.
 
-    Custom keyword rules bypass the general heat gate so niche tracked items are not missed.
-    General category deals must meet worthy rate, worthy count, AND comment count simultaneously
-    to prevent cold 0-comment items from leaking into digests.
+    - Custom keyword rules: always qualify once price/exclude/platform/freshness/URL-dedup pass.
+    - General category deals: require BOTH comments >= min_comment_count (default 15)
+      AND worthy_rate >= min_worthy_rate (default 75%) to surface hot discussions while
+      blocking heavily downvoted deals.
     """
     if deal.matched_rules:
         return True
 
-    if deal.worthy < config.effective_min_worthy_count:
-        return False
     if deal.comments < config.effective_min_comment_count:
         return False
     if deal.worthy_rate < config.effective_min_worthy_rate:
@@ -223,6 +222,7 @@ def process_deals(
 
     allowed_categories = set(config.categories)
     allowed_platforms = set(config.platforms)
+    seen_batch_urls: set[str] = set()
 
     for deal in raw_deals:
         # 0. Freshness gate: drop stale deals older than max_age_hours (e.g. 1-month-old search hits)
@@ -230,6 +230,12 @@ def process_deals(
             if effective_now - deal.pub_timestamp > max_age_seconds:
                 stats.stale_filtered += 1
                 continue
+
+        # 0b. Intra-batch duplicate link guard
+        norm_url = normalize_dedup_url(deal.url)
+        if norm_url and norm_url in seen_batch_urls:
+            stats.duplicate_filtered += 1
+            continue
 
         full_text = f"{deal.title} {deal.mall} {deal.snippet}".lower()
 
@@ -253,9 +259,9 @@ def process_deals(
             stats.scope_filtered += 1
             continue
 
-        # 5. 72h ID dedup + price-drop re-push check
+        # 5. Strict 14-day article_id + normalized URL dedup
         if not skip_dedup:
-            is_dup, is_drop, prev_price = state.check_duplicate(deal, now_ts=now_ts)
+            is_dup, is_drop, prev_price = state.check_duplicate(deal, now_ts=effective_now)
             if is_dup:
                 stats.duplicate_filtered += 1
                 continue
@@ -263,12 +269,14 @@ def process_deals(
                 deal.is_price_drop = True
                 deal.previous_price = prev_price
 
-        # 6. Super deal flag & pure-rule quality gate
+        # 6. Super deal flag & quality gate
         deal.is_super_deal = is_super_deal(deal)
         if not passes_quality_gate(deal, config):
             stats.quality_filtered += 1
             continue
 
+        if norm_url:
+            seen_batch_urls.add(norm_url)
         deal.score = compute_score(deal)
         candidates.append(deal)
 

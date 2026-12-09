@@ -62,7 +62,7 @@ class TestProcessor(unittest.TestCase):
         self.assertTrue(match_keyword_rule(good, rule))
         self.assertFalse(match_keyword_rule(used, rule))
 
-    def test_dedup_and_price_drop_repush(self) -> None:
+    def test_strict_id_and_url_dedup_within_14_days(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = StateStore(Path(tmp) / "state.json")
             cfg = MonitorConfig(categories=["电脑数码"])
@@ -71,18 +71,23 @@ class TestProcessor(unittest.TestCase):
             d1 = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 649.0)
             state.mark_pushed([d1], now_ts=now_ts)
 
-            # Same price within 72h -> skipped
-            d1_same = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 649.0)
-            res_same = process_deals([d1_same], cfg, state, now_ts=now_ts + 3600)
-            self.assertEqual(len(res_same.digest_deals), 0)
-            self.assertEqual(res_same.stats.duplicate_filtered, 1)
+            # Same article_id within 14 days -> strictly skipped even if price changes
+            d1_again = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 599.0)
+            res_same_id = process_deals([d1_again], cfg, state, now_ts=now_ts + 3600)
+            self.assertEqual(len(res_same_id.digest_deals), 0)
+            self.assertEqual(res_same_id.stats.duplicate_filtered, 1)
 
-            # Significant price drop (>= 5% or >= 10 RMB) -> re-pushed with flag
-            d1_drop = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 599.0)
-            res_drop = process_deals([d1_drop], cfg, state, now_ts=now_ts + 3600)
-            self.assertEqual(len(res_drop.digest_deals), 1)
-            self.assertTrue(res_drop.digest_deals[0].is_price_drop)
-            self.assertEqual(res_drop.digest_deals[0].previous_price, 649.0)
+            # Different article_id pointing to the same normalized URL (with query params) -> strictly skipped!
+            d_same_url = _make_deal("9999", "致态 TiPlus7100 2TB 固态硬盘", 649.0)
+            d_same_url.url = "https://www.smzdm.com/p/1001/?from=app_share#top"
+            res_same_url = process_deals([d_same_url], cfg, state, now_ts=now_ts + 7200)
+            self.assertEqual(len(res_same_url.digest_deals), 0)
+            self.assertEqual(res_same_url.stats.duplicate_filtered, 1)
+
+            # After 14 days -> allowed again
+            d1_after_14d = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 649.0)
+            res_after = process_deals([d1_after_14d], cfg, state, now_ts=now_ts + 15 * 86400)
+            self.assertEqual(len(res_after.digest_deals), 1)
 
     def test_similar_deal_merge_keeps_lower_price(self) -> None:
         d_high = _make_deal("201", "京东自营 致态 TiPlus7100 2TB NVMe 固态硬盘 券后价", 629.0, worthy=80)
@@ -106,24 +111,24 @@ class TestProcessor(unittest.TestCase):
                 block_words=["二手"],
             )
             deals = [
-                _make_deal("1", "普通好价键盘", 199.0, mall="京东", worthy=15, unworthy=3),  # fails strict 88%/30
-                _make_deal("2", "大促神价键盘", 199.0, mall="京东", worthy=160, unworthy=5),  # passes strict + super deal
-                _make_deal("3", "大促神价键盘 拼多多", 189.0, mall="拼多多百亿补贴", worthy=190, unworthy=2),  # wrong platform
-                _make_deal("4", "二手大促神价键盘", 149.0, mall="京东", worthy=190, unworthy=2),  # blocked
+                _make_deal("1", "普通好价键盘", 199.0, mall="京东", worthy=15, unworthy=3, comments=18),  # fails strict 88%/30
+                _make_deal("2", "大促神价键盘", 199.0, mall="京东", worthy=160, unworthy=5, comments=40),  # passes strict + super deal
+                _make_deal("3", "大促神价键盘 拼多多", 189.0, mall="拼多多百亿补贴", worthy=190, unworthy=2, comments=40),  # wrong platform
+                _make_deal("4", "二手大促神价键盘", 149.0, mall="京东", worthy=190, unworthy=2, comments=40),  # blocked
             ]
             res = process_deals(deals, cfg, state)
             self.assertEqual([d.article_id for d in res.digest_deals], ["2"])
             self.assertEqual([d.article_id for d in res.high_priority_deals], ["2"])
 
-    def test_zero_comment_or_cold_deals_rejected_even_with_official_tag(self) -> None:
+    def test_comment_15_and_worthy_rate_gate(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = StateStore(Path(tmp) / "state.json")
-            cfg = MonitorConfig(categories=["电脑数码"], min_worthy_count=10, min_comment_count=5)
+            cfg = MonitorConfig(categories=["电脑数码"], min_worthy_rate=75.0, min_comment_count=15)
             deals = [
                 _make_deal("c0", "0评0值精选冷门货", 99.0, worthy=0, unworthy=0, comments=0, official_tags=["精选"]),
-                _make_deal("c1", "有值但0评论冷门货", 99.0, worthy=25, unworthy=0, comments=0),
-                _make_deal("c2", "有评论但值数太低", 99.0, worthy=3, unworthy=0, comments=20),
-                _make_deal("c3", "真正热门高值高评好价", 199.0, worthy=35, unworthy=2, comments=18),
+                _make_deal("c1", "评论不足15条", 99.0, worthy=25, unworthy=0, comments=14),
+                _make_deal("c2", "评论超15但全在骂不值(差评)", 99.0, worthy=3, unworthy=12, comments=25),
+                _make_deal("c3", "评论>=15且值率>=75%(哪怕值数仅6)", 199.0, worthy=6, unworthy=1, comments=16),
             ]
             res = process_deals(deals, cfg, state)
             self.assertEqual([d.article_id for d in res.digest_deals], ["c3"])

@@ -1,13 +1,12 @@
 name: SMZDM Deal Monitor
 
 on:
-  schedule:
-    # 每小时第 52 分钟错峰触发（避开整点/5分拥堵队列；UTC 23:52 = 北京时间 07:52，约 08:00 准点发早报）
-    - cron: '52 * * * *'
+  # 由 Cloudflare Worker (smzdm-cron-trigger) 准点触发：
+  # 白天 08:00-23:50 每 10 分钟一次 (*/10 0-15 * * * UTC)，夜间 00:00-07:00 每小时静默缓存 (0 16-23 * * * UTC)
   workflow_dispatch:
     inputs:
       run_mode:
-        description: '运行模式（手动测试默认 normal，立即执行并推送）'
+        description: '运行模式（Cloudflare 定时传 auto；手动测试默认 normal 立即推送）'
         required: true
         default: 'normal'
         type: choice

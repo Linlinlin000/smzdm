@@ -59,8 +59,8 @@ class MonitorConfig:
     keyword_rules: List[KeywordRule] = field(default_factory=list)
     block_words: List[str] = field(default_factory=list)
     min_worthy_rate: float = 75.0
-    min_worthy_count: int = 10
-    min_comment_count: int = 5
+    min_worthy_count: int = 0
+    min_comment_count: int = 15
     digest_limit: int = 12
     morning_digest_limit: int = 18
     quiet_start: Tuple[int, int] = (0, 0)
@@ -77,7 +77,7 @@ class MonitorConfig:
 
     @property
     def effective_min_comment_count(self) -> int:
-        return max(self.min_comment_count, 15) if self.promo_strict_mode else self.min_comment_count
+        return max(self.min_comment_count, 30) if self.promo_strict_mode else self.min_comment_count
 
 
 @dataclass

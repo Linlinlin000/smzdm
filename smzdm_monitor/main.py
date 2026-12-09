@@ -16,7 +16,6 @@ from .wxpusher import (
     WxPusherClient,
     format_digest_html,
     format_error_alert_html,
-    format_high_priority_html,
 )
 
 logger = logging.getLogger("smzdm_monitor")
@@ -37,10 +36,11 @@ def determine_run_mode(
 ) -> str:
     """Decide whether this execution should run in 'morning', 'quiet', or 'normal' mode.
 
-    Cron runs at minute :55 every hour (e.g. 07:55 CST -> ~08:00 morning digest).
-    We apply a 10-minute lead window before quiet_start and quiet_end so that:
-      - 23:55 enters quiet mode for quiet_hours 00:00-08:00
-      - 07:55 triggers the 08:00 morning digest (once per day)
+    Cloudflare Worker triggers every 10 minutes during daytime (08:00-23:50 CST) and
+    hourly during quiet hours (00:00-07:00 CST):
+      - [quiet_end - 5min, quiet_end + 9min] (07:55-08:09 CST) -> 'morning' (once/day)
+      - [quiet_start, quiet_end - 5min)      (00:00-07:54 CST) -> 'quiet'
+      - otherwise                            (08:10-23:59 CST) -> 'normal' (10-min fast alerts)
     """
     mode = (override_mode or "auto").strip().lower()
     if mode in ("normal", "morning", "quiet"):
@@ -54,9 +54,9 @@ def determine_run_mode(
     now_min = now_cst.hour * 60 + now_cst.minute
     today_str = now_cst.strftime("%Y-%m-%d")
 
-    # 1. Morning digest window: [quiet_end - 10min, quiet_end + 55min]
-    morning_start = (end_min - 10) % 1440
-    morning_end = (end_min + 55) % 1440
+    # 1. Morning digest window: [quiet_end - 5min, quiet_end + 9min] (e.g. 07:55 - 08:09 CST)
+    morning_start = (end_min - 5) % 1440
+    morning_end = (end_min + 9) % 1440
     in_morning_window = (
         morning_start <= now_min <= morning_end
         if morning_start <= morning_end
@@ -65,9 +65,9 @@ def determine_run_mode(
     if in_morning_window and last_morning_report_date != today_str:
         return "morning"
 
-    # 2. Quiet hours window: [quiet_start - 10min, quiet_end - 10min)
-    eff_start = (start_min - 10) % 1440
-    eff_end = (end_min - 10) % 1440
+    # 2. Quiet hours window: [quiet_start, quiet_end - 5min) (e.g. 00:00 - 07:54 CST)
+    eff_start = start_min
+    eff_end = (end_min - 5) % 1440
     in_quiet = (
         eff_start <= now_min < eff_end
         if eff_start < eff_end
@@ -76,7 +76,7 @@ def determine_run_mode(
     if in_quiet:
         return "quiet"
 
-    # 3. Fallback catch-up: if 08:00 cron was severely delayed and night_buffer is still waiting
+    # 3. Fallback catch-up: if 08:00 trigger was missed and night_buffer is still waiting
     if has_night_buffer and last_morning_report_date != today_str:
         return "morning"
 
@@ -213,7 +213,7 @@ def run_monitor(
             now_ts=now_ts,
         )
         buffered = list(state.night_buffer)
-        # Re-apply block words and 24h freshness in case user updated Issue #1 overnight
+        # Re-apply block words, strict URL/ID dedup, and freshness in case Issue #1 changed overnight
         if buffered:
             filtered_buf: List[Deal] = []
             for d in buffered:
@@ -221,6 +221,9 @@ def run_monitor(
                 if any(bw in full_text for bw in config.block_words):
                     continue
                 if d.pub_timestamp > 0 and (now_ts - d.pub_timestamp) > 30 * 3600:
+                    continue
+                is_dup, _, _ = state.check_duplicate(d, now_ts=now_ts)
+                if is_dup:
                     continue
                 filtered_buf.append(d)
             buffered = filtered_buf
@@ -270,7 +273,8 @@ def run_monitor(
         )
         return receipt, pushed_count
 
-    # 5. Mode C: Normal Active Hourly Mode -> high-priority single alerts + 1 hourly digest
+    # 5. Mode C: Normal Active 10-Min Real-Time Mode (NO hourly digest)
+    # Push immediately whenever new custom keyword hits OR hot-comment deals (>=15 comments & >=75% worthy) appear
     result = process_deals(
         raw_deals,
         config,
@@ -280,41 +284,40 @@ def run_monitor(
         now_ts=now_ts,
     )
 
-    pushed_ids: Dict[str, Deal] = {}
+    deals_to_push = result.digest_deals
+    if deals_to_push:
+        kw_hits = [d for d in deals_to_push if d.matched_rules]
+        if len(kw_hits) == len(deals_to_push):
+            title = f"🎯 自定义商品命中（{time_str}｜共 {len(deals_to_push)} 条）"
+            summary = f"🎯 命中自定义商品：{deals_to_push[0].price_text} {deals_to_push[0].title}"
+        elif kw_hits:
+            title = f"⚡ 实时好价快讯（{time_str}｜含 {len(kw_hits)} 条自定义命中，共 {len(deals_to_push)} 条）"
+            summary = f"🎯 自定义命中+{len(deals_to_push) - len(kw_hits)}条热评好价（{time_str}）"
+        else:
+            title = f"⚡ 实时热评好价（{time_str}｜共 {len(deals_to_push)} 条）"
+            summary = f"⚡ 什么值得买热评好价（{time_str}｜共 {len(deals_to_push)} 条）"
 
-    # Track A: Standalone high-priority alerts (custom keyword hits / super deals)
-    for deal in result.high_priority_deals:
-        tag_prefix = "🎯 关键词命中" if deal.matched_rules else "🔥 全站神价"
-        alert_summary = f"{tag_prefix} | {deal.price_text} {deal.title}"
-        alert_html = format_high_priority_html(deal, full_time_str)
-        pusher.send_html(summary=alert_summary, html_content=alert_html, url=deal.url)
-        pushed_ids[deal.article_id] = deal
-
-    # Track B: Hourly digest (1 combined HTML message)
-    if result.digest_deals:
-        digest_html = format_digest_html(
-            deals=result.digest_deals,
-            title=f"🛒 什么值得买好价汇总（{time_str} | 共 {len(result.digest_deals)} 条）",
-            subtitle=f"{now.strftime('%m月%d日 %H:%M')} 全站精选",
+        subtitle = (
+            f"{now.strftime('%m月%d日 %H:%M')} · 10分钟实时监控"
+            f"（自定义命中 / 评论≥{config.effective_min_comment_count}且值率≥{config.effective_min_worthy_rate:.0f}%）"
+        )
+        card_html = format_digest_html(
+            deals=deals_to_push,
+            title=title,
+            subtitle=subtitle,
             is_morning=False,
             config=config,
         )
-        pusher.send_html(
-            summary=f"🛒 什么值得买好价汇总（{time_str}｜共 {len(result.digest_deals)} 条）",
-            html_content=digest_html,
-        )
-        for deal in result.digest_deals:
-            pushed_ids[deal.article_id] = deal
+        single_url = deals_to_push[0].url if len(deals_to_push) == 1 else None
+        pusher.send_html(summary=summary, html_content=card_html, url=single_url)
+        state.mark_pushed(deals_to_push, now_ts=now_ts)
     else:
-        logger.info("本小时无达标好价，静默跳过推送。")
-
-    if pushed_ids:
-        state.mark_pushed(list(pushed_ids.values()), now_ts=now_ts)
+        logger.info("本次 10 分钟巡检无新命中好价，静默跳过推送。")
 
     receipt = _build_status_receipt(
-        now, config, "常规每小时", pushed_count=len(pushed_ids)
+        now, config, "10分钟实时", pushed_count=len(deals_to_push)
     )
-    return receipt, len(pushed_ids)
+    return receipt, len(deals_to_push)
 
 
 def main() -> int:
@@ -360,18 +363,27 @@ def main() -> int:
     scraper = SmzdmScraper()
     pusher = WxPusherClient(app_token=app_token, uids=uids, dry_run=dry_run)
 
+    now_cst = datetime.now(CST)
     receipt, pushed_count = run_monitor(
         config=config,
         scraper=scraper,
         state=state,
         pusher=pusher,
+        now_cst=now_cst,
         override_mode=effective_override,
     )
     state.save()
     logger.info("运行完成：%s", receipt)
 
-    # Update pinned GitHub Issue status footer (skip during dry_run)
-    if issue_client and issue_number is not None and not dry_run:
+    # Throttle pinned Issue status edits on 10-min schedule: update on pushes, hourly :00, morning, failures, or manual runs
+    should_update_issue = (
+        pushed_count > 0
+        or now_cst.minute < 10
+        or state.consecutive_failures > 0
+        or effective_override != "auto"
+        or bool(config.parse_warnings)
+    )
+    if issue_client and issue_number is not None and not dry_run and should_update_issue:
         try:
             issue_client.update_issue_status(issue_number, original_issue_body, receipt)
         except Exception as exc:
