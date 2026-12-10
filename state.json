@@ -577,6 +577,20 @@
       "price": 175.02,
       "url": "https://www.smzdm.com/p/187408761",
       "title": "PLUS会员：迪卡侬 NH100 男款棉服 5870252"
+    },
+    "185774862": {
+      "first_seen": 1796865050,
+      "last_pushed": 1796865050,
+      "price": 17.6,
+      "url": "https://www.smzdm.com/p/185774862",
+      "title": "上次卖爆、每粒7毛：京觅 贵州修文猕猴桃绿心礼盒 24枚 70g+"
+    },
+    "187522358": {
+      "first_seen": 1796865050,
+      "last_pushed": 1796865050,
+      "price": 9941.51,
+      "url": "https://www.smzdm.com/p/187522358",
+      "title": "国家补贴、PLUS会员：苹果 Mac Mini A3534（M6、32GB、512GB、集成显卡） 台式机"
     }
   },
   "seen_urls": {
@@ -671,10 +685,12 @@
     "https://www.smzdm.com/p/187544407": 1796822446,
     "https://www.smzdm.com/p/187543763": 1796822446,
     "https://www.smzdm.com/p/187543212": 1796827245,
-    "https://www.smzdm.com/p/187408761": 1796827245
+    "https://www.smzdm.com/p/187408761": 1796827245,
+    "https://www.smzdm.com/p/185774862": 1796865050,
+    "https://www.smzdm.com/p/187522358": 1796865050
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T09:00:56+08:00"
+  "last_run_at": "2026-12-10T09:10:50+08:00"
 }
