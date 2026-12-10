@@ -633,6 +633,13 @@
       "price": 139.6,
       "url": "https://www.smzdm.com/p/187330273",
       "title": "鱻谣 大闸蟹 公蟹3.5-3.8两 8只"
+    },
+    "187547898": {
+      "first_seen": 1796869248,
+      "last_pushed": 1796869248,
+      "price": 715.5,
+      "url": "https://www.smzdm.com/p/187547898",
+      "title": "今日必买：staub 珐宝 X Kuromi魔法厨房珐琅锅 库洛米黑色 16cm"
     }
   },
   "seen_urls": {
@@ -735,10 +742,11 @@
     "https://www.smzdm.com/p/187215681": 1796866850,
     "https://www.smzdm.com/p/187440158": 1796866850,
     "https://www.smzdm.com/p/187429284": 1796866850,
-    "https://www.smzdm.com/p/187330273": 1796866850
+    "https://www.smzdm.com/p/187330273": 1796866850,
+    "https://www.smzdm.com/p/187547898": 1796869248
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T10:10:49+08:00"
+  "last_run_at": "2026-12-10T10:20:48+08:00"
 }
