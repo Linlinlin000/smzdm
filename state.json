@@ -731,6 +731,13 @@
       "price": 748.0,
       "url": "https://www.smzdm.com/p/187605746",
       "title": "11日20点、国家补贴、今日必买：石头 智净2.0 无线洗地机"
+    },
+    "187494584": {
+      "first_seen": 1796890245,
+      "last_pushed": 1796890245,
+      "price": 38.82,
+      "url": "https://www.smzdm.com/p/187494584",
+      "title": "今日必买：alienergy 外星人电解质水专业版pro共600mL×12瓶"
     }
   },
   "seen_urls": {
@@ -847,10 +854,11 @@
     "https://www.smzdm.com/p/187025196": 1796884247,
     "https://www.smzdm.com/p/187447482": 1796886657,
     "https://www.smzdm.com/p/187569975": 1796887244,
-    "https://www.smzdm.com/p/187605746": 1796887244
+    "https://www.smzdm.com/p/187605746": 1796887244,
+    "https://www.smzdm.com/p/187494584": 1796890245
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T16:00:48+08:00"
+  "last_run_at": "2026-12-10T16:10:45+08:00"
 }
