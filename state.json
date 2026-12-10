@@ -773,6 +773,13 @@
       "price": 13999.0,
       "url": "https://www.smzdm.com/p/187474098",
       "title": "英特尔 组装机（Core Ultra 7 270K PLUS、16GB、512GB、RTX 5070Ti）"
+    },
+    "187595199": {
+      "first_seen": 1796895647,
+      "last_pushed": 1796895647,
+      "price": 82.9,
+      "url": "https://www.smzdm.com/p/187595199",
+      "title": "涝河桥 gb2707真原切！涝河桥供港宁夏滩羊 原切半扇羊排净重3斤/袋"
     }
   },
   "seen_urls": {
@@ -895,10 +902,11 @@
     "https://www.smzdm.com/p/187504540": 1796892648,
     "https://www.smzdm.com/p/187593707": 1796893254,
     "https://www.smzdm.com/p/187559446": 1796893850,
-    "https://www.smzdm.com/p/187474098": 1796893850
+    "https://www.smzdm.com/p/187474098": 1796893850,
+    "https://www.smzdm.com/p/187595199": 1796895647
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T17:30:47+08:00"
+  "last_run_at": "2026-12-10T17:40:47+08:00"
 }
