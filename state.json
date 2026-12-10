@@ -717,6 +717,20 @@
       "price": null,
       "url": "https://www.smzdm.com/p/187447482",
       "title": "20点开始：清风双12囤货清单一次买齐 无套路来赢现金"
+    },
+    "187569975": {
+      "first_seen": 1796887244,
+      "last_pushed": 1796887244,
+      "price": 39.0,
+      "url": "https://www.smzdm.com/p/187569975",
+      "title": "特美刻 保温杯 草莓摩卡 500ml"
+    },
+    "187605746": {
+      "first_seen": 1796887244,
+      "last_pushed": 1796887244,
+      "price": 748.0,
+      "url": "https://www.smzdm.com/p/187605746",
+      "title": "11日20点、国家补贴、今日必买：石头 智净2.0 无线洗地机"
     }
   },
   "seen_urls": {
@@ -831,10 +845,12 @@
     "https://www.smzdm.com/p/187487067": 1796881248,
     "https://www.smzdm.com/p/187474180": 1796881848,
     "https://www.smzdm.com/p/187025196": 1796884247,
-    "https://www.smzdm.com/p/187447482": 1796886657
+    "https://www.smzdm.com/p/187447482": 1796886657,
+    "https://www.smzdm.com/p/187569975": 1796887244,
+    "https://www.smzdm.com/p/187605746": 1796887244
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T15:10:57+08:00"
+  "last_run_at": "2026-12-10T15:20:44+08:00"
 }
