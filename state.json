@@ -759,6 +759,20 @@
       "price": 66.9,
       "url": "https://www.smzdm.com/p/187593707",
       "title": "20点开始：天顺源 gb2707真原切！天顺源新西兰原切羔羊肉卷 2斤（2盒装）"
+    },
+    "187559446": {
+      "first_seen": 1796893850,
+      "last_pushed": 1796893850,
+      "price": 6.88,
+      "url": "https://www.smzdm.com/p/187559446",
+      "title": "思念 灌汤新一代三鲜水饺 1Kg约60只"
+    },
+    "187474098": {
+      "first_seen": 1796893850,
+      "last_pushed": 1796893850,
+      "price": 13999.0,
+      "url": "https://www.smzdm.com/p/187474098",
+      "title": "英特尔 组装机（Core Ultra 7 270K PLUS、16GB、512GB、RTX 5070Ti）"
     }
   },
   "seen_urls": {
@@ -879,10 +893,12 @@
     "https://www.smzdm.com/p/187494584": 1796890245,
     "https://www.smzdm.com/p/187595309": 1796891448,
     "https://www.smzdm.com/p/187504540": 1796892648,
-    "https://www.smzdm.com/p/187593707": 1796893254
+    "https://www.smzdm.com/p/187593707": 1796893254,
+    "https://www.smzdm.com/p/187559446": 1796893850,
+    "https://www.smzdm.com/p/187474098": 1796893850
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T17:00:54+08:00"
+  "last_run_at": "2026-12-10T17:10:50+08:00"
 }
