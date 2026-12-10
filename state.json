@@ -640,6 +640,13 @@
       "price": 715.5,
       "url": "https://www.smzdm.com/p/187547898",
       "title": "今日必买：staub 珐宝 X Kuromi魔法厨房珐琅锅 库洛米黑色 16cm"
+    },
+    "187597659": {
+      "first_seen": 1796871047,
+      "last_pushed": 1796871047,
+      "price": 4139.95,
+      "url": "https://www.smzdm.com/p/187597659",
+      "title": "vivo X300 Pro卫星通信版 16GB+512GB 简单白 蔡司2亿APO超级长焦 AI手机"
     }
   },
   "seen_urls": {
@@ -743,10 +750,11 @@
     "https://www.smzdm.com/p/187440158": 1796866850,
     "https://www.smzdm.com/p/187429284": 1796866850,
     "https://www.smzdm.com/p/187330273": 1796866850,
-    "https://www.smzdm.com/p/187547898": 1796869248
+    "https://www.smzdm.com/p/187547898": 1796869248,
+    "https://www.smzdm.com/p/187597659": 1796871047
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T10:40:48+08:00"
+  "last_run_at": "2026-12-10T10:50:47+08:00"
 }
