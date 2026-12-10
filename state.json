@@ -794,6 +794,20 @@
       "price": 31.0,
       "url": "https://www.smzdm.com/p/186989061",
       "title": "玛佐 法国进口 干白葡萄酒 11 度 750ml 葡萄品种:艾琳"
+    },
+    "187614692": {
+      "first_seen": 1796899248,
+      "last_pushed": 1796899248,
+      "price": 1640.0,
+      "url": "https://www.smzdm.com/p/187614692",
+      "title": "戴森 全新正品Supersonic系列 HD16 电吹风 落日玫瑰"
+    },
+    "187609828": {
+      "first_seen": 1796899248,
+      "last_pushed": 1796899248,
+      "price": 7.13,
+      "url": "https://www.smzdm.com/p/187609828",
+      "title": "今日必买：悦鲜活 鲜牛奶 260ml*4瓶 原生高钙巴氏杀菌乳 低温鲜奶"
     }
   },
   "seen_urls": {
@@ -919,10 +933,12 @@
     "https://www.smzdm.com/p/187474098": 1796893850,
     "https://www.smzdm.com/p/187595199": 1796895647,
     "https://www.smzdm.com/p/187500403": 1796897449,
-    "https://www.smzdm.com/p/186989061": 1796897449
+    "https://www.smzdm.com/p/186989061": 1796897449,
+    "https://www.smzdm.com/p/187614692": 1796899248,
+    "https://www.smzdm.com/p/187609828": 1796899248
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T18:30:48+08:00"
+  "last_run_at": "2026-12-10T18:40:48+08:00"
 }
