@@ -878,6 +878,13 @@
       "price": 19.97,
       "url": "https://www.smzdm.com/p/187620616",
       "title": "涝河桥 供港宁夏滩羊 原切羊杂净重1斤/袋 火锅煲汤食材"
+    },
+    "187598704": {
+      "first_seen": 1796908848,
+      "last_pushed": 1796908848,
+      "price": 36.6,
+      "url": "https://www.smzdm.com/p/187598704",
+      "title": "大牧汗 国产原切肥牛片540g 另有羊肉片推荐"
     }
   },
   "seen_urls": {
@@ -1015,10 +1022,11 @@
     "https://www.smzdm.com/p/187565318": 1796904648,
     "https://www.smzdm.com/p/187579683": 1796906450,
     "https://www.smzdm.com/p/187612884": 1796907650,
-    "https://www.smzdm.com/p/187620616": 1796908246
+    "https://www.smzdm.com/p/187620616": 1796908246,
+    "https://www.smzdm.com/p/187598704": 1796908848
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T21:10:46+08:00"
+  "last_run_at": "2026-12-10T21:20:48+08:00"
 }
