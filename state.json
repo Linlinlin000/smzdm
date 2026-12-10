@@ -745,6 +745,13 @@
       "price": 59.95,
       "url": "https://www.smzdm.com/p/187595309",
       "title": "草原宏宝 gb2707真原切！草原宏宝内蒙古手抓羊排2斤装 地标认证"
+    },
+    "187504540": {
+      "first_seen": 1796892648,
+      "last_pushed": 1796892648,
+      "price": 89.65,
+      "url": "https://www.smzdm.com/p/187504540",
+      "title": "1号会员店 22元/斤 精选进口原切牛肋排 净重4斤"
     }
   },
   "seen_urls": {
@@ -863,10 +870,11 @@
     "https://www.smzdm.com/p/187569975": 1796887244,
     "https://www.smzdm.com/p/187605746": 1796887244,
     "https://www.smzdm.com/p/187494584": 1796890245,
-    "https://www.smzdm.com/p/187595309": 1796891448
+    "https://www.smzdm.com/p/187595309": 1796891448,
+    "https://www.smzdm.com/p/187504540": 1796892648
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T16:40:47+08:00"
+  "last_run_at": "2026-12-10T16:50:48+08:00"
 }
