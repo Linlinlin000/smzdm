@@ -661,6 +661,13 @@
       "price": 4139.95,
       "url": "https://www.smzdm.com/p/187598154",
       "title": "国家补贴：vivo X300 Pro卫星通信版 16GB+512GB 纯粹黑 蔡司2亿APO超级长焦 AI手机"
+    },
+    "187600352": {
+      "first_seen": 1796874649,
+      "last_pushed": 1796874649,
+      "price": 291.2,
+      "url": "https://www.smzdm.com/p/187600352",
+      "title": "欧普照明 欧普（OPPLE）双纯铜电机风暖浴霸灯暖风照明排气一体集成吊顶卫生间浴室F165-E"
     }
   },
   "seen_urls": {
@@ -767,10 +774,11 @@
     "https://www.smzdm.com/p/187547898": 1796869248,
     "https://www.smzdm.com/p/187597659": 1796871047,
     "https://www.smzdm.com/p/187146693": 1796873447,
-    "https://www.smzdm.com/p/187598154": 1796874046
+    "https://www.smzdm.com/p/187598154": 1796874046,
+    "https://www.smzdm.com/p/187600352": 1796874649
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T11:40:46+08:00"
+  "last_run_at": "2026-12-10T11:50:49+08:00"
 }
