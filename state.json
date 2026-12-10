@@ -689,6 +689,13 @@
       "price": 29.97,
       "url": "https://www.smzdm.com/p/187593472",
       "title": "20点开始：天顺源 gb2707真原切！天顺源新西兰原切满肉羔羊脖骨羊蝎子 2斤"
+    },
+    "187487067": {
+      "first_seen": 1796881248,
+      "last_pushed": 1796881248,
+      "price": 29.9,
+      "url": "https://www.smzdm.com/p/187487067",
+      "title": "今日必买：得宝 湿水柔韧加厚抽纸4层80抽18包整箱"
     }
   },
   "seen_urls": {
@@ -799,10 +806,11 @@
     "https://www.smzdm.com/p/187600352": 1796874649,
     "https://www.smzdm.com/p/187593889": 1796875845,
     "https://www.smzdm.com/p/187581258": 1796877046,
-    "https://www.smzdm.com/p/187593472": 1796878247
+    "https://www.smzdm.com/p/187593472": 1796878247,
+    "https://www.smzdm.com/p/187487067": 1796881248
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T13:30:53+08:00"
+  "last_run_at": "2026-12-10T13:40:48+08:00"
 }
