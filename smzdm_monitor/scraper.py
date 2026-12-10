@@ -686,7 +686,7 @@ class SmzdmScraper:
             logger.error("所有全站数据源均抓取失败: %s", "; ".join(errors))
         return list(collected.values()), errors
 
-    def fetch_keyword_deals(self, rules: List[KeywordRule], max_queries: int = 15) -> Tuple[List[Deal], List[str]]:
+    def fetch_keyword_deals(self, rules: List[KeywordRule], max_queries: int = 30) -> Tuple[List[Deal], List[str]]:
         """Actively search SMZDM for each custom product keyword rule."""
         queries: List[str] = []
         for rule in rules:

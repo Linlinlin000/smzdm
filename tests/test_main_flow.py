@@ -163,9 +163,12 @@ class TestMainFlow(unittest.TestCase):
             receipt, pushed = run_monitor(cfg, scraper, state, pusher, now_cst=now)
 
             self.assertEqual(pushed, 2)
-            # Single clean combined real-time fast-alert card (no separate hourly digest spam)
+            # Single clean combined real-time fast-alert card with concrete product names in title
             self.assertEqual(pusher.send_html.call_count, 1)
-            self.assertIn("自定义命中", pusher.send_html.call_args.kwargs["summary"])
+            sent_summary = pusher.send_html.call_args.kwargs["summary"]
+            self.assertIn("AirPods 4", sent_summary)
+            self.assertIn("罗技 MX Master 3S", sent_summary)
+            self.assertNotIn("什么值得买热评好价", sent_summary)
             self.assertIn("10分钟实时", receipt)
             self.assertIn("k1", state.seen_deals)
             self.assertIn("r1", state.seen_deals)

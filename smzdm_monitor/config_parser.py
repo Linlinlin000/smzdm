@@ -238,6 +238,12 @@ def parse_issue_config(markdown_body: str) -> MonitorConfig:
                 cfg.min_worthy_count = max(0, int(val))
             elif "评论" in key:
                 cfg.min_comment_count = max(0, int(val))
+            elif "最低价格" in key or "低价过滤" in key:
+                price_num = re.search(r"(\d+(?:\.\d+)?)", val)
+                if price_num:
+                    cfg.min_price_hard_floor = max(0.0, float(price_num.group(1)))
+                else:
+                    cfg.parse_warnings.append(f"最低价格格式错误: {val}")
             elif "时效" in key or "小时内" in key:
                 hours_num = re.search(r"(\d+)", val)
                 if hours_num:

@@ -83,6 +83,27 @@ def determine_run_mode(
     return "normal"
 
 
+def _build_product_title(deals: List[Deal], prefix: str = "") -> Tuple[str, str]:
+    """Build concrete product-name push summary and card title (avoid generic boilerplate)."""
+    top = deals[0]
+    lead = f"{top.price_text} {top.title}".strip()
+    if len(deals) == 1:
+        summary = f"{prefix}{lead}".strip()
+        title = summary
+        return summary, title
+
+    # Show top product clearly + count of remaining items (and 2nd item if short enough)
+    short_top = top.title if len(top.title) <= 28 else top.title[:27] + "…"
+    second = deals[1]
+    short_second = second.title if len(second.title) <= 20 else second.title[:19] + "…"
+    if len(deals) == 2:
+        summary = f"{prefix}{top.price_text} {short_top} / {second.price_text} {short_second}"
+    else:
+        summary = f"{prefix}{top.price_text} {short_top} 等{len(deals)}件"
+    title = f"{prefix}{top.price_text} {short_top} 等{len(deals)}件"
+    return summary, title
+
+
 def _build_status_receipt(
     now_cst: datetime,
     config: MonitorConfig,
@@ -252,16 +273,17 @@ def run_monitor(
 
         pushed_count = 0
         if morning_deals:
+            morning_summary, morning_title = _build_product_title(morning_deals, prefix="🌅 早报：")
             html_body = format_digest_html(
                 deals=morning_deals,
-                title=f"🌅 什么值得买 08:00 好价早报（共 {len(morning_deals)} 条）",
-                subtitle=f"{now.strftime('%m月%d日')} 夜间精华 + 早间最新好价（已校验有效）",
+                title=morning_title,
+                subtitle=f"{now.strftime('%m月%d日')} 08:00 夜间精华 + 早间最新好价（共 {len(morning_deals)} 件，已校验有效）",
                 is_morning=True,
                 config=config,
                 expired_filtered=expired_count,
             )
             pusher.send_html(
-                summary=f"🌅 08:00 什么值得买好价早报（共 {len(morning_deals)} 条精选）",
+                summary=morning_summary,
                 html_content=html_body,
             )
             state.mark_pushed(morning_deals, now_ts=now_ts)
@@ -291,19 +313,12 @@ def run_monitor(
     deals_to_push = result.digest_deals
     if deals_to_push:
         kw_hits = [d for d in deals_to_push if d.matched_rules]
-        if len(kw_hits) == len(deals_to_push):
-            title = f"🎯 自定义商品命中（{time_str}｜共 {len(deals_to_push)} 条）"
-            summary = f"🎯 命中自定义商品：{deals_to_push[0].price_text} {deals_to_push[0].title}"
-        elif kw_hits:
-            title = f"⚡ 实时好价快讯（{time_str}｜含 {len(kw_hits)} 条自定义命中，共 {len(deals_to_push)} 条）"
-            summary = f"🎯 自定义命中+{len(deals_to_push) - len(kw_hits)}条热评好价（{time_str}）"
-        else:
-            title = f"⚡ 实时热评好价（{time_str}｜共 {len(deals_to_push)} 条）"
-            summary = f"⚡ 什么值得买热评好价（{time_str}｜共 {len(deals_to_push)} 条）"
+        prefix = "🎯 " if kw_hits else ""
+        summary, title = _build_product_title(deals_to_push, prefix=prefix)
 
         subtitle = (
-            f"{now.strftime('%m月%d日 %H:%M')} · 10分钟实时监控"
-            f"（自定义命中 / 评论≥{config.effective_min_comment_count}且值率≥{config.effective_min_worthy_rate:.0f}%）"
+            f"{now.strftime('%m月%d日 %H:%M')} · 共 {len(deals_to_push)} 件"
+            + (f"（含 {len(kw_hits)} 件自定义命中）" if kw_hits else "")
         )
         card_html = format_digest_html(
             deals=deals_to_push,

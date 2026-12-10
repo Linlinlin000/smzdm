@@ -61,6 +61,10 @@ class MonitorConfig:
     min_worthy_rate: float = 75.0
     min_worthy_count: int = 0
     min_comment_count: int = 15
+    low_price_threshold: float = 10.0
+    low_price_min_comments: int = 60
+    low_price_min_worthy_rate: float = 90.0
+    min_price_hard_floor: float = 0.0
     max_age_hours: int = 6
     digest_limit: int = 12
     morning_digest_limit: int = 18

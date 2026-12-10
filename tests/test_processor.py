@@ -133,6 +133,43 @@ class TestProcessor(unittest.TestCase):
             res = process_deals(deals, cfg, state)
             self.assertEqual([d.article_id for d in res.digest_deals], ["c3"])
 
+    def test_low_price_under_10_rmb_stricter_gate_and_hard_floor(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = StateStore(Path(tmp) / "state.json")
+            cfg = MonitorConfig(categories=["日用百货"], min_worthy_rate=75.0, min_comment_count=15)
+            deals = [
+                _make_deal("lp1", "9.9元普通纸巾", 9.9, category="日用百货", worthy=20, unworthy=1, comments=25),  # blocked (<60 comments)
+                _make_deal("lp2", "5.9元差评小零食", 5.9, category="日用百货", worthy=40, unworthy=15, comments=80),  # blocked (<90% rate)
+                _make_deal("lp3", "1.9元全网神车抽纸", 1.9, category="日用百货", worthy=95, unworthy=5, comments=90),  # passes (>=60 cmt & >=90%)
+                _make_deal("np1", "19.9元正常商品", 19.9, category="日用百货", worthy=12, unworthy=1, comments=16),  # passes normal gate
+            ]
+            res = process_deals(deals, cfg, state)
+            self.assertEqual(sorted(d.article_id for d in res.digest_deals), ["lp3", "np1"])
+
+            # Optional hard floor blocks even mega-bargains under 10 RMB
+            cfg_hard = MonitorConfig(
+                categories=["日用百货"], min_worthy_rate=75.0, min_comment_count=15, min_price_hard_floor=10.0
+            )
+            res_hard = process_deals(deals, cfg_hard, state)
+            self.assertEqual([d.article_id for d in res_hard.digest_deals], ["np1"])
+
+    def test_mac_mini_m6_rule_under_4300(self) -> None:
+        rule, err = parse_keyword_rule(
+            "- Mac mini M6 / Macmini M6 -扩展坞 -支架 -底座 -防尘 -收纳 -电源线 | 2000-4300"
+        )
+        self.assertIsNone(err)
+        assert rule is not None
+
+        hit1 = _make_deal("m1", "Apple Mac mini 2026款 M6芯片 16G 256G", 4199.0)
+        hit2 = _make_deal("m2", "国补 Macmini M6 迷你主机", 3899.0)
+        dock = _make_deal("m3", "适用 Mac mini M6 雷电扩展坞底座", 299.0)
+        over = _make_deal("m4", "Apple Mac mini M6 24G 512G", 4899.0)
+
+        self.assertTrue(match_keyword_rule(hit1, rule))
+        self.assertTrue(match_keyword_rule(hit2, rule))
+        self.assertFalse(match_keyword_rule(dock, rule))
+        self.assertFalse(match_keyword_rule(over, rule))
+
     def test_stale_old_deals_rejected_even_when_matching_custom_keyword(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = StateStore(Path(tmp) / "state.json")

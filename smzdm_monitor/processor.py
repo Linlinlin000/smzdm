@@ -189,12 +189,30 @@ def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
     """Check whether a deal meets the 10-min real-time push rules.
 
     - Custom keyword rules: always qualify once price/exclude/platform/freshness/URL-dedup pass.
-    - General category deals: require BOTH comments >= min_comment_count (default 15)
-      AND worthy_rate >= min_worthy_rate (default 75%) to surface hot discussions while
-      blocking heavily downvoted deals.
+    - General category deals:
+      * If optional hard min_price_hard_floor is set, drop deals below it.
+      * For low-price items (< 10 RMB by default), enforce a much stricter mega-bargain gate
+        (comments >= 60 AND worthy_rate >= 90%) to filter out noisy cheap trinkets/snacks.
+      * Otherwise require comments >= min_comment_count (default 15) AND worthy_rate >= min_worthy_rate (75%).
     """
     if deal.matched_rules:
         return True
+
+    if (
+        config.min_price_hard_floor > 0
+        and deal.price_value is not None
+        and deal.price_value < config.min_price_hard_floor
+    ):
+        return False
+
+    if (
+        config.low_price_threshold > 0
+        and deal.price_value is not None
+        and deal.price_value < config.low_price_threshold
+    ):
+        req_comments = max(config.effective_min_comment_count, config.low_price_min_comments)
+        req_rate = max(config.effective_min_worthy_rate, config.low_price_min_worthy_rate)
+        return deal.comments >= req_comments and deal.worthy_rate >= req_rate
 
     if deal.comments < config.effective_min_comment_count:
         return False
