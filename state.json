@@ -864,6 +864,13 @@
       "price": 35.7,
       "url": "https://www.smzdm.com/p/187579683",
       "title": "佳农 烟台红富士苹果 净重10斤 一级果 单果重160g+"
+    },
+    "187612884": {
+      "first_seen": 1796907650,
+      "last_pushed": 1796907650,
+      "price": 78.1,
+      "url": "https://www.smzdm.com/p/187612884",
+      "title": "博皓 5012脉冲式电动冲牙器 黛粉 一年质保 配2喷嘴"
     }
   },
   "seen_urls": {
@@ -999,10 +1006,11 @@
     "https://www.smzdm.com/p/187625841": 1796904648,
     "https://www.smzdm.com/p/187514371": 1796904648,
     "https://www.smzdm.com/p/187565318": 1796904648,
-    "https://www.smzdm.com/p/187579683": 1796906450
+    "https://www.smzdm.com/p/187579683": 1796906450,
+    "https://www.smzdm.com/p/187612884": 1796907650
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T20:50:46+08:00"
+  "last_run_at": "2026-12-10T21:00:50+08:00"
 }
