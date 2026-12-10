@@ -752,6 +752,13 @@
       "price": 89.65,
       "url": "https://www.smzdm.com/p/187504540",
       "title": "1号会员店 22元/斤 精选进口原切牛肋排 净重4斤"
+    },
+    "187593707": {
+      "first_seen": 1796893254,
+      "last_pushed": 1796893254,
+      "price": 66.9,
+      "url": "https://www.smzdm.com/p/187593707",
+      "title": "20点开始：天顺源 gb2707真原切！天顺源新西兰原切羔羊肉卷 2斤（2盒装）"
     }
   },
   "seen_urls": {
@@ -871,10 +878,11 @@
     "https://www.smzdm.com/p/187605746": 1796887244,
     "https://www.smzdm.com/p/187494584": 1796890245,
     "https://www.smzdm.com/p/187595309": 1796891448,
-    "https://www.smzdm.com/p/187504540": 1796892648
+    "https://www.smzdm.com/p/187504540": 1796892648,
+    "https://www.smzdm.com/p/187593707": 1796893254
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T16:50:48+08:00"
+  "last_run_at": "2026-12-10T17:00:54+08:00"
 }
