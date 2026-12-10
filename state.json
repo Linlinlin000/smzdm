@@ -815,6 +815,13 @@
       "price": 156.63,
       "url": "https://www.smzdm.com/p/187473406",
       "title": "探路者 20L轻量环保登山包 落霞橙 旅行背包"
+    },
+    "187366494": {
+      "first_seen": 1796900449,
+      "last_pushed": 1796900449,
+      "price": 45.0,
+      "url": "https://www.smzdm.com/p/187366494",
+      "title": "京东家政 可用E卡-京东家政 2小时保洁 单次兑换券 适用面积＜55平米"
     }
   },
   "seen_urls": {
@@ -943,10 +950,11 @@
     "https://www.smzdm.com/p/186989061": 1796897449,
     "https://www.smzdm.com/p/187614692": 1796899248,
     "https://www.smzdm.com/p/187609828": 1796899248,
-    "https://www.smzdm.com/p/187473406": 1796899855
+    "https://www.smzdm.com/p/187473406": 1796899855,
+    "https://www.smzdm.com/p/187366494": 1796900449
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T18:50:55+08:00"
+  "last_run_at": "2026-12-10T19:00:49+08:00"
 }
