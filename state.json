@@ -591,6 +591,13 @@
       "price": 9941.51,
       "url": "https://www.smzdm.com/p/187522358",
       "title": "国家补贴、PLUS会员：苹果 Mac Mini A3534（M6、32GB、512GB、集成显卡） 台式机"
+    },
+    "187566694": {
+      "first_seen": 1796865645,
+      "last_pushed": 1796865645,
+      "price": 333.0,
+      "url": "https://www.smzdm.com/p/187566694",
+      "title": "苏泊尔 铁锅有钛铁不粘无涂层不粘炒锅家用炒菜锅免开锅电磁炉燃气灶通用 32cm"
     }
   },
   "seen_urls": {
@@ -687,10 +694,11 @@
     "https://www.smzdm.com/p/187543212": 1796827245,
     "https://www.smzdm.com/p/187408761": 1796827245,
     "https://www.smzdm.com/p/185774862": 1796865050,
-    "https://www.smzdm.com/p/187522358": 1796865050
+    "https://www.smzdm.com/p/187522358": 1796865050,
+    "https://www.smzdm.com/p/187566694": 1796865645
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T09:10:50+08:00"
+  "last_run_at": "2026-12-10T09:20:45+08:00"
 }
