@@ -710,6 +710,13 @@
       "price": 118.0,
       "url": "https://www.smzdm.com/p/187025196",
       "title": "Domaine Thunevin-Calvet 车库酒鼻祖！图内文酒庄 Bad Boy 法国波尔多干红葡萄酒 750mL"
+    },
+    "187447482": {
+      "first_seen": 1796886657,
+      "last_pushed": 1796886657,
+      "price": null,
+      "url": "https://www.smzdm.com/p/187447482",
+      "title": "20点开始：清风双12囤货清单一次买齐 无套路来赢现金"
     }
   },
   "seen_urls": {
@@ -823,10 +830,11 @@
     "https://www.smzdm.com/p/187593472": 1796878247,
     "https://www.smzdm.com/p/187487067": 1796881248,
     "https://www.smzdm.com/p/187474180": 1796881848,
-    "https://www.smzdm.com/p/187025196": 1796884247
+    "https://www.smzdm.com/p/187025196": 1796884247,
+    "https://www.smzdm.com/p/187447482": 1796886657
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T15:00:49+08:00"
+  "last_run_at": "2026-12-10T15:10:57+08:00"
 }
