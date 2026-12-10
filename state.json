@@ -598,6 +598,41 @@
       "price": 333.0,
       "url": "https://www.smzdm.com/p/187566694",
       "title": "苏泊尔 铁锅有钛铁不粘无涂层不粘炒锅家用炒菜锅免开锅电磁炉燃气灶通用 32cm"
+    },
+    "187559578": {
+      "first_seen": 1796866850,
+      "last_pushed": 1796866850,
+      "price": 35.63,
+      "url": "https://www.smzdm.com/p/187559578",
+      "title": "涝河桥 供港宁夏滩羊 原切羊蝎子净重2斤/袋 清炖火锅食材"
+    },
+    "187215681": {
+      "first_seen": 1796866850,
+      "last_pushed": 1796866850,
+      "price": 34.5,
+      "url": "https://www.smzdm.com/p/187215681",
+      "title": "玛佐 法国原瓶进口 波尔多AOC 干红葡萄酒750ml 赤霞珠梅洛混酿"
+    },
+    "187440158": {
+      "first_seen": 1796866850,
+      "last_pushed": 1796866850,
+      "price": 58.0,
+      "url": "https://www.smzdm.com/p/187440158",
+      "title": "露颂 德国进口 雷司令 半甜白葡萄酒 摩泽尔产区 750ml"
+    },
+    "187429284": {
+      "first_seen": 1796866850,
+      "last_pushed": 1796866850,
+      "price": 123.2,
+      "url": "https://www.smzdm.com/p/187429284",
+      "title": "鱻谣 大闸蟹 全母蟹3-3.3两 6只 礼盒装"
+    },
+    "187330273": {
+      "first_seen": 1796866850,
+      "last_pushed": 1796866850,
+      "price": 139.6,
+      "url": "https://www.smzdm.com/p/187330273",
+      "title": "鱻谣 大闸蟹 公蟹3.5-3.8两 8只"
     }
   },
   "seen_urls": {
@@ -695,10 +730,15 @@
     "https://www.smzdm.com/p/187408761": 1796827245,
     "https://www.smzdm.com/p/185774862": 1796865050,
     "https://www.smzdm.com/p/187522358": 1796865050,
-    "https://www.smzdm.com/p/187566694": 1796865645
+    "https://www.smzdm.com/p/187566694": 1796865645,
+    "https://www.smzdm.com/p/187559578": 1796866850,
+    "https://www.smzdm.com/p/187215681": 1796866850,
+    "https://www.smzdm.com/p/187440158": 1796866850,
+    "https://www.smzdm.com/p/187429284": 1796866850,
+    "https://www.smzdm.com/p/187330273": 1796866850
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T09:30:48+08:00"
+  "last_run_at": "2026-12-10T09:40:50+08:00"
 }
