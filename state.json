@@ -885,6 +885,13 @@
       "price": 36.6,
       "url": "https://www.smzdm.com/p/187598704",
       "title": "大牧汗 国产原切肥牛片540g 另有羊肉片推荐"
+    },
+    "187625976": {
+      "first_seen": 1796909448,
+      "last_pushed": 1796909448,
+      "price": 79.9,
+      "url": "https://www.smzdm.com/p/187625976",
+      "title": "鲁禧海岸 智利车厘子 礼盒装 4斤(净重) 大果 J 单果26-28mm"
     }
   },
   "seen_urls": {
@@ -1023,10 +1030,11 @@
     "https://www.smzdm.com/p/187579683": 1796906450,
     "https://www.smzdm.com/p/187612884": 1796907650,
     "https://www.smzdm.com/p/187620616": 1796908246,
-    "https://www.smzdm.com/p/187598704": 1796908848
+    "https://www.smzdm.com/p/187598704": 1796908848,
+    "https://www.smzdm.com/p/187625976": 1796909448
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T21:20:48+08:00"
+  "last_run_at": "2026-12-10T21:30:48+08:00"
 }
