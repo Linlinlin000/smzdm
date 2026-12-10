@@ -161,6 +161,16 @@ def _parse_quiet_hours(val: str) -> Optional[Tuple[Tuple[int, int], Tuple[int, i
     return (sh, sm), (eh, em)
 
 
+def _parse_clock_time(val: str) -> Optional[Tuple[int, int]]:
+    m = re.match(r"^(\d{1,2}):(\d{2})$", val.strip())
+    if not m:
+        return None
+    hh, mm = int(m.group(1)), int(m.group(2))
+    if not (0 <= hh <= 23 and 0 <= mm <= 59):
+        return None
+    return (hh, mm)
+
+
 def parse_issue_config(markdown_body: str) -> MonitorConfig:
     """Parse pinned GitHub Issue markdown into a validated MonitorConfig."""
     cfg = MonitorConfig()
@@ -252,6 +262,17 @@ def parse_issue_config(markdown_body: str) -> MonitorConfig:
                     cfg.parse_warnings.append(f"最大时效格式错误: {val}")
             elif "早报" in key and "上限" in key:
                 cfg.morning_digest_limit = max(1, min(50, int(val)))
+            elif ("晚报" in key or "复盘" in key) and "上限" in key:
+                cfg.evening_recap_limit = max(1, min(30, int(val)))
+            elif ("晚报" in key or "复盘" in key) and ("时间" in key or "时段" in key or "开关" in key):
+                if val.lower() in ("关闭", "无", "none", "off", "0", "否"):
+                    cfg.evening_recap_time = None
+                else:
+                    parsed_et = _parse_clock_time(val)
+                    if parsed_et:
+                        cfg.evening_recap_time = parsed_et
+                    else:
+                        cfg.parse_warnings.append(f"晚报复盘时间格式错误: {val}")
             elif "汇总上限" in key or "常规汇总" in key:
                 cfg.digest_limit = max(1, min(40, int(val)))
             elif "免打扰" in key:

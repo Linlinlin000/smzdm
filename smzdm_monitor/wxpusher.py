@@ -152,13 +152,17 @@ def format_digest_html(
     title: str,
     subtitle: str,
     is_morning: bool = False,
+    is_evening: bool = False,
     config: Optional[MonitorConfig] = None,
     expired_filtered: int = 0,
 ) -> str:
-    """Render an hourly or 08:00 morning digest HTML document for WxPusher."""
-    banner_bg = "#fff7e6" if is_morning else "#e6f4ff"
-    banner_border = "#ffd591" if is_morning else "#91caff"
-    banner_color = "#ad4e00" if is_morning else "#0958d9"
+    """Render a real-time, 08:00 morning, or 21:00 evening recap HTML document for WxPusher."""
+    if is_morning:
+        banner_bg, banner_border, banner_color = "#fff7e6", "#ffd591", "#ad4e00"
+    elif is_evening:
+        banner_bg, banner_border, banner_color = "#f9f0ff", "#d3adf7", "#531dab"
+    else:
+        banner_bg, banner_border, banner_color = "#e6f4ff", "#91caff", "#0958d9"
 
     parts: List[str] = [
         '<div style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;'
@@ -201,6 +205,8 @@ def format_digest_html(
     footer_notes: List[str] = []
     if is_morning and expired_filtered > 0:
         footer_notes.append(f"早报前校验已自动剔除 {expired_filtered} 条已过期/售罄夜间好价")
+    elif is_evening and expired_filtered > 0:
+        footer_notes.append(f"复盘前校验已自动剔除 {expired_filtered} 条今日已过期/售罄好价")
     if config and config.promo_strict_mode:
         footer_notes.append("当前已开启「大促严选模式」")
     if config and config.parse_warnings:

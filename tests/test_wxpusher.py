@@ -54,6 +54,17 @@ class TestWxPusher(unittest.TestCase):
         alert_html = format_high_priority_html(deal, "2026-12-08 14:00")
         self.assertIn("自定义商品命中", alert_html)
 
+        evening_html = format_digest_html(
+            [deal],
+            title="🌙 今晚复盘：¥599 测试耳机",
+            subtitle="12月10日 21:00 今日精选 Top 1",
+            is_evening=True,
+            config=cfg,
+            expired_filtered=3,
+        )
+        self.assertIn("#f9f0ff", evening_html)
+        self.assertIn("复盘前校验已自动剔除 3 条今日已过期/售罄好价", evening_html)
+
     def test_send_html_payload_and_summary_truncation(self) -> None:
         session = MagicMock()
         session.post.return_value = MagicMock(

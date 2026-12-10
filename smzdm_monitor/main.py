@@ -33,52 +33,66 @@ def determine_run_mode(
     last_morning_report_date: str,
     override_mode: str = "auto",
     has_night_buffer: bool = False,
+    last_evening_report_date: str = "",
 ) -> str:
-    """Decide whether this execution should run in 'morning', 'quiet', or 'normal' mode.
+    """Decide whether this execution should run in 'morning', 'evening', 'quiet', or 'normal' mode.
 
     Cloudflare Worker triggers every 10 minutes during daytime (08:00-23:50 CST) and
     hourly during quiet hours (00:00-07:00 CST):
-      - [quiet_end - 5min, quiet_end + 9min] (07:55-08:09 CST) -> 'morning' (once/day)
-      - [quiet_start, quiet_end - 5min)      (00:00-07:54 CST) -> 'quiet'
-      - otherwise                            (08:10-23:59 CST) -> 'normal' (10-min fast alerts)
+      - [quiet_end - 5min, quiet_end + 9min]      (07:55-08:09 CST) -> 'morning' (once/day)
+      - [quiet_start, quiet_end - 5min)           (00:00-07:54 CST) -> 'quiet'
+      - [evening_time - 5min, evening_time + 19m] (20:55-21:19 CST) -> 'evening' (once/day)
+      - otherwise                                 (08:10-23:59 CST) -> 'normal' (10-min fast alerts)
     """
     mode = (override_mode or "auto").strip().lower()
-    if mode in ("normal", "morning", "quiet"):
+    if mode in ("normal", "morning", "evening", "quiet"):
         return mode
-
-    start_min = config.quiet_start[0] * 60 + config.quiet_start[1]
-    end_min = config.quiet_end[0] * 60 + config.quiet_end[1]
-    if start_min == end_min:
-        return "normal"
 
     now_min = now_cst.hour * 60 + now_cst.minute
     today_str = now_cst.strftime("%Y-%m-%d")
 
-    # 1. Morning digest window: [quiet_end - 5min, quiet_end + 9min] (e.g. 07:55 - 08:09 CST)
-    morning_start = (end_min - 5) % 1440
-    morning_end = (end_min + 9) % 1440
-    in_morning_window = (
-        morning_start <= now_min <= morning_end
-        if morning_start <= morning_end
-        else (now_min >= morning_start or now_min <= morning_end)
-    )
-    if in_morning_window and last_morning_report_date != today_str:
-        return "morning"
+    start_min = config.quiet_start[0] * 60 + config.quiet_start[1]
+    end_min = config.quiet_end[0] * 60 + config.quiet_end[1]
 
-    # 2. Quiet hours window: [quiet_start, quiet_end - 5min) (e.g. 00:00 - 07:54 CST)
-    eff_start = start_min
-    eff_end = (end_min - 5) % 1440
-    in_quiet = (
-        eff_start <= now_min < eff_end
-        if eff_start < eff_end
-        else (now_min >= eff_start or now_min < eff_end)
-    )
-    if in_quiet:
-        return "quiet"
+    if start_min != end_min:
+        # 1. Morning digest window: [quiet_end - 5min, quiet_end + 9min] (e.g. 07:55 - 08:09 CST)
+        morning_start = (end_min - 5) % 1440
+        morning_end = (end_min + 9) % 1440
+        in_morning_window = (
+            morning_start <= now_min <= morning_end
+            if morning_start <= morning_end
+            else (now_min >= morning_start or now_min <= morning_end)
+        )
+        if in_morning_window and last_morning_report_date != today_str:
+            return "morning"
 
-    # 3. Fallback catch-up: if 08:00 trigger was missed and night_buffer is still waiting
-    if has_night_buffer and last_morning_report_date != today_str:
-        return "morning"
+        # 2. Quiet hours window: [quiet_start, quiet_end - 5min) (e.g. 00:00 - 07:54 CST)
+        eff_start = start_min
+        eff_end = (end_min - 5) % 1440
+        in_quiet = (
+            eff_start <= now_min < eff_end
+            if eff_start < eff_end
+            else (now_min >= eff_start or now_min < eff_end)
+        )
+        if in_quiet:
+            return "quiet"
+
+        # 3. Fallback catch-up: if 08:00 trigger was missed and night_buffer is still waiting
+        if has_night_buffer and last_morning_report_date != today_str:
+            return "morning"
+
+    # 4. Evening recap window: [evening_min - 5min, evening_min + 19min] (default 20:55 - 21:19 CST, once/day)
+    if config.evening_recap_time is not None and last_evening_report_date != today_str:
+        ev_min = config.evening_recap_time[0] * 60 + config.evening_recap_time[1]
+        ev_start = (ev_min - 5) % 1440
+        ev_end = (ev_min + 19) % 1440
+        in_evening_window = (
+            ev_start <= now_min <= ev_end
+            if ev_start <= ev_end
+            else (now_min >= ev_start or now_min <= ev_end)
+        )
+        if in_evening_window:
+            return "evening"
 
     return "normal"
 
@@ -183,6 +197,7 @@ def run_monitor(
         state.last_morning_report_date,
         override_mode,
         has_night_buffer=bool(state.night_buffer),
+        last_evening_report_date=state.last_evening_report_date,
     )
     logger.info("当前北京时间 %s | 执行模式: %s", full_time_str, run_mode)
 
@@ -319,6 +334,7 @@ def run_monitor(
                 html_content=html_body,
             )
             state.mark_pushed(morning_deals, now_ts=now_ts)
+            state.add_to_daily_recap_pool(morning_deals, today_str=today_str)
             pushed_count = len(morning_deals)
         else:
             logger.info("早报时段无达标好价，静默跳过。")
@@ -330,7 +346,134 @@ def run_monitor(
         )
         return receipt, pushed_count
 
-    # 5. Mode C: Normal Active 10-Min Real-Time Mode (NO hourly digest)
+    # 5. Mode C: 21:00 Evening Recap -> today's Top N still-available best deals
+    if run_mode == "evening":
+        today_start_ts = int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+        evening_max_age = max(config.max_age_hours, 22)
+        fresh_evening = process_deals(
+            raw_deals,
+            config,
+            state,
+            digest_limit=max(config.evening_recap_limit * 3, 30),
+            max_high_priority=5,
+            now_ts=now_ts,
+            skip_dedup=True,
+            max_age_hours=evening_max_age,
+        )
+        # Keep strictly today's deals (>= 00:00 CST today)
+        live_candidates = [
+            d for d in fresh_evening.digest_deals
+            if not (d.pub_timestamp > 0 and d.pub_timestamp < today_start_ts)
+        ]
+
+        live_ids = {d.article_id for d in raw_deals}
+        expired_ids = getattr(scraper, "last_expired_ids", set()) or set()
+        allowed_categories = set(config.categories)
+        allowed_platforms = set(config.platforms)
+
+        pooled_raw = state.get_daily_recap_pool(today_str)
+        pool_live_overlap: List[Deal] = []
+        pool_to_verify: List[Deal] = []
+        expired_count = 0
+
+        for d in pooled_raw:
+            full_text = f"{d.title} {d.mall} {d.snippet}".lower()
+            if any(bw in full_text for bw in config.block_words):
+                continue
+            if allowed_platforms and d.normalized_mall not in allowed_platforms:
+                continue
+            if not d.matched_rules and d.category not in allowed_categories:
+                continue
+            if (
+                not d.matched_rules
+                and config.min_price_hard_floor > 0
+                and d.price_value is not None
+                and d.price_value < config.min_price_hard_floor
+            ):
+                continue
+            if d.pub_timestamp > 0 and d.pub_timestamp < today_start_ts:
+                continue
+            if d.article_id in expired_ids:
+                expired_count += 1
+                continue
+            if d.article_id in live_ids:
+                pool_live_overlap.append(d)
+            else:
+                pool_to_verify.append(d)
+
+        verified_pool: List[Deal] = list(pool_live_overlap)
+        if pool_to_verify:
+            checked_pool, checked_expired = scraper.filter_available_deals(pool_to_verify, max_checks=20)
+            verified_pool.extend(checked_pool)
+            expired_count += checked_expired
+
+        # Merge live deals (freshest heat/price) + verified daytime pool deals (preserving custom/price badges)
+        merged_by_id: Dict[str, Deal] = {}
+        for d in live_candidates:
+            merged_by_id[d.article_id] = d
+        for d in verified_pool:
+            if d.article_id not in merged_by_id:
+                merged_by_id[d.article_id] = d
+            else:
+                target = merged_by_id[d.article_id]
+                scraper._merge_raw_deal(merged_by_id, d)
+                if not target.price_history_badge and d.price_history_badge:
+                    target.price_history_badge = d.price_history_badge
+                if not target.market_ref_text and d.market_ref_text:
+                    target.market_ref_text = d.market_ref_text
+                if not target.unit_price_text and d.unit_price_text:
+                    target.unit_price_text = d.unit_price_text
+                target.is_fast_lane = target.is_fast_lane or d.is_fast_lane
+                target.merged_count = max(target.merged_count, d.merged_count)
+
+        evening_candidates, _ = merge_similar_deals(list(merged_by_id.values()))
+        evening_candidates.sort(
+            key=lambda d: (bool(d.matched_rules), d.is_super_deal, d.score, d.worthy, d.comments),
+            reverse=True,
+        )
+        evening_deals = evening_candidates[: config.evening_recap_limit]
+        state.record_price_history(raw_deals, now_ts=now_ts)
+
+        recap_time_label = (
+            f"{config.evening_recap_time[0]:02d}:{config.evening_recap_time[1]:02d}"
+            if config.evening_recap_time is not None
+            else time_str
+        )
+        pushed_count = 0
+        if evening_deals:
+            _enrich_custom_market_refs(evening_deals, config, scraper, now_ts)
+            evening_summary, evening_title = _build_product_title(evening_deals, prefix="🌙 今晚复盘：")
+            html_body = format_digest_html(
+                deals=evening_deals,
+                title=evening_title,
+                subtitle=f"{now.strftime('%m月%d日')} {recap_time_label} 今日精选 Top {len(evening_deals)}（仍有效好价，错过可补单）",
+                is_evening=True,
+                config=config,
+                expired_filtered=expired_count,
+            )
+            pusher.send_html(
+                summary=evening_summary,
+                html_content=html_body,
+            )
+            # Mark any newly surfaced deals as pushed so the next 10-min run won't duplicate them
+            newly_pushed = [
+                d for d in evening_deals
+                if not state.check_duplicate(d, now_ts=now_ts)[0]
+            ]
+            if newly_pushed:
+                state.mark_pushed(newly_pushed, now_ts=now_ts)
+            pushed_count = len(evening_deals)
+        else:
+            logger.info("晚间复盘时段今日无达标有效好价，静默跳过。")
+
+        state.clear_daily_recap_pool()
+        state.last_evening_report_date = today_str
+        receipt = _build_status_receipt(
+            now, config, f"{recap_time_label}复盘", pushed_count=pushed_count
+        )
+        return receipt, pushed_count
+
+    # 6. Mode D: Normal Active 10-Min Real-Time Mode (NO hourly digest)
     # Push immediately whenever new custom keyword hits OR hot-comment deals (>=15 comments & >=75% worthy) appear
     result = process_deals(
         raw_deals,
@@ -364,6 +507,8 @@ def run_monitor(
         single_url = deals_to_push[0].url if len(deals_to_push) == 1 else None
         pusher.send_html(summary=summary, html_content=card_html, url=single_url)
         state.mark_pushed(deals_to_push, now_ts=now_ts)
+        if state.last_evening_report_date != today_str:
+            state.add_to_daily_recap_pool(deals_to_push, today_str=today_str)
     else:
         logger.info("本次 10 分钟巡检无新命中好价，静默跳过推送。")
 

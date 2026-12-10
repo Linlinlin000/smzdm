@@ -72,6 +72,8 @@ class MonitorConfig:
     max_age_hours: int = 6
     digest_limit: int = 12
     morning_digest_limit: int = 18
+    evening_recap_time: Optional[Tuple[int, int]] = (21, 0)
+    evening_recap_limit: int = 10
     quiet_start: Tuple[int, int] = (0, 0)
     quiet_end: Tuple[int, int] = (8, 0)
     parse_warnings: List[str] = field(default_factory=list)

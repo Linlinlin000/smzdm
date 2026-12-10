@@ -65,6 +65,46 @@ class TestMainFlow(unittest.TestCase):
             determine_run_mode(datetime(2026, 12, 9, 14, 30, tzinfo=CST), cfg, "2026-12-09"),
             "normal",
         )
+        # 21:00 triggers evening recap once per day
+        self.assertEqual(
+            determine_run_mode(
+                datetime(2026, 12, 9, 21, 0, tzinfo=CST),
+                cfg,
+                "2026-12-09",
+                last_evening_report_date="2026-12-08",
+            ),
+            "evening",
+        )
+        # 21:10 after evening recap already ran today returns to normal
+        self.assertEqual(
+            determine_run_mode(
+                datetime(2026, 12, 9, 21, 10, tzinfo=CST),
+                cfg,
+                "2026-12-09",
+                last_evening_report_date="2026-12-09",
+            ),
+            "normal",
+        )
+        # 21:10 catch-up if 21:00 was missed
+        self.assertEqual(
+            determine_run_mode(
+                datetime(2026, 12, 9, 21, 10, tzinfo=CST),
+                cfg,
+                "2026-12-09",
+                last_evening_report_date="2026-12-08",
+            ),
+            "evening",
+        )
+        # Evening recap disabled when evening_recap_time is None
+        cfg_no_ev = MonitorConfig(quiet_start=(0, 0), quiet_end=(8, 0), evening_recap_time=None)
+        self.assertEqual(
+            determine_run_mode(
+                datetime(2026, 12, 9, 21, 0, tzinfo=CST),
+                cfg_no_ev,
+                "2026-12-09",
+            ),
+            "normal",
+        )
 
     def test_night_quiet_then_morning_digest_with_expiry_filter(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -180,6 +220,105 @@ class TestMainFlow(unittest.TestCase):
             )
             self.assertEqual(pushed2, 0)
             self.assertEqual(pusher.send_html.call_count, 1)
+
+    def test_evening_2100_recap_merges_daytime_pool_and_filters_expired_and_yesterday(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "state.json"
+            state = StateStore(state_path)
+            rule, _ = parse_keyword_rule("- Mac mini M6 | 2000-4300")
+            assert rule is not None
+            cfg = MonitorConfig(
+                categories=["电脑数码"],
+                keyword_rules=[rule],
+                min_comment_count=15,
+                evening_recap_time=(21, 0),
+                evening_recap_limit=10,
+            )
+
+            scraper = MagicMock(spec=SmzdmScraper)
+            scraper._merge_raw_deal = SmzdmScraper._merge_raw_deal
+            scraper.last_expired_ids = set()
+            scraper.fetch_keyword_market_ref.return_value = ""
+            pusher = MagicMock(spec=WxPusherClient)
+
+            # 14:00 daytime normal run: pushes 2 deals -> both enter daily_recap_pool
+            day_ts = int(datetime(2026, 12, 10, 13, 30, tzinfo=CST).timestamp())
+            d_kw = _deal("kw1", "Apple Mac mini M6 16G 256G", 4199.0, worthy=8, unworthy=0)
+            d_kw.comments = 3
+            d_kw.pub_timestamp = day_ts
+            d_expired = _deal("exp1", "下午抢光的超值机械键盘", 199.0, worthy=40, unworthy=2)
+            d_expired.comments = 25
+            d_expired.pub_timestamp = day_ts
+
+            scraper.fetch_site_deals.return_value = ([d_expired], [])
+            scraper.fetch_keyword_deals.return_value = ([d_kw], [])
+
+            _, pushed_day = run_monitor(
+                cfg, scraper, state, pusher, now_cst=datetime(2026, 12, 10, 14, 0, tzinfo=CST)
+            )
+            self.assertEqual(pushed_day, 2)
+            self.assertEqual(len(state.daily_recap_pool), 2)
+            state.save(now_ts=int(datetime(2026, 12, 10, 14, 0, tzinfo=CST).timestamp()))
+
+            # Reload state from disk to confirm daily_recap_pool persistence
+            reloaded = StateStore(state_path)
+            reloaded.load()
+            self.assertEqual(len(reloaded.daily_recap_pool), 2)
+            self.assertEqual(reloaded.daily_recap_date, "2026-12-10")
+
+            # 21:00 evening recap run:
+            # - d_kw is still valid (verified by filter_available_deals)
+            # - d_expired is expired (dropped by filter_available_deals)
+            # - d_live_today is a hot deal active at 21:00 (not yet pushed earlier)
+            # - d_yesterday was posted yesterday 22:00 -> must be excluded from today's recap
+            today_evening_ts = int(datetime(2026, 12, 10, 19, 30, tzinfo=CST).timestamp())
+            yesterday_ts = int(datetime(2026, 12, 9, 22, 0, tzinfo=CST).timestamp())
+
+            d_live_today = _deal("live1", "致态 TiPlus7100 2TB 固态硬盘", 699.0, worthy=90, unworthy=3)
+            d_live_today.comments = 38
+            d_live_today.pub_timestamp = today_evening_ts
+
+            d_yesterday = _deal("old1", "昨晚发布的旧优惠耳机", 299.0, worthy=120, unworthy=2)
+            d_yesterday.comments = 50
+            d_yesterday.pub_timestamp = yesterday_ts
+
+            scraper.fetch_site_deals.return_value = ([d_live_today, d_yesterday], [])
+            scraper.fetch_keyword_deals.return_value = ([], [])
+            scraper.filter_available_deals.return_value = ([d_kw], 1)
+
+            receipt_ev, pushed_ev = run_monitor(
+                cfg,
+                scraper,
+                reloaded,
+                pusher,
+                now_cst=datetime(2026, 12, 10, 21, 0, tzinfo=CST),
+            )
+            self.assertEqual(pushed_ev, 2)
+            self.assertEqual(reloaded.last_evening_report_date, "2026-12-10")
+            self.assertEqual(len(reloaded.daily_recap_pool), 0)
+            self.assertIn("21:00复盘", receipt_ev)
+
+            last_call = pusher.send_html.call_args.kwargs
+            self.assertTrue(last_call["summary"].startswith("🌙 今晚复盘："))
+            self.assertIn("Mac mini M6", last_call["summary"])
+            self.assertIn("致态 TiPlus7100", last_call["html_content"])
+            self.assertNotIn("下午抢光的超值机械键盘", last_call["html_content"])
+            self.assertNotIn("昨晚发布的旧优惠耳机", last_call["html_content"])
+            self.assertIn("复盘前校验已自动剔除 1 条今日已过期/售罄好价", last_call["html_content"])
+            # Newly surfaced deal live1 is marked pushed so 21:10 won't re-push it
+            self.assertIn("live1", reloaded.seen_deals)
+
+            # 21:10 normal run with same d_live_today -> silent (no duplicate!)
+            prev_calls = pusher.send_html.call_count
+            _, pushed_2110 = run_monitor(
+                cfg,
+                scraper,
+                reloaded,
+                pusher,
+                now_cst=datetime(2026, 12, 10, 21, 10, tzinfo=CST),
+            )
+            self.assertEqual(pushed_2110, 0)
+            self.assertEqual(pusher.send_html.call_count, prev_calls)
 
 
 if __name__ == "__main__":

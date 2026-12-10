@@ -14,6 +14,7 @@ on:
           - normal
           - auto
           - morning
+          - evening
           - dry_run
 
 permissions:

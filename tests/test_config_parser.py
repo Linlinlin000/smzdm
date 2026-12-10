@@ -24,6 +24,8 @@ class TestConfigParser(unittest.TestCase):
         self.assertEqual(cfg.min_comment_count, 15)
         self.assertEqual(cfg.digest_limit, 12)
         self.assertEqual(cfg.morning_digest_limit, 18)
+        self.assertEqual(cfg.evening_recap_time, (21, 0))
+        self.assertEqual(cfg.evening_recap_limit, 10)
         self.assertEqual(cfg.quiet_start, (0, 0))
         self.assertEqual(cfg.quiet_end, (8, 0))
         self.assertEqual(cfg.parse_warnings, [])
@@ -75,6 +77,25 @@ class TestConfigParser(unittest.TestCase):
         self.assertEqual(cfg.quiet_start, (23, 0))
         self.assertEqual(cfg.quiet_end, (7, 30))
         self.assertEqual(len(cfg.parse_warnings), 2)
+
+    def test_evening_recap_config_parsing(self) -> None:
+        md_custom = """
+## 高级参数
+- 晚报复盘时间: 21:30
+- 晚报复盘上限: 8
+"""
+        cfg_custom = parse_issue_config(md_custom)
+        self.assertEqual(cfg_custom.evening_recap_time, (21, 30))
+        self.assertEqual(cfg_custom.evening_recap_limit, 8)
+        self.assertEqual(cfg_custom.parse_warnings, [])
+
+        md_off = """
+## 高级参数
+- 晚报复盘时间: 关闭
+"""
+        cfg_off = parse_issue_config(md_off)
+        self.assertIsNone(cfg_off.evening_recap_time)
+        self.assertEqual(cfg_off.parse_warnings, [])
 
     def test_keyword_rule_shared_excludes_with_or_branches(self) -> None:
         rule, err = parse_keyword_rule("- MacBook M3 / MacBook M4 -二手 -官翻 | 5000-7000")

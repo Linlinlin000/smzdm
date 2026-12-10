@@ -82,8 +82,11 @@ class StateStore:
         self.seen_urls: Dict[str, Dict[str, Any]] = {}
         self.price_history: Dict[str, Dict[str, Any]] = {}
         self.night_buffer: List[Deal] = []
+        self.daily_recap_date: str = ""
+        self.daily_recap_pool: List[Deal] = []
         self.consecutive_failures: int = 0
         self.last_morning_report_date: str = ""
+        self.last_evening_report_date: str = ""
         self.last_run_at: str = ""
 
     def load(self) -> None:
@@ -130,8 +133,15 @@ class StateStore:
             for item in (raw.get("night_buffer") or [])
             if isinstance(item, dict) and item.get("article_id")
         ]
+        self.daily_recap_date = str(raw.get("daily_recap_date") or "")
+        self.daily_recap_pool = [
+            Deal.from_dict(item)
+            for item in (raw.get("daily_recap_pool") or [])
+            if isinstance(item, dict) and item.get("article_id")
+        ]
         self.consecutive_failures = int(raw.get("consecutive_failures") or 0)
         self.last_morning_report_date = str(raw.get("last_morning_report_date") or "")
+        self.last_evening_report_date = str(raw.get("last_evening_report_date") or "")
         self.last_run_at = str(raw.get("last_run_at") or "")
 
     def save(self, now_ts: Optional[int] = None) -> None:
@@ -144,8 +154,11 @@ class StateStore:
             "seen_urls": self.seen_urls,
             "price_history": self.price_history,
             "night_buffer": [d.to_dict() for d in self.night_buffer],
+            "daily_recap_date": self.daily_recap_date,
+            "daily_recap_pool": [d.to_dict() for d in self.daily_recap_pool],
             "consecutive_failures": self.consecutive_failures,
             "last_morning_report_date": self.last_morning_report_date,
+            "last_evening_report_date": self.last_evening_report_date,
             "last_run_at": self.last_run_at,
         }
         tmp_path = self.path.with_suffix(".tmp")
@@ -384,3 +397,63 @@ class StateStore:
 
     def clear_night_buffer(self) -> None:
         self.night_buffer = []
+
+    def add_to_daily_recap_pool(self, deals: List[Deal], today_str: str, max_items: int = 60) -> int:
+        """Record today's pushed/qualified deals so the 21:00 evening recap never misses daytime gems."""
+        if self.daily_recap_date != today_str:
+            self.daily_recap_date = today_str
+            self.daily_recap_pool = []
+
+        by_id: Dict[str, Deal] = {d.article_id: d for d in self.daily_recap_pool}
+        added = 0
+        for deal in deals:
+            existing = by_id.get(deal.article_id)
+            if not existing:
+                by_id[deal.article_id] = Deal.from_dict(deal.to_dict())
+                added += 1
+            else:
+                if deal.score > existing.score:
+                    existing.score = deal.score
+                if deal.worthy > existing.worthy:
+                    existing.worthy = deal.worthy
+                    existing.unworthy = deal.unworthy
+                if deal.comments > existing.comments:
+                    existing.comments = deal.comments
+                if deal.collections > existing.collections:
+                    existing.collections = deal.collections
+                if deal.price_value is not None and (
+                    existing.price_value is None or deal.price_value < existing.price_value
+                ):
+                    existing.price_value = deal.price_value
+                    existing.price_text = deal.price_text
+                existing.is_super_deal = existing.is_super_deal or deal.is_super_deal
+                existing.is_fast_lane = existing.is_fast_lane or deal.is_fast_lane
+                existing.is_price_drop = existing.is_price_drop or deal.is_price_drop
+                if existing.previous_price is None:
+                    existing.previous_price = deal.previous_price
+                if not existing.price_history_badge and deal.price_history_badge:
+                    existing.price_history_badge = deal.price_history_badge
+                if not existing.market_ref_text and deal.market_ref_text:
+                    existing.market_ref_text = deal.market_ref_text
+                if not existing.unit_price_text and deal.unit_price_text:
+                    existing.unit_price_text = deal.unit_price_text
+                existing.merged_count = max(existing.merged_count, deal.merged_count)
+                for r in deal.matched_rules:
+                    if r not in existing.matched_rules:
+                        existing.matched_rules.append(r)
+
+        merged = sorted(
+            by_id.values(),
+            key=lambda d: (bool(d.matched_rules), d.is_super_deal, d.score, d.worthy, d.comments),
+            reverse=True,
+        )
+        self.daily_recap_pool = merged[:max_items]
+        return added
+
+    def get_daily_recap_pool(self, today_str: str) -> List[Deal]:
+        if self.daily_recap_date != today_str:
+            return []
+        return [Deal.from_dict(d.to_dict()) for d in self.daily_recap_pool]
+
+    def clear_daily_recap_pool(self) -> None:
+        self.daily_recap_pool = []
