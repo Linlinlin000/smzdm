@@ -675,6 +675,13 @@
       "price": 29.99,
       "url": "https://www.smzdm.com/p/187593889",
       "title": "20点开始：天顺源 gb2707真原切！天顺源法式羔羊肩排1斤"
+    },
+    "187581258": {
+      "first_seen": 1796877046,
+      "last_pushed": 1796877046,
+      "price": 9.34,
+      "url": "https://www.smzdm.com/p/187581258",
+      "title": "今日必买：悦鲜活 鲜牛奶 260ml*4瓶 原生高钙巴氏杀菌乳 低温鲜奶"
     }
   },
   "seen_urls": {
@@ -783,10 +790,11 @@
     "https://www.smzdm.com/p/187146693": 1796873447,
     "https://www.smzdm.com/p/187598154": 1796874046,
     "https://www.smzdm.com/p/187600352": 1796874649,
-    "https://www.smzdm.com/p/187593889": 1796875845
+    "https://www.smzdm.com/p/187593889": 1796875845,
+    "https://www.smzdm.com/p/187581258": 1796877046
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T12:20:45+08:00"
+  "last_run_at": "2026-12-10T12:30:46+08:00"
 }
