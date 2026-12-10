@@ -86,9 +86,14 @@ def determine_run_mode(
 def _build_product_title(deals: List[Deal], prefix: str = "") -> Tuple[str, str]:
     """Build concrete product-name push summary and card title (avoid generic boilerplate)."""
     top = deals[0]
+    effective_prefix = prefix
+    if not effective_prefix and top.is_price_drop and top.previous_price is not None and top.price_value is not None:
+        drop_amt = round(top.previous_price - top.price_value, 1)
+        drop_str = str(int(drop_amt)) if drop_amt == int(drop_amt) else f"{drop_amt:.1f}"
+        effective_prefix = f"📉 降¥{drop_str}！"
     lead = f"{top.price_text} {top.title}".strip()
     if len(deals) == 1:
-        summary = f"{prefix}{lead}".strip()
+        summary = f"{effective_prefix}{lead}".strip()
         title = summary
         return summary, title
 
@@ -97,11 +102,35 @@ def _build_product_title(deals: List[Deal], prefix: str = "") -> Tuple[str, str]
     second = deals[1]
     short_second = second.title if len(second.title) <= 20 else second.title[:19] + "…"
     if len(deals) == 2:
-        summary = f"{prefix}{top.price_text} {short_top} / {second.price_text} {short_second}"
+        summary = f"{effective_prefix}{top.price_text} {short_top} / {second.price_text} {short_second}"
     else:
-        summary = f"{prefix}{top.price_text} {short_top} 等{len(deals)}件"
-    title = f"{prefix}{top.price_text} {short_top} 等{len(deals)}件"
+        summary = f"{effective_prefix}{top.price_text} {short_top} 等{len(deals)}件"
+    title = f"{effective_prefix}{top.price_text} {short_top} 等{len(deals)}件"
     return summary, title
+
+
+def _enrich_custom_market_refs(
+    deals: List[Deal],
+    config: MonitorConfig,
+    scraper: SmzdmScraper,
+    now_ts: int,
+) -> None:
+    """Attach 30-day SMZDM market price benchmarks to matched custom-keyword deals (max 3 lookups)."""
+    if not config.keyword_rules:
+        return
+    rule_by_label = {r.display_label: r for r in config.keyword_rules}
+    lookups = 0
+    for deal in deals:
+        if not deal.matched_rules or deal.market_ref_text or lookups >= 3:
+            continue
+        rule = rule_by_label.get(deal.matched_rules[0])
+        if not rule:
+            continue
+        if hasattr(scraper, "fetch_keyword_market_ref"):
+            ref = scraper.fetch_keyword_market_ref(deal, rule, now_ts=now_ts)
+            if isinstance(ref, str) and ref:
+                deal.market_ref_text = ref
+            lookups += 1
 
 
 def _build_status_receipt(
@@ -212,6 +241,7 @@ def run_monitor(
             now_ts=now_ts,
             max_age_hours=config.max_age_hours,
         )
+        state.record_price_history(raw_deals, now_ts=now_ts)
         added = state.add_to_night_buffer(result.digest_deals)
         logger.info(
             "夜间免打扰静默运行：抓取 %d 条，新增缓存 %d 条，当前夜报池共 %d 条",
@@ -270,9 +300,11 @@ def run_monitor(
             reverse=True,
         )
         morning_deals = morning_candidates[: config.morning_digest_limit]
+        state.record_price_history(raw_deals, now_ts=now_ts)
 
         pushed_count = 0
         if morning_deals:
+            _enrich_custom_market_refs(morning_deals, config, scraper, now_ts)
             morning_summary, morning_title = _build_product_title(morning_deals, prefix="🌅 早报：")
             html_body = format_digest_html(
                 deals=morning_deals,
@@ -311,7 +343,9 @@ def run_monitor(
     )
 
     deals_to_push = result.digest_deals
+    state.record_price_history(raw_deals, now_ts=now_ts)
     if deals_to_push:
+        _enrich_custom_market_refs(deals_to_push, config, scraper, now_ts)
         kw_hits = [d for d in deals_to_push if d.matched_rules]
         prefix = "🎯 " if kw_hits else ""
         summary, title = _build_product_title(deals_to_push, prefix=prefix)

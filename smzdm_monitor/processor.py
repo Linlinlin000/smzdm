@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Dict, List, Optional, Tuple
 
-from .categories import OFFICIAL_SUPER_MARKERS
+from .categories import OFFICIAL_SUPER_MARKERS, extract_unit_price_text
 from .models import Deal, KeywordRule, MonitorConfig
 from .state import StateStore, normalize_dedup_url
 
@@ -170,9 +170,14 @@ def merge_similar_deals(deals: List[Deal]) -> Tuple[List[Deal], int]:
             winner, loser = _pick_better_deal(rep, deal)
             winner.merged_count = rep.merged_count + deal.merged_count
             winner.is_super_deal = rep.is_super_deal or deal.is_super_deal
+            winner.is_fast_lane = rep.is_fast_lane or deal.is_fast_lane
             winner.is_price_drop = rep.is_price_drop or deal.is_price_drop
             if winner.previous_price is None:
                 winner.previous_price = loser.previous_price
+            if not winner.price_history_badge:
+                winner.price_history_badge = loser.price_history_badge
+            if not winner.unit_price_text:
+                winner.unit_price_text = loser.unit_price_text
             for r in loser.matched_rules:
                 if r not in winner.matched_rules:
                     winner.matched_rules.append(r)
@@ -185,15 +190,37 @@ def merge_similar_deals(deals: List[Deal]) -> Tuple[List[Deal], int]:
     return representatives, merged_away
 
 
+def is_fast_lane_deal(deal: Deal, config: MonitorConfig) -> bool:
+    """Detect rapidly surging '神车' deals so they push immediately without waiting for 15 comments."""
+    # Never let <10 RMB cheap trinkets bypass via fast lane
+    if (
+        config.low_price_threshold > 0
+        and deal.price_value is not None
+        and deal.price_value < config.low_price_threshold
+    ):
+        return False
+
+    if deal.worthy >= 25 and deal.worthy_rate >= 88.0:
+        return True
+    if deal.collections >= 40 and deal.worthy_rate >= 85.0:
+        return True
+    has_super_tag = any(tag in OFFICIAL_SUPER_MARKERS for tag in deal.official_tags)
+    if has_super_tag and deal.worthy >= 15 and deal.worthy_rate >= 85.0:
+        return True
+    return False
+
+
 def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
-    """Check whether a deal meets the 10-min real-time push rules.
+    """Check whether a deal meets the smart tiered 10-min real-time push rules.
 
     - Custom keyword rules: always qualify once price/exclude/platform/freshness/URL-dedup pass.
-    - General category deals:
-      * If optional hard min_price_hard_floor is set, drop deals below it.
-      * For low-price items (< 10 RMB by default), enforce a much stricter mega-bargain gate
-        (comments >= 60 AND worthy_rate >= 90%) to filter out noisy cheap trinkets/snacks.
-      * Otherwise require comments >= min_comment_count (default 15) AND worthy_rate >= min_worthy_rate (75%).
+    - Hard min_price_hard_floor (if configured): drop general deals below it.
+    - Tier 1 (< 10 RMB 白菜区): strict mega-bargain gate (comments >= 60 AND worthy_rate >= 90%).
+    - Fast Lane (神车快车道, >= 10 RMB): worthy >= 25 & >= 88%, OR collections >= 40 & >= 85%,
+      OR official 绝对值/历史低价 & worthy >= 15 & >= 85%.
+    - Tier 2 (>= 300 RMB 高价值大件区): (comments >= 8 OR worthy >= 10) AND worthy_rate >= 80%
+      (stricter in promo_strict_mode).
+    - Tier 3 (10 ~ 299 RMB 常规区): comments >= min_comment_count (default 15) AND worthy_rate >= 75%.
     """
     if deal.matched_rules:
         return True
@@ -205,6 +232,7 @@ def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
     ):
         return False
 
+    # Tier 1: < 10 RMB strict gate
     if (
         config.low_price_threshold > 0
         and deal.price_value is not None
@@ -214,6 +242,23 @@ def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
         req_rate = max(config.effective_min_worthy_rate, config.low_price_min_worthy_rate)
         return deal.comments >= req_comments and deal.worthy_rate >= req_rate
 
+    # Fast lane: surging hot deals don't wait for 15 comments
+    if is_fast_lane_deal(deal, config):
+        deal.is_fast_lane = True
+        return True
+
+    # Tier 2: >= 300 RMB big-ticket items (appliances / digital / furniture have fewer comments naturally)
+    if (
+        config.high_price_threshold > 0
+        and deal.price_value is not None
+        and deal.price_value >= config.high_price_threshold
+    ):
+        min_cmt = config.high_price_min_comments * 2 if config.promo_strict_mode else config.high_price_min_comments
+        min_w = config.high_price_min_worthy * 2 if config.promo_strict_mode else config.high_price_min_worthy
+        min_rate = max(config.effective_min_worthy_rate, config.high_price_min_worthy_rate)
+        return deal.worthy_rate >= min_rate and (deal.comments >= min_cmt or deal.worthy >= min_w)
+
+    # Tier 3: standard 10 ~ 299 RMB items
     if deal.comments < config.effective_min_comment_count:
         return False
     if deal.worthy_rate < config.effective_min_worthy_rate:
@@ -287,11 +332,16 @@ def process_deals(
                 deal.is_price_drop = True
                 deal.previous_price = prev_price
 
-        # 6. Super deal flag & quality gate
+        # 6. Super deal flag, quality gate, 90-day history badge, and unit price
         deal.is_super_deal = is_super_deal(deal)
         if not passes_quality_gate(deal, config):
             stats.quality_filtered += 1
             continue
+
+        if not deal.price_history_badge:
+            deal.price_history_badge = state.evaluate_price_history(deal)
+        if not deal.unit_price_text:
+            deal.unit_price_text = extract_unit_price_text(deal.title, deal.price_value, deal.price_text)
 
         if norm_url:
             seen_batch_urls.add(norm_url)
@@ -302,9 +352,9 @@ def process_deals(
     merged_deals, merged_away = merge_similar_deals(candidates)
     stats.merged_duplicates = merged_away
 
-    # 8. Sort by priority: custom keyword match -> super deal -> score
+    # 8. Sort by priority: custom keyword match -> big price drop -> fast lane / super deal -> score
     merged_deals.sort(
-        key=lambda d: (bool(d.matched_rules), d.is_super_deal, d.score, d.worthy),
+        key=lambda d: (bool(d.matched_rules), d.is_price_drop, d.is_fast_lane or d.is_super_deal, d.score, d.comments),
         reverse=True,
     )
 

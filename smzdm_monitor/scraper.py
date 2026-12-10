@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import logging
 import re
+import statistics
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -724,6 +725,60 @@ class SmzdmScraper:
                     errors.append(f"search_html({query}): {exc}")
 
         return list(collected.values()), errors
+
+    def fetch_keyword_market_ref(
+        self,
+        deal: Deal,
+        rule: KeywordRule,
+        now_ts: Optional[int] = None,
+    ) -> str:
+        """Query SMZDM's last-30-day posts for a matched custom keyword to provide market price context."""
+        queries = rule.search_queries
+        if not queries:
+            return ""
+        ts = int(now_ts if now_ts is not None else time.time())
+        cutoff_30d = ts - 30 * 86400
+
+        try:
+            # Query without day=1 to collect recent 30-day historical posts for price benchmarking
+            rows = self.fetch_wxapp_list(keyword=queries[0], order="time", day="", limit=25)
+        except Exception as exc:
+            logger.debug("查询近30天行情参考失败 (%s): %s", queries[0], exc)
+            return ""
+
+        prices: List[float] = []
+        min_bound = rule.min_price if rule.min_price is not None else 0.0
+        max_bound = rule.max_price * 1.5 if rule.max_price is not None else float("inf")
+
+        for item in rows:
+            if item.price_value is None or item.price_value <= 0:
+                continue
+            if item.pub_timestamp > 0 and item.pub_timestamp < cutoff_30d:
+                continue
+            if item.price_value < min_bound or item.price_value > max_bound:
+                continue
+            # Ensure historical sample shares at least one branch exclude guard (avoid accessories)
+            text = f"{item.title} {item.snippet}".lower()
+            if any(exc in text for exc in rule.exclude_terms):
+                continue
+            if any(
+                any(exc in text for exc in br.exclude_terms)
+                for br in rule.branches
+            ):
+                continue
+            prices.append(item.price_value)
+
+        if len(prices) < 2:
+            return ""
+
+        min_p = min(prices)
+        med_p = round(statistics.median(prices), 1)
+        med_str = str(int(med_p)) if med_p == int(med_p) else f"{med_p:.1f}"
+        min_str = str(int(min_p)) if min_p == int(min_p) else f"{min_p:.1f}"
+        ref = f"📊 近30天同类参考：最低¥{min_str}｜中位¥{med_str}（{len(prices)}条）"
+        if deal.price_value is not None and deal.price_value <= min_p:
+            ref = f"🏆 追平/刷新近30天同类最低！{ref}"
+        return ref
 
     def check_deal_available(self, deal: Deal) -> Tuple[bool, str]:
         """Re-check whether a buffered night deal is still available (not expired/sold-out)."""

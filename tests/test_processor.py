@@ -71,13 +71,20 @@ class TestProcessor(unittest.TestCase):
             d1 = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 649.0)
             state.mark_pushed([d1], now_ts=now_ts)
 
-            # Same article_id within 14 days -> strictly skipped even if price changes
-            d1_again = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 599.0)
-            res_same_id = process_deals([d1_again], cfg, state, now_ts=now_ts + 3600)
+            # Same article_id within 14 days with small drop (<10% and <50 RMB) -> strictly skipped
+            d1_small_drop = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 619.0)
+            res_same_id = process_deals([d1_small_drop], cfg, state, now_ts=now_ts + 3600)
             self.assertEqual(len(res_same_id.digest_deals), 0)
             self.assertEqual(res_same_id.stats.duplicate_filtered, 1)
 
-            # Different article_id pointing to the same normalized URL (with query params) -> strictly skipped!
+            # Same article_id with BIG price drop (>= 10% or >= 50 RMB) -> re-pushed as price drop!
+            d1_big_drop = _make_deal("1001", "致态 TiPlus7100 2TB 固态硬盘", 549.0)
+            res_big_drop = process_deals([d1_big_drop], cfg, state, now_ts=now_ts + 3600)
+            self.assertEqual(len(res_big_drop.digest_deals), 1)
+            self.assertTrue(res_big_drop.digest_deals[0].is_price_drop)
+            self.assertEqual(res_big_drop.digest_deals[0].previous_price, 649.0)
+
+            # Different article_id pointing to the same normalized URL (same price) -> strictly skipped!
             d_same_url = _make_deal("9999", "致态 TiPlus7100 2TB 固态硬盘", 649.0)
             d_same_url.url = "https://www.smzdm.com/p/1001/?from=app_share#top"
             res_same_url = process_deals([d_same_url], cfg, state, now_ts=now_ts + 7200)
@@ -126,12 +133,50 @@ class TestProcessor(unittest.TestCase):
             cfg = MonitorConfig(categories=["电脑数码"], min_worthy_rate=75.0, min_comment_count=15)
             deals = [
                 _make_deal("c0", "0评0值精选冷门货", 99.0, worthy=0, unworthy=0, comments=0, official_tags=["精选"]),
-                _make_deal("c1", "评论不足15条", 99.0, worthy=25, unworthy=0, comments=14),
+                _make_deal("c1", "评论不足15条", 99.0, worthy=8, unworthy=0, comments=14),
                 _make_deal("c2", "评论超15但全在骂不值(差评)", 99.0, worthy=3, unworthy=12, comments=25),
                 _make_deal("c3", "评论>=15且值率>=75%(哪怕值数仅6)", 199.0, worthy=6, unworthy=1, comments=16),
             ]
             res = process_deals(deals, cfg, state)
             self.assertEqual([d.article_id for d in res.digest_deals], ["c3"])
+
+    def test_fast_lane_and_big_ticket_tiered_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = StateStore(Path(tmp) / "state.json")
+            cfg = MonitorConfig(categories=["家用电器", "电脑数码"], min_worthy_rate=75.0, min_comment_count=15)
+            d_fast = _make_deal("f1", "酷态科 65W 氮化镓充电器", 49.9, category="电脑数码", worthy=28, unworthy=2, comments=6)
+            d_big = _make_deal("b1", "科沃斯 扫地机器人 X8", 2999.0, category="家用电器", worthy=6, unworthy=1, comments=9)
+            d_mid_cold = _make_deal("m1", "普通鼠标", 99.0, category="电脑数码", worthy=6, unworthy=1, comments=9)
+            d_cheap_fast = _make_deal("cf1", "5元小配件", 5.0, category="电脑数码", worthy=30, unworthy=1, comments=10)
+
+            res = process_deals([d_fast, d_big, d_mid_cold, d_cheap_fast], cfg, state)
+            ids = [d.article_id for d in res.digest_deals]
+            self.assertEqual(sorted(ids), ["b1", "f1"])
+            fast_item = next(d for d in res.digest_deals if d.article_id == "f1")
+            self.assertTrue(fast_item.is_fast_lane)
+
+    def test_90day_price_history_book_and_unit_price(self) -> None:
+        from smzdm_monitor.categories import extract_unit_price_text
+
+        with tempfile.TemporaryDirectory() as tmp:
+            state = StateStore(Path(tmp) / "state.json")
+            now_ts = 1_796_800_000
+            prev1 = _make_deal("h1", "致态 TiPlus7100 2TB NVMe 固态硬盘", 649.0)
+            prev2 = _make_deal("h2", "致态 TiPlus7100 2TB NVMe 固态硬盘", 599.0)
+            state.record_price_history([prev1, prev2], now_ts=now_ts - 86400)
+
+            new_low = _make_deal("h3", "致态 TiPlus7100 2TB NVMe 固态硬盘", 529.0)
+            badge_low = state.evaluate_price_history(new_low)
+            self.assertIn("90天新低", badge_low)
+            self.assertIn("599", badge_low)
+
+            expensive = _make_deal("h4", "致态 TiPlus7100 2TB NVMe 固态硬盘", 699.0)
+            badge_high = state.evaluate_price_history(expensive)
+            self.assertIn("曾低至¥599", badge_high)
+
+        self.assertEqual(extract_unit_price_text("清风 抽纸3层100抽30包整箱", 21.91), "约¥0.73/包")
+        self.assertEqual(extract_unit_price_text("京觅 德昌奶油草莓2.4斤", 43.99), "约¥18.33/斤")
+        self.assertEqual(extract_unit_price_text("鲜京采 黄花鱼 1700g", 108.0), "约¥31.76/斤")
 
     def test_low_price_under_10_rmb_stricter_gate_and_hard_floor(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

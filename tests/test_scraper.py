@@ -159,6 +159,28 @@ class TestScraper(unittest.TestCase):
         # Stopped hitting detail pages immediately after first WAF response
         self.assertEqual(session.get.call_count, 1)
 
+    def test_fetch_keyword_market_ref_computes_30d_min_and_median(self) -> None:
+        from smzdm_monitor.config_parser import parse_keyword_rule
+
+        rule, _ = parse_keyword_rule("- 智能门锁 -配件 | 300-450")
+        assert rule is not None
+        now_ts = 1_796_800_000
+
+        scraper = SmzdmScraper(delay_seconds=0)
+        hist = [
+            Deal("1", "鹿客 智能门锁", "¥399", 399.0, "京东", "京东", "家居家装", "", "https://www.smzdm.com/p/1/", pub_timestamp=now_ts - 5 * 86400),
+            Deal("2", "小米 智能门锁", "¥369", 369.0, "京东", "京东", "家居家装", "", "https://www.smzdm.com/p/2/", pub_timestamp=now_ts - 10 * 86400),
+            Deal("3", "智能门锁 配件电池", "¥320", 320.0, "京东", "京东", "家居家装", "", "https://www.smzdm.com/p/3/", pub_timestamp=now_ts - 2 * 86400),  # excluded
+            Deal("4", "凯迪仕 智能门锁", "¥429", 429.0, "京东", "京东", "家居家装", "", "https://www.smzdm.com/p/4/", pub_timestamp=now_ts - 12 * 86400),
+        ]
+        scraper.fetch_wxapp_list = MagicMock(return_value=hist)
+
+        cur = Deal("9", "德施曼 智能门锁", "¥349", 349.0, "京东", "京东", "家居家装", "", "https://www.smzdm.com/p/9/")
+        ref = scraper.fetch_keyword_market_ref(cur, rule, now_ts=now_ts)
+        self.assertIn("最低¥369", ref)
+        self.assertIn("中位¥399", ref)
+        self.assertIn("追平/刷新近30天同类最低", ref)
+
 
 if __name__ == "__main__":
     unittest.main()

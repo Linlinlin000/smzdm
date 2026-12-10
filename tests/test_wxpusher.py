@@ -45,7 +45,7 @@ class TestWxPusher(unittest.TestCase):
         self.assertNotIn("<script>", html_doc)
         self.assertIn("&lt;script&gt;", html_doc)
         self.assertIn("https://img.smzdm.com/777.jpg", html_doc)
-        self.assertIn("原¥699再降价", html_doc)
+        self.assertIn("原¥699大降价", html_doc)
         self.assertIn("多人爆料(3条)", html_doc)
         self.assertIn("⚠️ 需领券", html_doc)
         self.assertIn("已自动剔除 2 条已过期/售罄夜间好价", html_doc)

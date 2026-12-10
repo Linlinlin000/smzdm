@@ -57,11 +57,20 @@ def _render_deal_card(deal: Deal, index: Optional[int] = None) -> str:
     badges: List[str] = []
     if deal.matched_rules:
         badges.append(_render_badge("🎯 " + " / ".join(deal.matched_rules[:2]), "#fff1f0", "#cf1322"))
-    if deal.is_super_deal:
-        badges.append(_render_badge("🔥 全站神价", "#fff2e8", "#d4380d"))
     if deal.is_price_drop:
         prev = f"原¥{deal.previous_price:g}" if deal.previous_price is not None else ""
-        badges.append(_render_badge(f"📉 {prev}再降价", "#e6f7ff", "#0958d9"))
+        badges.append(_render_badge(f"📉 {prev}大降价", "#e6f7ff", "#0958d9"))
+    if deal.price_history_badge:
+        if deal.price_history_badge.startswith("🏆"):
+            badges.append(_render_badge(deal.price_history_badge, "#f6ffed", "#237804"))
+        elif deal.price_history_badge.startswith("📉"):
+            badges.append(_render_badge(deal.price_history_badge, "#e6f4ff", "#0958d9"))
+        else:
+            badges.append(_render_badge(deal.price_history_badge, "#fffbe6", "#ad6800"))
+    if deal.is_fast_lane and not deal.matched_rules:
+        badges.append(_render_badge("⚡ 神车快车道", "#fff2e8", "#d4380d"))
+    elif deal.is_super_deal:
+        badges.append(_render_badge("🔥 全站神价", "#fff2e8", "#d4380d"))
     if deal.merged_count > 1:
         badges.append(_render_badge(f"🔥 多人爆料({deal.merged_count}条)", "#fff7e6", "#d46b08"))
     for tag in deal.official_tags[:2]:
@@ -70,6 +79,12 @@ def _render_deal_card(deal: Deal, index: Optional[int] = None) -> str:
         badges.append(_render_badge(tag, "#f5f5f5", "#595959"))
 
     badges_html = f'<div style="margin-top:4px;">{"".join(badges)}</div>' if badges else ""
+    market_ref_html = (
+        f'<div style="margin-top:4px;font-size:12px;color:#0958d9;background:#f0f5ff;'
+        f'padding:3px 7px;border-radius:4px;display:inline-block;">{_esc(deal.market_ref_text)}</div>'
+        if deal.market_ref_text
+        else ""
+    )
 
     meta_parts: List[str] = []
     if deal.worthy and deal.unworthy:
@@ -108,6 +123,12 @@ def _render_deal_card(deal: Deal, index: Optional[int] = None) -> str:
         else ""
     )
 
+    unit_html = (
+        f'<span style="color:#d46b08;font-size:12px;margin-left:5px;">({_esc(deal.unit_price_text)})</span>'
+        if deal.unit_price_text
+        else ""
+    )
+
     return (
         '<div style="padding:10px 0;border-bottom:1px solid #f0f0f0;">'
         '<table role="presentation" style="width:100%;border-collapse:collapse;"><tr>'
@@ -116,9 +137,11 @@ def _render_deal_card(deal: Deal, index: Optional[int] = None) -> str:
         f"<div>{title_html}</div>"
         '<div style="margin-top:4px;">'
         f'<span style="color:#e53935;font-weight:700;font-size:15px;">{_esc(deal.price_text)}</span>'
+        f"{unit_html}"
         f"{mall_html}"
         "</div>"
         f"{badges_html}"
+        f"{market_ref_html}"
         f'<div style="margin-top:5px;color:#8c8c8c;font-size:12px;">{_esc(meta_text)}{link_html}</div>'
         "</td></tr></table></div>"
     )

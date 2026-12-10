@@ -238,3 +238,53 @@ def parse_price_value(price_text: str, title: str = "") -> Optional[float]:
             except ValueError:
                 pass
     return None
+
+
+def extract_unit_price_text(title: str, price_value: Optional[float], price_text: str = "") -> str:
+    """Compute a concise unit-price hint (e.g. '约¥0.73/包' or '约¥18.3/斤') for multi-pack/weight deals."""
+    if price_value is None or price_value <= 0:
+        return ""
+    # Skip if price_text already explicitly states a per-unit price (e.g. '19.9元/件')
+    if re.search(r"/\s*(?:件|包|瓶|斤|盒|袋|罐|听|箱)", price_text or ""):
+        return ""
+
+    text = title or ""
+
+    # 1. Explicit weight in 斤 (e.g. 2.4斤, 6斤)
+    m_jin = re.search(r"(\d+(?:\.\d+)?)\s*斤", text)
+    if m_jin:
+        jin = float(m_jin.group(1))
+        if 0.5 <= jin <= 200:
+            return f"约¥{price_value / jin:.2f}/斤".replace(".00/", "/")
+
+    # 2. Weight in kg / g with optional multiplier (e.g. 500g*4, 1700g, 2.5kg)
+    m_kg = re.search(r"(\d+(?:\.\d+)?)\s*(?:kg|千克)(?:\s*[*×xX]\s*(\d+))?", text, flags=re.IGNORECASE)
+    if m_kg:
+        kg = float(m_kg.group(1)) * (int(m_kg.group(2)) if m_kg.group(2) else 1)
+        jin = kg * 2.0
+        if 0.8 <= jin <= 200:
+            return f"约¥{price_value / jin:.2f}/斤".replace(".00/", "/")
+
+    m_g = re.search(r"(\d+(?:\.\d+)?)\s*(?:g|克)(?:\s*[*×xX]\s*(\d+))?", text, flags=re.IGNORECASE)
+    if m_g:
+        grams = float(m_g.group(1)) * (int(m_g.group(2)) if m_g.group(2) else 1)
+        if 400 <= grams <= 50000:
+            jin = grams / 500.0
+            return f"约¥{price_value / jin:.2f}/斤".replace(".00/", "/")
+
+    # 3. Multi-pack counts (e.g. 330ml*24, 100抽*30包, 24瓶, 30盒)
+    m_mult = re.search(r"[*×xX]\s*(\d+)\s*(包|瓶|罐|听|盒|袋|支|只|卷|桶|条)", text)
+    if m_mult:
+        cnt = int(m_mult.group(1))
+        unit = m_mult.group(2)
+        if 2 <= cnt <= 200:
+            return f"约¥{price_value / cnt:.2f}/{unit}".replace(".00/", "/")
+
+    m_cnt = re.search(r"(\d+)\s*(包|瓶|罐|听|盒|袋|卷|桶)(?:整箱|装)?", text)
+    if m_cnt:
+        cnt = int(m_cnt.group(1))
+        unit = m_cnt.group(2)
+        if 3 <= cnt <= 200:
+            return f"约¥{price_value / cnt:.2f}/{unit}".replace(".00/", "/")
+
+    return ""

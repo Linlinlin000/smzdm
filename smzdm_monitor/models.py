@@ -64,6 +64,10 @@ class MonitorConfig:
     low_price_threshold: float = 10.0
     low_price_min_comments: int = 60
     low_price_min_worthy_rate: float = 90.0
+    high_price_threshold: float = 300.0
+    high_price_min_comments: int = 8
+    high_price_min_worthy: int = 10
+    high_price_min_worthy_rate: float = 80.0
     min_price_hard_floor: float = 0.0
     max_age_hours: int = 6
     digest_limit: int = 12
@@ -110,8 +114,12 @@ class Deal:
     threshold_tags: List[str] = field(default_factory=list)
     matched_rules: List[str] = field(default_factory=list)
     is_super_deal: bool = False
+    is_fast_lane: bool = False
     is_price_drop: bool = False
     previous_price: Optional[float] = None
+    price_history_badge: str = ""
+    market_ref_text: str = ""
+    unit_price_text: str = ""
     merged_count: int = 1
     score: float = 0.0
     source: str = "feed"
@@ -147,8 +155,12 @@ class Deal:
             "threshold_tags": list(self.threshold_tags),
             "matched_rules": list(self.matched_rules),
             "is_super_deal": self.is_super_deal,
+            "is_fast_lane": self.is_fast_lane,
             "is_price_drop": self.is_price_drop,
             "previous_price": self.previous_price,
+            "price_history_badge": self.price_history_badge,
+            "market_ref_text": self.market_ref_text,
+            "unit_price_text": self.unit_price_text,
             "merged_count": self.merged_count,
             "score": self.score,
             "source": self.source,
@@ -179,8 +191,12 @@ class Deal:
             threshold_tags=list(data.get("threshold_tags", []) or []),
             matched_rules=list(data.get("matched_rules", []) or []),
             is_super_deal=bool(data.get("is_super_deal", False)),
+            is_fast_lane=bool(data.get("is_fast_lane", False)),
             is_price_drop=bool(data.get("is_price_drop", False)),
             previous_price=data.get("previous_price"),
+            price_history_badge=str(data.get("price_history_badge", "")),
+            market_ref_text=str(data.get("market_ref_text", "")),
+            unit_price_text=str(data.get("unit_price_text", "")),
             merged_count=int(data.get("merged_count", 1) or 1),
             score=float(data.get("score", 0.0) or 0.0),
             source=str(data.get("source", "feed")),
