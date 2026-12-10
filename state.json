@@ -808,6 +808,13 @@
       "price": 7.13,
       "url": "https://www.smzdm.com/p/187609828",
       "title": "今日必买：悦鲜活 鲜牛奶 260ml*4瓶 原生高钙巴氏杀菌乳 低温鲜奶"
+    },
+    "187473406": {
+      "first_seen": 1796899855,
+      "last_pushed": 1796899855,
+      "price": 156.63,
+      "url": "https://www.smzdm.com/p/187473406",
+      "title": "探路者 20L轻量环保登山包 落霞橙 旅行背包"
     }
   },
   "seen_urls": {
@@ -935,10 +942,11 @@
     "https://www.smzdm.com/p/187500403": 1796897449,
     "https://www.smzdm.com/p/186989061": 1796897449,
     "https://www.smzdm.com/p/187614692": 1796899248,
-    "https://www.smzdm.com/p/187609828": 1796899248
+    "https://www.smzdm.com/p/187609828": 1796899248,
+    "https://www.smzdm.com/p/187473406": 1796899855
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T18:40:48+08:00"
+  "last_run_at": "2026-12-10T18:50:55+08:00"
 }
