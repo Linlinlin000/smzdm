@@ -696,6 +696,13 @@
       "price": 29.9,
       "url": "https://www.smzdm.com/p/187487067",
       "title": "今日必买：得宝 湿水柔韧加厚抽纸4层80抽18包整箱"
+    },
+    "187474180": {
+      "first_seen": 1796881848,
+      "last_pushed": 1796881848,
+      "price": 9.9,
+      "url": "https://www.smzdm.com/p/187474180",
+      "title": "今日必买：美丽雅 食品密封袋 大号+中号 共40只"
     }
   },
   "seen_urls": {
@@ -807,10 +814,11 @@
     "https://www.smzdm.com/p/187593889": 1796875845,
     "https://www.smzdm.com/p/187581258": 1796877046,
     "https://www.smzdm.com/p/187593472": 1796878247,
-    "https://www.smzdm.com/p/187487067": 1796881248
+    "https://www.smzdm.com/p/187487067": 1796881248,
+    "https://www.smzdm.com/p/187474180": 1796881848
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T13:40:48+08:00"
+  "last_run_at": "2026-12-10T13:50:48+08:00"
 }
