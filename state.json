@@ -780,6 +780,20 @@
       "price": 82.9,
       "url": "https://www.smzdm.com/p/187595199",
       "title": "涝河桥 gb2707真原切！涝河桥供港宁夏滩羊 原切半扇羊排净重3斤/袋"
+    },
+    "187500403": {
+      "first_seen": 1796897449,
+      "last_pushed": 1796897449,
+      "price": 59.04,
+      "url": "https://www.smzdm.com/p/187500403",
+      "title": "卢正浩 雨前龙井茶 200g 谷雨香"
+    },
+    "186989061": {
+      "first_seen": 1796897449,
+      "last_pushed": 1796897449,
+      "price": 31.0,
+      "url": "https://www.smzdm.com/p/186989061",
+      "title": "玛佐 法国进口 干白葡萄酒 11 度 750ml 葡萄品种:艾琳"
     }
   },
   "seen_urls": {
@@ -903,10 +917,12 @@
     "https://www.smzdm.com/p/187593707": 1796893254,
     "https://www.smzdm.com/p/187559446": 1796893850,
     "https://www.smzdm.com/p/187474098": 1796893850,
-    "https://www.smzdm.com/p/187595199": 1796895647
+    "https://www.smzdm.com/p/187595199": 1796895647,
+    "https://www.smzdm.com/p/187500403": 1796897449,
+    "https://www.smzdm.com/p/186989061": 1796897449
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T18:00:45+08:00"
+  "last_run_at": "2026-12-10T18:10:49+08:00"
 }
