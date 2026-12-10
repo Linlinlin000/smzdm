@@ -682,6 +682,13 @@
       "price": 9.34,
       "url": "https://www.smzdm.com/p/187581258",
       "title": "今日必买：悦鲜活 鲜牛奶 260ml*4瓶 原生高钙巴氏杀菌乳 低温鲜奶"
+    },
+    "187593472": {
+      "first_seen": 1796878247,
+      "last_pushed": 1796878247,
+      "price": 29.97,
+      "url": "https://www.smzdm.com/p/187593472",
+      "title": "20点开始：天顺源 gb2707真原切！天顺源新西兰原切满肉羔羊脖骨羊蝎子 2斤"
     }
   },
   "seen_urls": {
@@ -791,10 +798,11 @@
     "https://www.smzdm.com/p/187598154": 1796874046,
     "https://www.smzdm.com/p/187600352": 1796874649,
     "https://www.smzdm.com/p/187593889": 1796875845,
-    "https://www.smzdm.com/p/187581258": 1796877046
+    "https://www.smzdm.com/p/187581258": 1796877046,
+    "https://www.smzdm.com/p/187593472": 1796878247
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T12:40:52+08:00"
+  "last_run_at": "2026-12-10T12:50:47+08:00"
 }
