@@ -871,6 +871,13 @@
       "price": 78.1,
       "url": "https://www.smzdm.com/p/187612884",
       "title": "博皓 5012脉冲式电动冲牙器 黛粉 一年质保 配2喷嘴"
+    },
+    "187620616": {
+      "first_seen": 1796908246,
+      "last_pushed": 1796908246,
+      "price": 19.97,
+      "url": "https://www.smzdm.com/p/187620616",
+      "title": "涝河桥 供港宁夏滩羊 原切羊杂净重1斤/袋 火锅煲汤食材"
     }
   },
   "seen_urls": {
@@ -1007,10 +1014,11 @@
     "https://www.smzdm.com/p/187514371": 1796904648,
     "https://www.smzdm.com/p/187565318": 1796904648,
     "https://www.smzdm.com/p/187579683": 1796906450,
-    "https://www.smzdm.com/p/187612884": 1796907650
+    "https://www.smzdm.com/p/187612884": 1796907650,
+    "https://www.smzdm.com/p/187620616": 1796908246
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T21:00:50+08:00"
+  "last_run_at": "2026-12-10T21:10:46+08:00"
 }
