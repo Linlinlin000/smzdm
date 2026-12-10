@@ -668,6 +668,13 @@
       "price": 291.2,
       "url": "https://www.smzdm.com/p/187600352",
       "title": "欧普照明 欧普（OPPLE）双纯铜电机风暖浴霸灯暖风照明排气一体集成吊顶卫生间浴室F165-E"
+    },
+    "187593889": {
+      "first_seen": 1796875845,
+      "last_pushed": 1796875845,
+      "price": 29.99,
+      "url": "https://www.smzdm.com/p/187593889",
+      "title": "20点开始：天顺源 gb2707真原切！天顺源法式羔羊肩排1斤"
     }
   },
   "seen_urls": {
@@ -775,10 +782,11 @@
     "https://www.smzdm.com/p/187597659": 1796871047,
     "https://www.smzdm.com/p/187146693": 1796873447,
     "https://www.smzdm.com/p/187598154": 1796874046,
-    "https://www.smzdm.com/p/187600352": 1796874649
+    "https://www.smzdm.com/p/187600352": 1796874649,
+    "https://www.smzdm.com/p/187593889": 1796875845
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T12:00:45+08:00"
+  "last_run_at": "2026-12-10T12:10:45+08:00"
 }
