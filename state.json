@@ -857,6 +857,13 @@
       "price": 21.37,
       "url": "https://www.smzdm.com/p/187565318",
       "title": "黄老五 花生酥混合装 620g（约62颗）"
+    },
+    "187579683": {
+      "first_seen": 1796906450,
+      "last_pushed": 1796906450,
+      "price": 35.7,
+      "url": "https://www.smzdm.com/p/187579683",
+      "title": "佳农 烟台红富士苹果 净重10斤 一级果 单果重160g+"
     }
   },
   "seen_urls": {
@@ -991,10 +998,11 @@
     "https://www.smzdm.com/p/187577772": 1796904648,
     "https://www.smzdm.com/p/187625841": 1796904648,
     "https://www.smzdm.com/p/187514371": 1796904648,
-    "https://www.smzdm.com/p/187565318": 1796904648
+    "https://www.smzdm.com/p/187565318": 1796904648,
+    "https://www.smzdm.com/p/187579683": 1796906450
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T20:30:47+08:00"
+  "last_run_at": "2026-12-10T20:40:50+08:00"
 }
