@@ -703,6 +703,13 @@
       "price": 9.9,
       "url": "https://www.smzdm.com/p/187474180",
       "title": "今日必买：美丽雅 食品密封袋 大号+中号 共40只"
+    },
+    "187025196": {
+      "first_seen": 1796884247,
+      "last_pushed": 1796884247,
+      "price": 118.0,
+      "url": "https://www.smzdm.com/p/187025196",
+      "title": "Domaine Thunevin-Calvet 车库酒鼻祖！图内文酒庄 Bad Boy 法国波尔多干红葡萄酒 750mL"
     }
   },
   "seen_urls": {
@@ -815,10 +822,11 @@
     "https://www.smzdm.com/p/187581258": 1796877046,
     "https://www.smzdm.com/p/187593472": 1796878247,
     "https://www.smzdm.com/p/187487067": 1796881248,
-    "https://www.smzdm.com/p/187474180": 1796881848
+    "https://www.smzdm.com/p/187474180": 1796881848,
+    "https://www.smzdm.com/p/187025196": 1796884247
   },
   "night_buffer": [],
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-10",
-  "last_run_at": "2026-12-10T14:20:43+08:00"
+  "last_run_at": "2026-12-10T14:30:47+08:00"
 }
