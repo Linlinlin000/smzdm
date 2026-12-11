@@ -1375,6 +1375,27 @@
       "price": 2296.8,
       "url": "https://www.smzdm.com/p/187672187",
       "title": "美的 BCD-576WFPZM(E) 风冷法式门冰箱 576L 白色"
+    },
+    "187669228": {
+      "first_seen": 1796994646,
+      "last_pushed": 1796994646,
+      "price": 222.95,
+      "url": "https://www.smzdm.com/p/187669228",
+      "title": "美津浓 ASTRO X 缓震防滑运动鞋"
+    },
+    "187674008": {
+      "first_seen": 1796994646,
+      "last_pushed": 1796994646,
+      "price": 18.09,
+      "url": "https://www.smzdm.com/p/187674008",
+      "title": "国家补贴、PLUS会员：清风 抽纸 厚柔金品 4层100抽*24包M码"
+    },
+    "187682718": {
+      "first_seen": 1796994646,
+      "last_pushed": 1796994646,
+      "price": 359.0,
+      "url": "https://www.smzdm.com/p/187682718",
+      "title": "诺诗兰 金标Primaloft棉 男款三防保暖立领棉服"
     }
   },
   "seen_urls": {
@@ -2201,6 +2222,18 @@
     "https://www.smzdm.com/p/187672187": {
       "ts": 1796992248,
       "price": 2296.8
+    },
+    "https://www.smzdm.com/p/187669228": {
+      "ts": 1796994646,
+      "price": 222.95
+    },
+    "https://www.smzdm.com/p/187674008": {
+      "ts": 1796994646,
+      "price": 18.09
+    },
+    "https://www.smzdm.com/p/187682718": {
+      "ts": 1796994646,
+      "price": 359.0
     }
   },
   "price_history": {
@@ -2210,7 +2243,7 @@
       "avg_price": 6.0,
       "last_price": 6.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "156784271",
       "sample_title": "每日可领：京东外卖 百亿餐补40-20/25-13/17-16券，叠加好运叠4-3券"
     },
@@ -2230,7 +2263,7 @@
       "avg_price": 18.0,
       "last_price": 18.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "155019333",
       "sample_title": "每日可领：美团外卖 大额外卖福利天天领 （周三抢券啦！）"
     },
@@ -2250,7 +2283,7 @@
       "avg_price": 500.0,
       "last_price": 500.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "159854323",
       "sample_title": "5折夜宵红包：淘宝闪购 每日外卖红包 满25-15/15-12/49-21/55减23等外卖红包"
     },
@@ -2290,7 +2323,7 @@
       "avg_price": 9.9,
       "last_price": 9.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187226859",
       "sample_title": "鸭溪窖 55度 浓香型白酒 500mL 单瓶装 贵州名酒 口粮酒囤货"
     },
@@ -2340,7 +2373,7 @@
       "avg_price": 17.49,
       "last_price": 17.49,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187547797",
       "sample_title": "真心食品 真心 黄桃水果罐头 玻璃瓶 880g*2瓶"
     },
@@ -2350,7 +2383,7 @@
       "avg_price": 1280.0,
       "last_price": 1280.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "186765796",
       "sample_title": "唯品会 年度特卖节超红活动 可享288元的平台补贴金 最高抽1280元津贴"
     },
@@ -2370,7 +2403,7 @@
       "avg_price": 12.0,
       "last_price": 12.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "178341827",
       "sample_title": "今日必买：美团闪购 冰品节 超市便利 领满49-12元/59-30/88-18元神券"
     },
@@ -2390,7 +2423,7 @@
       "avg_price": 64.0,
       "last_price": 64.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187438489",
       "sample_title": "今日必买：特美刻 繁花系列 纯钛保温杯咖啡杯 415ml 礼盒款 三色可选"
     },
@@ -2440,7 +2473,7 @@
       "avg_price": 29.97,
       "last_price": 29.97,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187593472",
       "sample_title": "天顺源 gb2707真原切！天顺源新西兰原切满肉羔羊脖骨羊蝎子 2斤"
     },
@@ -2470,7 +2503,7 @@
       "avg_price": 82.9,
       "last_price": 82.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187595199",
       "sample_title": "涝河桥 gb2707真原切！涝河桥供港宁夏滩羊 原切半扇羊排净重3斤/袋"
     },
@@ -2490,7 +2523,7 @@
       "avg_price": 66.9,
       "last_price": 66.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187593707",
       "sample_title": "天顺源 gb2707真原切！天顺源新西兰原切羔羊肉卷 2斤（2盒装）"
     },
@@ -2530,7 +2563,7 @@
       "avg_price": 129.9,
       "last_price": 129.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187595459",
       "sample_title": "今日必买：鲜京采 原切眼肉西冷上脑牛排组合 净重3.6斤"
     },
@@ -2550,7 +2583,7 @@
       "avg_price": 25.55,
       "last_price": 25.55,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187594775",
       "sample_title": "今日必买：AHC B5系列男士洁面乳 140ml"
     },
@@ -2560,7 +2593,7 @@
       "avg_price": 35.95,
       "last_price": 35.95,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187543212",
       "sample_title": "1号会员店 大码可生食鲜鸡蛋 40枚 2400g"
     },
@@ -2590,7 +2623,7 @@
       "avg_price": 69.9,
       "last_price": 69.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187596226",
       "sample_title": "今日必买：大伊 山东黄牛牛肉卷净重3斤"
     },
@@ -2600,7 +2633,7 @@
       "avg_price": 199.0,
       "last_price": 199.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187538287",
       "sample_title": "今日必买：边塞风 乳嫩无膻 宁夏盐池滩羊羔羊肉套餐 净重5斤礼盒装（羊腿、手把肉等）"
     },
@@ -2680,7 +2713,7 @@
       "avg_price": 85.72,
       "last_price": 85.72,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187596395",
       "sample_title": "瑞士莲 软心黑巧克力袋装507g"
     },
@@ -2710,7 +2743,7 @@
       "avg_price": 7645.89,
       "last_price": 7645.89,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "186673416",
       "sample_title": "今日必买、国家补贴：来酷 Pro16 16英寸（酷睿Ultra X9 378H、32GB、1TB、2.5K、120Hz）"
     },
@@ -2720,7 +2753,7 @@
       "avg_price": 59.95,
       "last_price": 59.95,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187595309",
       "sample_title": "草原宏宝 gb2707真原切！草原宏宝内蒙古手抓羊排2斤装 地标认证"
     },
@@ -2770,7 +2803,7 @@
       "avg_price": 2.6,
       "last_price": 2.6,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187545501",
       "sample_title": "好丽友 蘑古力/好多鱼/果滋果心 饼干软糖 大容量 任选 33-70g"
     },
@@ -2780,7 +2813,7 @@
       "avg_price": 89.98,
       "last_price": 89.98,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187598963",
       "sample_title": "大牧汗 gb2707真原切！民维大牧汗内蒙原切羊肉卷 精制羊肉片3斤"
     },
@@ -2800,7 +2833,7 @@
       "avg_price": 59.0,
       "last_price": 59.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187557521",
       "sample_title": "今日必买：特美刻 铸银内胆保温杯 珠光黑400ml"
     },
@@ -2809,9 +2842,9 @@
       "max_price": 53.91,
       "avg_price": 53.91,
       "last_price": 53.91,
-      "count": 4,
-      "last_seen": 1796994049,
-      "last_article_id": "187663286",
+      "count": 5,
+      "last_seen": 1796994646,
+      "last_article_id": "187609206",
       "sample_title": "今日必买：月盛斋 原切去骨牛肋条肉净重2斤 生鲜牛肉 源头直发"
     },
     "维达有芯卷纸超韧4层140克30卷": {
@@ -2840,7 +2873,7 @@
       "avg_price": 4.9,
       "last_price": 4.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187589514",
       "sample_title": "趣尝鲜 五谷鲜鸡蛋15枚/盒 净重750g 源头直发"
     },
@@ -2950,7 +2983,7 @@
       "avg_price": 123.0,
       "last_price": 123.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630686",
       "sample_title": "京东京造 风盾500软壳裤防风长裤保暖户外登山徒步日常 岩石灰"
     },
@@ -2980,7 +3013,7 @@
       "avg_price": 188.04,
       "last_price": 188.04,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630673",
       "sample_title": "腾达 WiFi7 泰山BE7200 Ultra 千兆无线路由器 BE12 Pro 双2.5G"
     },
@@ -3287,11 +3320,11 @@
     "腾达泰山ax3000ultra千兆wifi6家用路由器": {
       "min_price": 55.48,
       "max_price": 67.69,
-      "avg_price": 61.58,
-      "last_price": 67.69,
-      "count": 126,
-      "last_seen": 1796994049,
-      "last_article_id": "187629581",
+      "avg_price": 61.53,
+      "last_price": 55.48,
+      "count": 127,
+      "last_seen": 1796994646,
+      "last_article_id": "187661397",
       "sample_title": "腾达 泰山AX3000 Ultra 千兆WiFi6家用路由器"
     },
     "苹果iphone18promax256gb黑色支持移动联": {
@@ -3320,7 +3353,7 @@
       "avg_price": 9049.0,
       "last_price": 9049.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187565030",
       "sample_title": "教育优惠：苹果 Mac mini（M6、32GB、512GB） 台式机"
     },
@@ -3430,7 +3463,7 @@
       "avg_price": 2196.45,
       "last_price": 2196.45,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187572907",
       "sample_title": "海信 零菌洗碗机灶下安装15套WQ15-JS1"
     },
@@ -3570,7 +3603,7 @@
       "avg_price": 67.33,
       "last_price": 54.5,
       "count": 3,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187541816",
       "sample_title": "今日必买：特美刻 纯钛咖啡杯 世界杯正版授权 520ML"
     },
@@ -3590,7 +3623,7 @@
       "avg_price": 69.93,
       "last_price": 69.93,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187568084",
       "sample_title": "今日必买：禧天龙 透明收纳箱特大号3个56.3*42.5*32.3cm"
     },
@@ -3630,7 +3663,7 @@
       "avg_price": 124.0,
       "last_price": 124.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187560645",
       "sample_title": "今日必买：THERMOS 膳魔师 保温马克杯 不锈钢带盖TJDG 120周年马克杯 410ml"
     },
@@ -3640,7 +3673,7 @@
       "avg_price": 715.5,
       "last_price": 715.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187547898",
       "sample_title": "今日必买：staub 珐宝 X Kuromi魔法厨房珐琅锅 库洛米黑色 16cm"
     },
@@ -3890,7 +3923,7 @@
       "avg_price": 450.0,
       "last_price": 450.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187494272",
       "sample_title": "今日必买：AusGolden 澳洲羊毛被厚被子被芯200x230cm 100%纯羊毛春秋被褥抗菌 300g/㎡【100%"
     },
@@ -4260,7 +4293,7 @@
       "avg_price": 5.31,
       "last_price": 5.31,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187631337",
       "sample_title": "得力 涡轮战士旋转出芯直液笔 0.5mm双珠ST头速干顺滑考试笔刷题笔中性笔 黑色3支/盒SS005-3"
     },
@@ -4600,7 +4633,7 @@
       "avg_price": 1368.85,
       "last_price": 1374.0,
       "count": 86,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187680252",
       "sample_title": "凯迪仕 P30 Pro Max 双摄AI版 电子智能锁 幻影黑"
     },
@@ -4690,7 +4723,7 @@
       "avg_price": 664.35,
       "last_price": 659.35,
       "count": 2,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187367576",
       "sample_title": "德施曼 Q2FD 3D人脸识别 星爵黑 智能门锁"
     },
@@ -5090,7 +5123,7 @@
       "avg_price": 169.0,
       "last_price": 169.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630933",
       "sample_title": "克努帛 60支贡缎100%长绒棉纯棉四件套 200*230cm"
     },
@@ -5100,7 +5133,7 @@
       "avg_price": 90.77,
       "last_price": 97.21,
       "count": 2,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187629893",
       "sample_title": "腾达 BE3600 Ultra WiFi7 双频千兆 家用路由器"
     },
@@ -5180,7 +5213,7 @@
       "avg_price": 168.0,
       "last_price": 168.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630860",
       "sample_title": "Erwin Rommel A类100%纯棉60支磨毛保暖四件套 7.5斤 200*230cm"
     },
@@ -5280,7 +5313,7 @@
       "avg_price": 118.0,
       "last_price": 118.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630788",
       "sample_title": "Krupp Corp 澳洲进口100%纯羊毛保暖冬被子 6斤 200x230cm"
     },
@@ -5410,7 +5443,7 @@
       "avg_price": 13.97,
       "last_price": 13.97,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187629950",
       "sample_title": "清风 植萃草本湿厕纸80片*5包 99.9%杀菌"
     },
@@ -5530,7 +5563,7 @@
       "avg_price": 219.0,
       "last_price": 219.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187631080",
       "sample_title": "AIDLI 100S贡缎100%全棉新疆长绒棉纯棉四件套 200*230cm"
     },
@@ -6330,7 +6363,7 @@
       "avg_price": 222.76,
       "last_price": 222.76,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187631861",
       "sample_title": "腾达 泰山BE7200 Ultra 路由器WiFi7千兆穿墙王 BE12 Pro"
     },
@@ -6517,11 +6550,11 @@
     "小米mixiaomi智能音箱2pro超级小爱专家模式口语": {
       "min_price": 539.0,
       "max_price": 589.0,
-      "avg_price": 564.0,
-      "last_price": 589.0,
-      "count": 18,
-      "last_seen": 1796994049,
-      "last_article_id": "187629336",
+      "avg_price": 562.68,
+      "last_price": 539.0,
+      "count": 19,
+      "last_seen": 1796994646,
+      "last_article_id": "187632222",
       "sample_title": "小米 MI) Xiaomi智能音箱2 Pro超级小爱专家模式口语化指令控家"
     },
     "兴威纯地道烧烤香肠猪肉肠共20根烤肠1kg": {
@@ -6930,7 +6963,7 @@
       "avg_price": 2489.1,
       "last_price": 2489.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187631940",
       "sample_title": "始祖鸟 Arcteryx始祖鸟GAMMA MX HOODY防风透气耐磨抓绒软壳衣男装8485"
     },
@@ -6950,7 +6983,7 @@
       "avg_price": 12.41,
       "last_price": 12.41,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187547860",
       "sample_title": "佳帮手 厨房收纳筐带滑轮大号储物盒调料杂物橱柜收纳盒下水槽抽拉整理筐"
     },
@@ -7360,7 +7393,7 @@
       "avg_price": 421.1,
       "last_price": 421.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187632385",
       "sample_title": "小米 MJPMYTJHT01 彩色喷墨一体机 白色"
     },
@@ -7400,7 +7433,7 @@
       "avg_price": 119.0,
       "last_price": 119.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187632772",
       "sample_title": "AIDLI 100%纯棉印花柔软亲肤全棉四件套 200*230cm"
     },
@@ -7540,7 +7573,7 @@
       "avg_price": 9832.52,
       "last_price": 9747.51,
       "count": 4,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187655618",
       "sample_title": "苹果 iPhone 18 Pro Max 5G手机 256GB 银色"
     },
@@ -7580,7 +7613,7 @@
       "avg_price": 239.0,
       "last_price": 239.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630998",
       "sample_title": "轩蓝仕 100支贡缎A类母婴级纯棉四件套 200*230cm"
     },
@@ -7680,7 +7713,7 @@
       "avg_price": 78.1,
       "last_price": 78.1,
       "count": 1,
-      "last_seen": 1796913650,
+      "last_seen": 1796994646,
       "last_article_id": "187621007",
       "sample_title": "博皓 5012冲牙器"
     },
@@ -7770,7 +7803,7 @@
       "avg_price": 719.43,
       "last_price": 719.43,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187622771",
       "sample_title": "永艺 沃克300Pro+ 5D肩颈枕 雾灰 人体工学椅"
     },
@@ -7990,7 +8023,7 @@
       "avg_price": 441.35,
       "last_price": 441.35,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187622895",
       "sample_title": "野兽派家居 三丽鸥Hello Kitty床上四件套全棉缎纹蝴蝶印花1.5m床床单款 奶油粉"
     },
@@ -8120,7 +8153,7 @@
       "avg_price": 19.9,
       "last_price": 19.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187633389",
       "sample_title": "米良品 多功能电动螺丝刀维修工具 15件套"
     },
@@ -8240,7 +8273,7 @@
       "avg_price": 2787.15,
       "last_price": 2787.15,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187633211",
       "sample_title": "红米 K100 Pro Max手机256G"
     },
@@ -8530,7 +8563,7 @@
       "avg_price": 169.0,
       "last_price": 169.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187633435",
       "sample_title": "AIDLI A类加厚保暖雕花牛奶绒四件套 200*230cm"
     },
@@ -8630,7 +8663,7 @@
       "avg_price": 2598.05,
       "last_price": 2598.05,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187624206",
       "sample_title": "小天鹅 小乌梅3.0标准版 TD10VE40 洗烘一体机 10kg"
     },
@@ -9150,7 +9183,7 @@
       "avg_price": 5298.03,
       "last_price": 5298.03,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187624143",
       "sample_title": "小天鹅 小乌梅3.0标准版 TG10VE40W+TH10VE40W 热泵洗烘套装"
     },
@@ -9620,7 +9653,7 @@
       "avg_price": 356.76,
       "last_price": 356.76,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187620467",
       "sample_title": "PLUS会员：迪卡侬 MH500 男款中帮登山鞋"
     },
@@ -9870,7 +9903,7 @@
       "avg_price": 12.9,
       "last_price": 12.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187556077",
       "sample_title": "今日必买：春光 海南特产 零糖椰汁1L*2"
     },
@@ -10220,7 +10253,7 @@
       "avg_price": 129.0,
       "last_price": 129.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630823",
       "sample_title": "Barrett A类加厚保暖牛奶绒雕花四件套 7.8斤 200*230cm"
     },
@@ -10490,7 +10523,7 @@
       "avg_price": 658.81,
       "last_price": 658.81,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187635092",
       "sample_title": "奥普 智能浴霸Smart系列AI人感恒温除臭暖风S2-Air"
     },
@@ -10540,7 +10573,7 @@
       "avg_price": 1488.0,
       "last_price": 1488.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187627447",
       "sample_title": "科沃斯 W3擦窗机器人自动充电擦玻璃神器正品"
     },
@@ -10907,11 +10940,11 @@
     "得宝抽纸无香4层80抽20包真m码湿水不易破纸巾餐巾纸原": {
       "min_price": 28.08,
       "max_price": 30.5,
-      "avg_price": 29.31,
-      "last_price": 30.5,
-      "count": 49,
-      "last_seen": 1796994049,
-      "last_article_id": "187630650",
+      "avg_price": 29.29,
+      "last_price": 28.08,
+      "count": 50,
+      "last_seen": 1796994646,
+      "last_article_id": "187649285",
       "sample_title": "今日必买：得宝 抽纸无香4层80抽*20包真M码 湿水不易破 纸巾 餐巾纸 原生木浆"
     },
     "拓竹pla基础色耗材试用包组合包多色组合净重3kg3d打": {
@@ -11130,7 +11163,7 @@
       "avg_price": 5699.0,
       "last_price": 5699.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187638440",
       "sample_title": "华为 MATE80 pro max 手机 16+512"
     },
@@ -11300,7 +11333,7 @@
       "avg_price": 258.0,
       "last_price": 258.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187633037",
       "sample_title": "酷态科 电能基站120W/140W快充带万象屏氮化镓桌面充电站插线板插"
     },
@@ -11310,7 +11343,7 @@
       "avg_price": 19.9,
       "last_price": 19.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187633362",
       "sample_title": "米良品 多档位按摩增压花洒"
     },
@@ -11490,7 +11523,7 @@
       "avg_price": 748.0,
       "last_price": 748.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187636856",
       "sample_title": "石头 智净2.0 无线洗地机"
     },
@@ -12650,7 +12683,7 @@
       "avg_price": 67.3,
       "last_price": 67.3,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187637438",
       "sample_title": "酷态科 6号电能卡片 65W氮化镓 充电器"
     },
@@ -12670,7 +12703,7 @@
       "avg_price": 79.0,
       "last_price": 79.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187615340",
       "sample_title": "美心 经典原味鸡蛋卷 香港特产 净重448g"
     },
@@ -13060,7 +13093,7 @@
       "avg_price": 65.1,
       "last_price": 65.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187631095",
       "sample_title": "匹克 态极5.0跑步鞋"
     },
@@ -13610,7 +13643,7 @@
       "avg_price": 699.0,
       "last_price": 699.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187644881",
       "sample_title": "HELLY HANSEN CREW2.0 航海保暖软壳衣34442-597"
     },
@@ -13690,7 +13723,7 @@
       "avg_price": 1731.17,
       "last_price": 1731.17,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187644829",
       "sample_title": "国家补贴：奥普 线性浴霸Smart系列智能AI人感双氧除菌风暖L3B-Pro+"
     },
@@ -14880,7 +14913,7 @@
       "avg_price": 129.0,
       "last_price": 129.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630859",
       "sample_title": "星球3代Pro3.0升级版免被套深睡控温被子 6斤 200*230cm"
     },
@@ -15570,7 +15603,7 @@
       "avg_price": 19.9,
       "last_price": 19.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187646413",
       "sample_title": "心相印 品诺黑金系列 加厚四层 有芯卷纸200g*10卷（整提）"
     },
@@ -15690,7 +15723,7 @@
       "avg_price": 857.85,
       "last_price": 857.85,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187619690",
       "sample_title": "PLUS会员：Rab Cirrus Flex 棉服P棉 连帽棉衣 QIP-25"
     },
@@ -16070,7 +16103,7 @@
       "avg_price": 268.0,
       "last_price": 268.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187492424",
       "sample_title": "京鲜生 智利进口车厘子3J级巨无霸10斤礼盒装 水果生鲜"
     },
@@ -16720,7 +16753,7 @@
       "avg_price": 28.73,
       "last_price": 28.73,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187632729",
       "sample_title": "今日必买：欧亚 4.0蛋白 有机纯牛奶 200g*20盒"
     },
@@ -16910,7 +16943,7 @@
       "avg_price": 7.89,
       "last_price": 7.89,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187650644",
       "sample_title": "宝克 走珠中性笔 12支/盒 拍2到手24支"
     },
@@ -16920,7 +16953,7 @@
       "avg_price": 639.0,
       "last_price": 639.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187650563",
       "sample_title": "拓路者 小鹰硬壳冲锋衣 多款可选 XHW301100"
     },
@@ -17050,7 +17083,7 @@
       "avg_price": 38.92,
       "last_price": 38.92,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187427495",
       "sample_title": "1号会员店 3.6g蛋白纯牛奶 200ml*30盒"
     },
@@ -17560,7 +17593,7 @@
       "avg_price": 50.7,
       "last_price": 50.7,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187568885",
       "sample_title": "今日必买：得力 双层洞洞板小推车XDM211"
     },
@@ -17580,7 +17613,7 @@
       "avg_price": 1.99,
       "last_price": 1.99,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187650694",
       "sample_title": "宝克 小楷直液式软笔 黑色 1支 书法练字笔"
     },
@@ -17600,7 +17633,7 @@
       "avg_price": 15.9,
       "last_price": 15.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "186861752",
       "sample_title": "易思迪 304不锈钢可伸缩沥水篮新款厨房水槽洗菜盆洗碗池置物碗碟滤水架 小号-不锈钢伸缩沥水篮"
     },
@@ -17610,7 +17643,7 @@
       "avg_price": 396.95,
       "last_price": 396.95,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187650932",
       "sample_title": "国家补贴：米家 YB02YL 灯风双暖浴霸 600*300*92.5mm"
     },
@@ -17670,7 +17703,7 @@
       "avg_price": 127.2,
       "last_price": 127.2,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187651833",
       "sample_title": "酷态科 10号MINI电能充120W氮化镓手机充电器三口快充GaN超级闪充"
     },
@@ -17940,7 +17973,7 @@
       "avg_price": 65.0,
       "last_price": 65.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187599190",
       "sample_title": "今日必买：东菱 X京红运不锈钢保鲜盒1100ml*3"
     },
@@ -18030,7 +18063,7 @@
       "avg_price": 597.5,
       "last_price": 597.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652311",
       "sample_title": "康尔馨 埃及棉高级感四件套 100支纯棉贡缎被套床上用品 天际白 1.5米床 埃及棉轻奢款-天际白"
     },
@@ -18370,7 +18403,7 @@
       "avg_price": 2693.53,
       "last_price": 2693.53,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187653001",
       "sample_title": "美的 BCD-576WSPZM(E) 风冷十字门冰箱 576L"
     },
@@ -18400,7 +18433,7 @@
       "avg_price": 19.9,
       "last_price": 19.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652937",
       "sample_title": "三利 小毯子婴儿毯单人盖毯午睡毯150*200cm"
     },
@@ -18580,7 +18613,7 @@
       "avg_price": 51.03,
       "last_price": 51.03,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652440",
       "sample_title": "倍思 小冰充100W超迷你折叠氮化镓快充充电器适用苹果18/Duo笔记本"
     },
@@ -18720,7 +18753,7 @@
       "avg_price": 2.9,
       "last_price": 2.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187523802",
       "sample_title": "广氏 菠萝啤汽水不含酒精菠萝果味饮料330ml*6罐送礼罐装"
     },
@@ -18740,7 +18773,7 @@
       "avg_price": 71.0,
       "last_price": 71.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187613272",
       "sample_title": "PLUS会员：AHC 小神仙水乳套装260ml"
     },
@@ -18820,7 +18853,7 @@
       "avg_price": 1999.0,
       "last_price": 1999.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187654058",
       "sample_title": "京东京造 2026新款晚安地球旗舰款2.0弹簧床垫双弹簧0胶软硬适中1.8*2m"
     },
@@ -18970,7 +19003,7 @@
       "avg_price": 795.0,
       "last_price": 795.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187653364",
       "sample_title": "京东京造 家居晚安地球2.0 乳胶+记忆棉独袋弹簧床垫1.8×2米"
     },
@@ -19020,7 +19053,7 @@
       "avg_price": 200.0,
       "last_price": 200.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187560823",
       "sample_title": "12月11日 京东关注店铺领京豆"
     },
@@ -19150,7 +19183,7 @@
       "avg_price": 527.83,
       "last_price": 527.83,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187294836",
       "sample_title": "奥普 S2 AI恒温预约 风暖浴霸"
     },
@@ -19190,7 +19223,7 @@
       "avg_price": 915.0,
       "last_price": 915.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187653169",
       "sample_title": "京东京造 撑腰Ultra弹簧床垫软硬两用 乳胶+黄麻7区独袋弹簧1.8x2米"
     },
@@ -19500,7 +19533,7 @@
       "avg_price": 1299.0,
       "last_price": 1299.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187654183",
       "sample_title": "京东京造 1.4m岩板餐桌椅套装 意式极简 1桌4椅"
     },
@@ -19510,7 +19543,7 @@
       "avg_price": 4427.65,
       "last_price": 4427.65,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187654149",
       "sample_title": "国家补贴：苹果 2026 Mac mini 主机 M6 (12+12)核 主机电脑"
     },
@@ -19920,7 +19953,7 @@
       "avg_price": 327.59,
       "last_price": 327.59,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187656835",
       "sample_title": "MIDO HOUSE 铭都床上用品四件套冬季牛奶绒抗静电床单被罩加绒四件套"
     },
@@ -20250,7 +20283,7 @@
       "avg_price": 758.97,
       "last_price": 839.0,
       "count": 2,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187680487",
       "sample_title": "凯迪仕 Q2FVP 3D人脸识别 全自动智能锁"
     },
@@ -20320,7 +20353,7 @@
       "avg_price": 17.95,
       "last_price": 18.73,
       "count": 2,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630639",
       "sample_title": "维达 有芯卷纸棉韧4层 130克×20卷"
     },
@@ -20750,7 +20783,7 @@
       "avg_price": 1.0,
       "last_price": 1.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187648935",
       "sample_title": "京东 黑五UGC 摸鱼答题瓜分百万超市卡 实测1元；参与话题互动/发文 每周五20点瓜分百万超市卡（每日可领）"
     },
@@ -21020,7 +21053,7 @@
       "avg_price": 28.84,
       "last_price": 28.84,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187658986",
       "sample_title": "心相印 卷纸柔肤系列4层180g*27卷卫生纸巾（组合购优惠到手低至22.64元）"
     },
@@ -21030,7 +21063,7 @@
       "avg_price": 166.0,
       "last_price": 166.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187658801",
       "sample_title": "李宁 战戟2000 白灰 4U"
     },
@@ -21070,7 +21103,7 @@
       "avg_price": 9.59,
       "last_price": 9.59,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187657030",
       "sample_title": "洁柔 油画有芯卷纸2000克 1提10卷"
     },
@@ -21280,7 +21313,7 @@
       "avg_price": 719.0,
       "last_price": 719.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652884",
       "sample_title": "BOSE QuietComfort QC45二代升级版头戴蓝牙耳机复古经典无线耳麦"
     },
@@ -21330,7 +21363,7 @@
       "avg_price": 79.0,
       "last_price": 79.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652008",
       "sample_title": "JEEP SPIRIT 男女同款三合一防风防水冲锋衣 月光蓝"
     },
@@ -21340,7 +21373,7 @@
       "avg_price": 40.19,
       "last_price": 40.19,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187621452",
       "sample_title": "凡士林 身体乳大白罐雪融霜360g"
     },
@@ -21360,7 +21393,7 @@
       "avg_price": 118.3,
       "last_price": 118.3,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187660107",
       "sample_title": "美凯腾 护腰坐垫腰托靠背垫久坐办公室汽车坐垫人体工学椅靠背垫生日礼物"
     },
@@ -21900,7 +21933,7 @@
       "avg_price": 79.9,
       "last_price": 79.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187601130",
       "sample_title": "炊达人 CHUI DA REN）炒锅有钛陶瓷不粘锅0氟涂层家用平底炒菜锅电磁炉燃气灶用30cm"
     },
@@ -22190,7 +22223,7 @@
       "avg_price": 79.5,
       "last_price": 79.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187644606",
       "sample_title": "三禾 钛铁不粘炒锅无涂层炒菜锅铁锅轻量燃气灶炒锅 0涂层不粘钛铁锅平底 30cm"
     },
@@ -22200,7 +22233,7 @@
       "avg_price": 79.9,
       "last_price": 79.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187621706",
       "sample_title": "京东京造 炒锅 家用麦饭石色不粘多用锅炒菜锅电磁炉燃气灶30cm 超轻炒锅 30cm"
     },
@@ -22650,7 +22683,7 @@
       "avg_price": 739.0,
       "last_price": 739.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187657704",
       "sample_title": "狼爪 GAPPON 700蓬羽绒服外套 A65706"
     },
@@ -23120,7 +23153,7 @@
       "avg_price": 37.5,
       "last_price": 37.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187662934",
       "sample_title": "象印 不锈钢保温杯 大容量 JZ36"
     },
@@ -23260,7 +23293,7 @@
       "avg_price": 118.3,
       "last_price": 118.3,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187660240",
       "sample_title": "国家补贴：美凯腾 护腰坐垫办公久坐腰靠垫人体工学护腰椅加大汽车靠背垫送男友礼物"
     },
@@ -23270,7 +23303,7 @@
       "avg_price": 464.64,
       "last_price": 464.64,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187420488",
       "sample_title": "PLUS会员：万和 JZT-01-B9S 5.2kW猛火 天然气 嵌入式燃气灶"
     },
@@ -23280,7 +23313,7 @@
       "avg_price": 222.32,
       "last_price": 222.32,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187151685",
       "sample_title": "艾美特 调温除湿除螨 水暖毯1.8×2米"
     },
@@ -23420,7 +23453,7 @@
       "avg_price": 542.4,
       "last_price": 542.4,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187663466",
       "sample_title": "今日必买：ON 金标乳清蛋白粉袋装5.47磅 香草冰淇淋味 美国进口 分离乳清为主"
     },
@@ -24180,7 +24213,7 @@
       "avg_price": 78.1,
       "last_price": 78.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187662558",
       "sample_title": "博皓 F38 冲牙器 （2支喷头、象牙白)"
     },
@@ -24240,7 +24273,7 @@
       "avg_price": 944.48,
       "last_price": 944.48,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187655804",
       "sample_title": "国家补贴、PLUS会员：美的 MK-SP50E-33FPro-Ti 纯钛内胆 烧水壶 5L 金属色 电热水瓶"
     },
@@ -24630,7 +24663,7 @@
       "avg_price": 579.0,
       "last_price": 579.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187338831",
       "sample_title": "安德玛 600蓬241g高充绒拒水连帽羽绒服 6026272"
     },
@@ -25220,7 +25253,7 @@
       "avg_price": 2112.5,
       "last_price": 2112.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187665128",
       "sample_title": "喜临门 诺蓝kids0胶 整垫0胶水床垫 3D芯材四叶草独立弹簧 1.8x2米偏硬"
     },
@@ -25310,7 +25343,7 @@
       "avg_price": 36.96,
       "last_price": 36.96,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187656570",
       "sample_title": "塞外红 京鲜生 塞外红 阿克苏苹果礼盒 10斤装 果径80-85mm"
     },
@@ -25320,7 +25353,7 @@
       "avg_price": 1739.0,
       "last_price": 1739.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187634022",
       "sample_title": "飞利浦 小蓝盾升级款智能门锁3D人脸识别猫眼大屏指纹锁电子锁702FVP-P"
     },
@@ -25400,7 +25433,7 @@
       "avg_price": 846.6,
       "last_price": 846.6,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187634639",
       "sample_title": "飞利浦 执手款智能门锁指纹锁防盗门密码锁电子门锁618曜石黑 618W"
     },
@@ -25510,7 +25543,7 @@
       "avg_price": 956.25,
       "last_price": 956.25,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187634348",
       "sample_title": "飞利浦 智能门锁3D人脸识别猫眼电子锁门锁防盗门密码锁307FV 307FV"
     },
@@ -25540,7 +25573,7 @@
       "avg_price": 992.95,
       "last_price": 992.95,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187634431",
       "sample_title": "飞利浦 智能门锁 3D人脸可视猫眼大屏防盗门密码锁307FVP 307FVP"
     },
@@ -25710,7 +25743,7 @@
       "avg_price": 300.0,
       "last_price": 300.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187479224",
       "sample_title": "京东阿迪达斯品牌 官方店大额券"
     },
@@ -25720,7 +25753,7 @@
       "avg_price": 39.0,
       "last_price": 39.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187619111",
       "sample_title": "BSITN B6042 可旋转冷热 银白色 厨房水龙头"
     },
@@ -25730,7 +25763,7 @@
       "avg_price": 125.8,
       "last_price": 125.8,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187593323",
       "sample_title": "肖邦 热销80万+| 厨房龙头/阳台龙头304不锈钢冷热旋转水槽龙头510002"
     },
@@ -25740,7 +25773,7 @@
       "avg_price": 212.5,
       "last_price": 212.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652404",
       "sample_title": "肖邦 热销10万+|厨房抽拉式水龙头304不锈钢冷热洗菜盆水槽龙头510001 304冷热抽"
     },
@@ -25750,7 +25783,7 @@
       "avg_price": 1555.0,
       "last_price": 1555.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187663428",
       "sample_title": "欧琳 厨房水槽大单槽304不锈钢蜂窝纳米手工水槽3.0 两出水带暂停"
     },
@@ -25760,7 +25793,7 @@
       "avg_price": 508.2,
       "last_price": 508.2,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187648513",
       "sample_title": "康宝 水槽大单槽SUS304不锈钢压纹大集渣龙头套装厨房一体洗菜盆K7"
     },
@@ -25770,7 +25803,7 @@
       "avg_price": 1165.48,
       "last_price": 1165.48,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187644942",
       "sample_title": "奥普 热能环水氧AI恒温智能浴霸风暖Q360铂金水氧照明换气 【Q360A3"
     },
@@ -25780,7 +25813,7 @@
       "avg_price": 663.85,
       "last_price": 663.85,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187655985",
       "sample_title": "海尔 智能除菌浴霸暖风照明排气集成 S360U1"
     },
@@ -25790,7 +25823,7 @@
       "avg_price": 204.0,
       "last_price": 204.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187656017",
       "sample_title": "海尔 风暖浴霸照明换气排气一体2026年新款多功能卫生间暖风机GT1"
     },
@@ -25800,7 +25833,7 @@
       "avg_price": 186.9,
       "last_price": 186.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187656336",
       "sample_title": "德力西 壁挂免打孔风暖浴霸 2000W Y51A"
     },
@@ -25810,7 +25843,7 @@
       "avg_price": 911.13,
       "last_price": 911.13,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187636043",
       "sample_title": "奥普 Q360 A3-air 智能浴霸 24小时巡航除臭 风暖浴霸"
     },
@@ -25820,7 +25853,7 @@
       "avg_price": 766.15,
       "last_price": 766.15,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187635756",
       "sample_title": "奥普 S3-Air 智能AI人感除臭暖风照明换气浴霸"
     },
@@ -25830,7 +25863,7 @@
       "avg_price": 1844.8,
       "last_price": 1844.8,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187634902",
       "sample_title": "飞利浦 智能门锁3D人脸识别 可视猫眼全自动家用上下双摄5英寸大屏715FVP"
     },
@@ -25840,7 +25873,7 @@
       "avg_price": 1644.2,
       "last_price": 1644.2,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187634250",
       "sample_title": "飞利浦 小蓝盾全自动可视猫眼大屏指纹智能门锁 702FVP-P"
     },
@@ -26110,7 +26143,7 @@
       "avg_price": 15.95,
       "last_price": 15.95,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187611663",
       "sample_title": "PLUS会员、今日必买：清风 wiggle御本草湿厕纸80片*5包"
     },
@@ -26130,7 +26163,7 @@
       "avg_price": 1626.26,
       "last_price": 1626.26,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187633940",
       "sample_title": "飞利浦 全自动掌静脉3D人脸识别智能门锁家用猫眼防盗锁电子锁301MFVP"
     },
@@ -26210,7 +26243,7 @@
       "avg_price": 0.3,
       "last_price": 0.3,
       "count": 1,
-      "last_seen": 1796970046,
+      "last_seen": 1796994646,
       "last_article_id": "187660515",
       "sample_title": "京东超市 概率弹窗领0.3元超市卡"
     },
@@ -26340,7 +26373,7 @@
       "avg_price": 768.49,
       "last_price": 768.49,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187218538",
       "sample_title": "全友 原木风高脚储物双人床 黑胡桃木风 1.8米x2米 单床"
     },
@@ -26560,7 +26593,7 @@
       "avg_price": 496.5,
       "last_price": 496.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187628533",
       "sample_title": "国家补贴、今日必买：UWANT 灵犀 S20 推入式 无线洗地机"
     },
@@ -26580,7 +26613,7 @@
       "avg_price": 185.0,
       "last_price": 185.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187613795",
       "sample_title": "拓竹 PLA Basic 多色装 3D打印耗材 多色打印 RFID智能参数识别 PLA Basic 多色装 含料盘"
     },
@@ -26590,7 +26623,7 @@
       "avg_price": 882.09,
       "last_price": 882.09,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187651899",
       "sample_title": "CREALITY SPARKX i7 3D打印机 多色打印 续料套装"
     },
@@ -26600,7 +26633,7 @@
       "avg_price": 607.0,
       "last_price": 607.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652504",
       "sample_title": "得力 打印机 DL-888D(NEW) 条码打印机 白灰 1台"
     },
@@ -26610,7 +26643,7 @@
       "avg_price": 204.0,
       "last_price": 204.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187587301",
       "sample_title": "康巴赫 高压锅100kPa高压快煮7重防爆家用304不锈钢压力锅燃气灶电磁炉通 4L【7"
     },
@@ -26620,7 +26653,7 @@
       "avg_price": 3799.0,
       "last_price": 3799.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187653167",
       "sample_title": "京东京造 旷野黑胡桃木大板全实木主卧双人床 1.8米"
     },
@@ -26630,7 +26663,7 @@
       "avg_price": 2499.0,
       "last_price": 2499.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652814",
       "sample_title": "京东京造 大黑牛真皮气动床 荷兰头层牛皮 1.8×2米北岛床垫 柔纱白储物套装"
     },
@@ -26640,7 +26673,7 @@
       "avg_price": 1999.0,
       "last_price": 1999.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652732",
       "sample_title": "京东京造 大黑牛真皮床 荷兰头层牛皮 1.8×2米北岛床垫柔纱白 高脚套装"
     },
@@ -26650,7 +26683,7 @@
       "avg_price": 25.01,
       "last_price": 25.01,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187493072",
       "sample_title": "徐福记 香酥全蛋味沙琪玛礼盒1.68kg"
     },
@@ -27030,7 +27063,7 @@
       "avg_price": 379.0,
       "last_price": 379.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187632953",
       "sample_title": "惠普 DeskJet 1210 彩色喷墨打印机 白色"
     },
@@ -27040,7 +27073,7 @@
       "avg_price": 4699.0,
       "last_price": 4699.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187651918",
       "sample_title": "CREALITY K3 3D打印机 四喷嘴快速切换 多色混色打印 FDM大尺寸多材料打印 AI智能检测 家用 K3+0."
     },
@@ -27050,7 +27083,7 @@
       "avg_price": 4299.0,
       "last_price": 4299.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187654099",
       "sample_title": "京东京造 2026新品真皮智能床3电机主卧双人床1.8×2米电动床+撑腰床垫套装"
     },
@@ -27060,7 +27093,7 @@
       "avg_price": 5089.0,
       "last_price": 5089.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187654075",
       "sample_title": "京东京造 EasyZzz电动床双重按摩HIFI音响智能床Max+撑腰床垫套装1.8米×2米"
     },
@@ -27070,7 +27103,7 @@
       "avg_price": 3399.0,
       "last_price": 3399.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187653114",
       "sample_title": "京东京造 2026新款揽月软包实木床FAS级黑胡桃木主卧双人床1.8*2米黑色"
     },
@@ -27520,7 +27553,7 @@
       "avg_price": 2590.3,
       "last_price": 2585.3,
       "count": 2,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187617463",
       "sample_title": "PLUS会员、今日必买：海尔 小红花系列 BCD-541WGHFDC9GPU1 风冷法式门双系统冰箱 541L"
     },
@@ -28130,7 +28163,7 @@
       "avg_price": 412.08,
       "last_price": 412.08,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187549846",
       "sample_title": "万和 JZT-B9L50 5.2kW大火力 天然气 燃气灶"
     },
@@ -28140,7 +28173,7 @@
       "avg_price": 417.35,
       "last_price": 417.35,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187550206",
       "sample_title": "万和 JZY-B9B50 4.8kW大火力 液化气 双眼燃气灶"
     },
@@ -28190,7 +28223,7 @@
       "avg_price": 87.0,
       "last_price": 87.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187660229",
       "sample_title": "SHARGE 磁吸充电宝MagSafe超薄无线小巧移动电源"
     },
@@ -28740,7 +28773,7 @@
       "avg_price": 2698.3,
       "last_price": 2698.3,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652976",
       "sample_title": "小天鹅 小乌梅3.0高奢版 TG12SC28MAX 滚筒洗衣机 12kg"
     },
@@ -28870,7 +28903,7 @@
       "avg_price": 653.4,
       "last_price": 653.4,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187671099",
       "sample_title": "科大讯飞 AI词典笔 X8 Pro"
     },
@@ -28890,7 +28923,7 @@
       "avg_price": 845.1,
       "last_price": 845.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187671075",
       "sample_title": "科大讯飞 AI词典笔 X9 Pro"
     },
@@ -28910,7 +28943,7 @@
       "avg_price": 1184.4,
       "last_price": 1184.4,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187671071",
       "sample_title": "科大讯飞 AI词典笔 P30 Pro 64GB"
     },
@@ -28930,7 +28963,7 @@
       "avg_price": 624.6,
       "last_price": 624.6,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187671038",
       "sample_title": "科大讯飞 AI词典笔 X9 64GB"
     },
@@ -29490,7 +29523,7 @@
       "avg_price": 1767.84,
       "last_price": 1767.84,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187671982",
       "sample_title": "林氏家居 金麻天然黄麻分区独袋弹簧床垫0胶护脊防螨双人家用硬垫子CDS126 金麻Plus·S型黄麻【硬 24cm】材质"
     },
@@ -29560,7 +29593,7 @@
       "avg_price": 71.93,
       "last_price": 71.93,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187656267",
       "sample_title": "京东超市 京觅精选 超大厄瓜多尔白虾3斤(20/30) 30-45只/盒"
     },
@@ -29900,7 +29933,7 @@
       "avg_price": 1496.02,
       "last_price": 1496.02,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672419",
       "sample_title": "林氏家居 金麻加厚乳胶床垫1.8米x2米双面软硬两用独袋弹簧酒店25cm厚CD331"
     },
@@ -29910,7 +29943,7 @@
       "avg_price": 3625.63,
       "last_price": 3625.63,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672577",
       "sample_title": "林氏家居 云朵官方弹簧床垫乳胶绵家用卧室1.8x2米护脊厚软垫子CDZ821"
     },
@@ -29920,7 +29953,7 @@
       "avg_price": 1952.54,
       "last_price": 1952.54,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672320",
       "sample_title": "林氏家居 云撑天然乳胶床垫mini静音五分区弹簧垫子家用1.8x2米透气CDT115"
     },
@@ -29940,7 +29973,7 @@
       "avg_price": 1220.0,
       "last_price": 1220.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187663684",
       "sample_title": "喜马拉雅 梅里2.0 PD 鹅绒服"
     },
@@ -30270,7 +30303,7 @@
       "avg_price": 78.1,
       "last_price": 78.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187645365",
       "sample_title": "博皓 5012便携式电动冲牙器 带2支喷嘴 1年质保"
     },
@@ -30280,7 +30313,7 @@
       "avg_price": 1328.01,
       "last_price": 1328.01,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187636128",
       "sample_title": "北面 美版1996 Nuptse 羽绒服 700蓬鹅绒"
     },
@@ -30290,7 +30323,7 @@
       "avg_price": 930.0,
       "last_price": 930.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672608",
       "sample_title": "12日10点：凯迪仕 智能锁Q20F Pro V2"
     },
@@ -30300,7 +30333,7 @@
       "avg_price": 2797.5,
       "last_price": 2797.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672825",
       "sample_title": "林氏家居 【门店同款】云氧儿童床垫成长分龄可拆弹簧护脊垫子CDK115A 可调节分龄睡感|透气不闷汗|22cm 1.8米"
     },
@@ -30310,7 +30343,7 @@
       "avg_price": 3397.53,
       "last_price": 3397.53,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672730",
       "sample_title": "林氏家居 云撑0闷感人体工学分区弹簧床垫家用卧室透气偏硬垫子CDT550 恒温面料|五分区支撑|25cm 1.8米x2米"
     },
@@ -30320,7 +30353,7 @@
       "avg_price": 3030.4,
       "last_price": 3030.4,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672788",
       "sample_title": "林氏家居 0闷感5D分区科学支撑床垫1.8*2m温控人体工学分区独立硬垫CDT560A"
     },
@@ -30550,7 +30583,7 @@
       "avg_price": 4271.5,
       "last_price": 4271.5,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187673415",
       "sample_title": "今日必买：汉斯格雅 水槽套装 琉光黑石槽+进口抽拉龙头 43122500+14884"
     },
@@ -30600,7 +30633,7 @@
       "avg_price": 1976.16,
       "last_price": 1976.16,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187673273",
       "sample_title": "今日必买：汉斯格雅 不锈钢水槽套装 43454807+71876007 780*430*197mm"
     },
@@ -31020,7 +31053,7 @@
       "avg_price": 11538.51,
       "last_price": 11538.51,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187662154",
       "sample_title": "今日必买：苹果 iPhone 18 Pro Max 512GB 勃艮第酒红色 支持移动联通电信5G支持eSIM"
     },
@@ -31040,7 +31073,7 @@
       "avg_price": 81.91,
       "last_price": 81.91,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187651957",
       "sample_title": "国家补贴、今日必买：康夫 F19 高速电吹风"
     },
@@ -31050,7 +31083,7 @@
       "avg_price": 7649.15,
       "last_price": 7649.15,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187310461",
       "sample_title": "苹果 Mac mini M6芯片 24GB+512GB 迷你台式电脑主机 教育优惠"
     },
@@ -31060,7 +31093,7 @@
       "avg_price": 29.96,
       "last_price": 29.96,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187593889",
       "sample_title": "gb2707真原切！：天顺源 法式羔羊肩排1斤"
     },
@@ -31140,7 +31173,7 @@
       "avg_price": 59.0,
       "last_price": 59.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187603784",
       "sample_title": "阎铁匠 章丘炒锅铁锅带盖"
     },
@@ -31250,7 +31283,7 @@
       "avg_price": 149.0,
       "last_price": 149.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187621493",
       "sample_title": "WMF 福腾宝 DEVIL系列不粘平底锅 20cm"
     },
@@ -31380,7 +31413,7 @@
       "avg_price": 42.0,
       "last_price": 42.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187665919",
       "sample_title": "特美刻 纯钛茶隔大容量茶水分离闷茶壶 三潭印画1.2L"
     },
@@ -31430,7 +31463,7 @@
       "avg_price": 2355.0,
       "last_price": 2355.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187665192",
       "sample_title": "红米 A 2025款 节能版 L75MA-RAN 液晶电视 75英寸"
     },
@@ -31440,7 +31473,7 @@
       "avg_price": 309.2,
       "last_price": 309.2,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187667981",
       "sample_title": "美津浓 户外缓震运动鞋 ASTRO PLUS II"
     },
@@ -31460,7 +31493,7 @@
       "avg_price": 222.95,
       "last_price": 222.95,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187665004",
       "sample_title": "美津浓 厚底慢跑鞋 ASTRO X"
     },
@@ -31470,7 +31503,7 @@
       "avg_price": 182.0,
       "last_price": 182.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187570929",
       "sample_title": "水星家纺 60支长绒棉贡缎四件套 可莎蜜儿蓝 1.8米床 床单款"
     },
@@ -31790,7 +31823,7 @@
       "avg_price": 357.85,
       "last_price": 357.85,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630353",
       "sample_title": "九阳 平底锅不粘锅纯钛煎锅无涂层煎锅28cm"
     },
@@ -31800,7 +31833,7 @@
       "avg_price": 150.93,
       "last_price": 150.93,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187342219",
       "sample_title": "康巴赫 砂锅煲汤锅 6L"
     },
@@ -31820,7 +31853,7 @@
       "avg_price": 2296.8,
       "last_price": 2296.8,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672187",
       "sample_title": "美的 BCD-576WFPZM(E) 风冷法式门冰箱 576L 白色"
     },
@@ -31900,7 +31933,7 @@
       "avg_price": 13.41,
       "last_price": 13.41,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187641868",
       "sample_title": "齐心 酷黑修正带 210米 6只装"
     },
@@ -32020,7 +32053,7 @@
       "avg_price": 679.0,
       "last_price": 679.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187675791",
       "sample_title": "联想 M7206 激光一体机"
     },
@@ -32050,7 +32083,7 @@
       "avg_price": 539.1,
       "last_price": 539.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187675703",
       "sample_title": "联想 L2 无线连接 A4幅面 黑白激光打印机"
     },
@@ -32080,7 +32113,7 @@
       "avg_price": 17.89,
       "last_price": 17.89,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672467",
       "sample_title": "宝克 PC5018按动中性笔 黑色 12支PC1950黑笔+20支PS2730笔芯"
     },
@@ -32130,7 +32163,7 @@
       "avg_price": 106.38,
       "last_price": 106.38,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187644608",
       "sample_title": "今日必买：丝塔芙 大白罐舒润保湿面霜550g不含烟酰胺"
     },
@@ -32220,7 +32253,7 @@
       "avg_price": 50.83,
       "last_price": 50.83,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187634312",
       "sample_title": "美厨 蒸锅 加厚不锈钢28CM单层蒸锅火锅MCZ5152 非304"
     },
@@ -32230,7 +32263,7 @@
       "avg_price": 18.7,
       "last_price": 18.7,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187485664",
       "sample_title": "今日必买：1号会员店 4.0g蛋白0乳糖A2牛奶 720mL*3"
     },
@@ -32470,7 +32503,7 @@
       "avg_price": 299.0,
       "last_price": 299.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187675892",
       "sample_title": "百词斩 Max 单词机 墨水屏 小海星"
     },
@@ -32620,7 +32653,7 @@
       "avg_price": 225.49,
       "last_price": 225.49,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187676049",
       "sample_title": "童视界 全光谱 100W 立式护眼落地灯 E2-pro"
     },
@@ -32700,7 +32733,7 @@
       "avg_price": 119.0,
       "last_price": 119.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187632335",
       "sample_title": "星球可拆卸2代Pro零压力床垫 90x190cm"
     },
@@ -33110,7 +33143,7 @@
       "avg_price": 238.45,
       "last_price": 238.45,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187665291",
       "sample_title": "PLUS会员：美津浓 FIYI TL V2 越野跑鞋"
     },
@@ -33370,7 +33403,7 @@
       "avg_price": 5.9,
       "last_price": 5.9,
       "count": 1,
-      "last_seen": 1796982047,
+      "last_seen": 1796994646,
       "last_article_id": "187666587",
       "sample_title": "苹果全系 快充线 数据线 双TYPE-C"
     },
@@ -33530,7 +33563,7 @@
       "avg_price": 73.0,
       "last_price": 78.0,
       "count": 2,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672834",
       "sample_title": "特步 加绒保暖 男运动跑鞋"
     },
@@ -33630,7 +33663,7 @@
       "avg_price": 23.48,
       "last_price": 23.48,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187656163",
       "sample_title": "今日必买：心相印 洗脸巾亲肤系列160抽4提 悬挂式加厚"
     },
@@ -33640,7 +33673,7 @@
       "avg_price": 76.88,
       "last_price": 76.88,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187658434",
       "sample_title": "Rock Cloud M1 男款保暖软壳长裤"
     },
@@ -33650,7 +33683,7 @@
       "avg_price": 647.0,
       "last_price": 647.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187679729",
       "sample_title": "凯迪仕 Q2 FV 3D人脸识别 全自动智能锁"
     },
@@ -33880,7 +33913,7 @@
       "avg_price": 1740.98,
       "last_price": 1740.98,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187128785",
       "sample_title": "喜临门 漾pro舒爽透气软硬两用凝胶记忆棉3D透气芯材弹簧床垫 漾pro厚24cm 1.8*2米"
     },
@@ -34240,7 +34273,7 @@
       "avg_price": 69.93,
       "last_price": 69.93,
       "count": 1,
-      "last_seen": 1796990451,
+      "last_seen": 1796994646,
       "last_article_id": "187568211",
       "sample_title": "今日必买：禧天龙 免安装一体抽屉式收纳柜五斗柜 五层白框透明灰抽屉"
     },
@@ -34650,7 +34683,7 @@
       "avg_price": 219.12,
       "last_price": 219.12,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187595575",
       "sample_title": "双立人 平底锅煎锅炒菜锅煎蛋不锈钢厨具电磁炉燃气灶通用Nova Plus 24cm"
     },
@@ -34680,7 +34713,7 @@
       "avg_price": 20.87,
       "last_price": 20.87,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187443623",
       "sample_title": "冷酸灵 极地白泵式 130g×3支 （赠牙刷*2）"
     },
@@ -35050,7 +35083,7 @@
       "avg_price": 100.0,
       "last_price": 100.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187617998",
       "sample_title": "碧然德 MAXTRA+系列 滤水壶滤芯 6枚"
     },
@@ -35060,7 +35093,7 @@
       "avg_price": 514.26,
       "last_price": 514.26,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187318264",
       "sample_title": "国家补贴：美的 JZT-A3 5.2kW猛火 70%热效率 天然气 燃气灶"
     },
@@ -35070,7 +35103,7 @@
       "avg_price": 460.73,
       "last_price": 460.73,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187318643",
       "sample_title": "奥普 京东集采JC系列热浪恒温浴霸S3 智能AI恒温风暖排气照明一体SE2"
     },
@@ -35080,7 +35113,7 @@
       "avg_price": 839.07,
       "last_price": 839.07,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187318721",
       "sample_title": "德施曼 J2F双摄版 人脸识别猫眼大屏 电子锁"
     },
@@ -36270,7 +36303,7 @@
       "avg_price": 949.88,
       "last_price": 949.88,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187658914",
       "sample_title": "喜马拉雅 雨崩2.0 羽绒服"
     },
@@ -36300,7 +36333,7 @@
       "avg_price": 455.0,
       "last_price": 455.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187672962",
       "sample_title": "伯希和 经典2.0 男女款羽绒服"
     },
@@ -37300,7 +37333,7 @@
       "avg_price": 159.0,
       "last_price": 159.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187570302",
       "sample_title": "mikibobo 智能门锁半导体指纹解锁密码防盗5合1解锁"
     },
@@ -37930,7 +37963,7 @@
       "avg_price": 2099.65,
       "last_price": 2099.65,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187559508",
       "sample_title": "海尔 云溪4.0 Pro系列 XQG100-BEU38A5U1 滚筒洗衣机 10kg"
     },
@@ -37940,7 +37973,7 @@
       "avg_price": 1766.1,
       "last_price": 1766.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187665567",
       "sample_title": "红米 A 2025款 节能版 L65RB-RAE 液晶电视 65英寸"
     },
@@ -37950,7 +37983,7 @@
       "avg_price": 2399.0,
       "last_price": 2399.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187673854",
       "sample_title": "国家补贴：小天鹅 小乌梅5.0系列 TG10EK30 滚筒洗衣机 10kg"
     },
@@ -37970,7 +38003,7 @@
       "avg_price": 949.0,
       "last_price": 949.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187680454",
       "sample_title": "凯迪仕 Q20F Pro V2 3D人脸识别可视猫眼智能锁"
     },
@@ -37980,7 +38013,7 @@
       "avg_price": 2228.0,
       "last_price": 2228.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187680412",
       "sample_title": "凯迪仕 P70ProMax双摄AI版 掌静脉人脸猫眼指纹密码智能门锁"
     },
@@ -37990,7 +38023,7 @@
       "avg_price": 1899.0,
       "last_price": 1899.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187680345",
       "sample_title": "凯迪仕 i60 Ultra 智能电子锁 昆仑黑"
     },
@@ -38000,7 +38033,7 @@
       "avg_price": 1299.0,
       "last_price": 1299.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187680316",
       "sample_title": "凯迪仕 P30 Pro Max单摄 AI版"
     },
@@ -38010,7 +38043,7 @@
       "avg_price": 775.0,
       "last_price": 775.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187679435",
       "sample_title": "凯迪仕 Q2 FVP V2 人脸识别 智能门锁"
     },
@@ -38020,7 +38053,7 @@
       "avg_price": 1299.0,
       "last_price": 1299.0,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187673810",
       "sample_title": "凯迪仕 Q20F Pro双摄AI版"
     },
@@ -38740,7 +38773,7 @@
       "avg_price": 88.91,
       "last_price": 88.91,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187652139",
       "sample_title": "康夫 F19 23亿负离子护发 白色 电吹风"
     },
@@ -38750,7 +38783,7 @@
       "avg_price": 84.9,
       "last_price": 84.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187676100",
       "sample_title": "彩虹 电热毯 多重自动断电保护 单控调温 长1.8米宽1.0米 无纺布"
     },
@@ -39370,7 +39403,7 @@
       "avg_price": 178.9,
       "last_price": 178.9,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187630346",
       "sample_title": "中兴 巡天BE5100无线路由器自研芯片WiFi7千兆双频全屋组网"
     },
@@ -39380,7 +39413,7 @@
       "avg_price": 537.23,
       "last_price": 537.23,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187445673",
       "sample_title": "老板 星辰系列JZT-20B0A家用天然气双灶嵌入可调节灶具20%"
     },
@@ -39450,7 +39483,7 @@
       "avg_price": 3324.1,
       "last_price": 3324.1,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187654593",
       "sample_title": "国家补贴：苹果 Watch Ultra 3 智能手表GPS+蜂窝款49毫米原色钛金属表壳浅蓝色高山回环式表带M MEWN"
     },
@@ -39460,7 +39493,7 @@
       "avg_price": 1775.73,
       "last_price": 1775.73,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187572141",
       "sample_title": "喜临门 漾plus舒脊透气家用席梦思七区独袋弹簧大豆纤维床垫 漾plus-厚26cm 1.8*2米"
     },
@@ -39620,9 +39653,309 @@
       "avg_price": 18.09,
       "last_price": 18.09,
       "count": 1,
-      "last_seen": 1796994049,
+      "last_seen": 1796994646,
       "last_article_id": "187674008",
       "sample_title": "国家补贴、PLUS会员：清风 抽纸 厚柔金品 4层100抽*24包M码"
+    },
+    "京鲜生新疆阿克苏苹果净重85斤": {
+      "min_price": 34.8,
+      "max_price": 34.8,
+      "avg_price": 34.8,
+      "last_price": 34.8,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187619440",
+      "sample_title": "京鲜生 新疆阿克苏苹果 净重8.5斤"
+    },
+    "蜜丝婷小黄帽防晒霜spf50pa40ml2瓶": {
+      "min_price": 55.97,
+      "max_price": 55.97,
+      "avg_price": 55.97,
+      "last_price": 55.97,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187110896",
+      "sample_title": "PLUS会员：蜜丝婷 小黄帽防晒霜 SPF50+/PA++++ 40ml*2瓶"
+    },
+    "诺诗兰金标primaloft棉男款三防保暖立领棉服": {
+      "min_price": 359.0,
+      "max_price": 359.0,
+      "avg_price": 359.0,
+      "last_price": 359.0,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187682718",
+      "sample_title": "诺诗兰 金标Primaloft棉 男款三防保暖立领棉服"
+    },
+    "minayo富铁营养软糖30粒4盒": {
+      "min_price": 66.81,
+      "max_price": 66.81,
+      "avg_price": 66.81,
+      "last_price": 66.81,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187687166",
+      "sample_title": "minayo 富铁营养软糖 30粒×4盒（荔枝味×2+红枣味×2）"
+    },
+    "特步追山男款减震防滑休闲鞋": {
+      "min_price": 58.8,
+      "max_price": 58.8,
+      "avg_price": 58.8,
+      "last_price": 58.8,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187663759",
+      "sample_title": "特步 追山 男款减震防滑休闲鞋"
+    },
+    "361童鞋男女童保暖棉鞋2026年冬季新款中大童鞋运动鞋": {
+      "min_price": 72.0,
+      "max_price": 72.0,
+      "avg_price": 72.0,
+      "last_price": 72.0,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187570916",
+      "sample_title": "361° 童鞋男女童保暖棉鞋2026年冬季新款中大童鞋运动鞋"
+    },
+    "艾尚燕精炖燕窝礼盒孕期滋补品40g15瓶13g投料": {
+      "min_price": 499.0,
+      "max_price": 499.0,
+      "avg_price": 499.0,
+      "last_price": 499.0,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187686941",
+      "sample_title": "艾尚燕 精炖燕窝礼盒孕期滋补品40g*15瓶1.3g投料"
+    },
+    "夏娃之秀夏娃秘语男款抗菌透气平角裤任选4条": {
+      "min_price": 7.54,
+      "max_price": 7.54,
+      "avg_price": 7.54,
+      "last_price": 7.54,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187673608",
+      "sample_title": "夏娃之秀 夏娃秘语 男款抗菌透气平角裤 任选4条"
+    },
+    "艾尚燕精炖燕窝礼盒40g30瓶礼品送礼长辈孕妇补品送妈妈": {
+      "min_price": 412.66,
+      "max_price": 412.66,
+      "avg_price": 412.66,
+      "last_price": 412.66,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187686855",
+      "sample_title": "艾尚燕 精炖燕窝礼盒40g*30瓶 礼品送礼长辈 孕妇补品 送妈妈生日礼物"
+    },
+    "维达棉韧抽纸xs码3层100抽60包": {
+      "min_price": 59.9,
+      "max_price": 59.9,
+      "avg_price": 59.9,
+      "last_price": 59.9,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187572555",
+      "sample_title": "维达 棉韧抽纸XS码3层 100抽*60包"
+    },
+    "艾尚燕即食燕窝礼盒45g10瓶无糖送礼长辈孕妇营养补品生": {
+      "min_price": 273.82,
+      "max_price": 273.82,
+      "avg_price": 273.82,
+      "last_price": 273.82,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187686444",
+      "sample_title": "艾尚燕 即食燕窝礼盒45g*10瓶无糖 送礼长辈 孕妇营养补品生日礼物投料2g"
+    },
+    "维达细韧抽纸s码软抽面巾纸擦手纸餐巾纸卫生纸巾细腻柔韧不": {
+      "min_price": 59.9,
+      "max_price": 59.9,
+      "avg_price": 59.9,
+      "last_price": 59.9,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187572591",
+      "sample_title": "维达 细韧抽纸S码 软抽面巾纸擦手纸餐巾纸卫生纸巾 细腻柔韧不掉屑 细韧S码 3层 100抽*60包 整箱装"
+    },
+    "白象汤好喝方便面4口味混装12杯装": {
+      "min_price": 19.9,
+      "max_price": 19.9,
+      "avg_price": 19.9,
+      "last_price": 19.9,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187092042",
+      "sample_title": "白象 汤好喝方便面 4口味混装 12杯装"
+    },
+    "rabcirrusflex轻量p棉徒步棉服qip31": {
+      "min_price": 877.8,
+      "max_price": 877.8,
+      "avg_price": 877.8,
+      "last_price": 877.8,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187666451",
+      "sample_title": "PLUS会员：Rab Cirrus Flex 轻量P棉徒步棉服 QIP-31"
+    },
+    "安踏冠军系列男款加绒保暖连帽针织软壳外套": {
+      "min_price": 215.0,
+      "max_price": 215.0,
+      "avg_price": 215.0,
+      "last_price": 215.0,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187662731",
+      "sample_title": "安踏 冠军系列 男款加绒保暖连帽针织软壳外套"
+    },
+    "misswiss女款直筒垂顺休闲裤kqzt26001a": {
+      "min_price": 64.9,
+      "max_price": 64.9,
+      "avg_price": 64.9,
+      "last_price": 64.9,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187664932",
+      "sample_title": "MISSWISS 女款直筒垂顺休闲裤 KQZT26001A"
+    },
+    "酷态科10号磁吸充电宝电芯10000毫安轻薄无线快充适用": {
+      "min_price": 135.9,
+      "max_price": 135.9,
+      "avg_price": 135.9,
+      "last_price": 135.9,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "186864211",
+      "sample_title": "百亿补贴：酷态科 10号磁吸充电宝电芯10000毫安轻薄无线快充适用苹果18小米"
+    },
+    "实建褚橙2026褚氏农业褚橙一级m号褚时健励志橙新鲜水果": {
+      "min_price": 55.3,
+      "max_price": 55.3,
+      "avg_price": 55.3,
+      "last_price": 55.3,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "186881645",
+      "sample_title": "百亿补贴：实建褚橙 2026褚氏农业褚橙一级M号褚时健励志橙新鲜水果冰糖橙礼盒装10斤"
+    },
+    "酷态科cp26电能块15000毫安时自带线移动电源7号电": {
+      "min_price": 107.9,
+      "max_price": 107.9,
+      "avg_price": 107.9,
+      "last_price": 107.9,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "186884880",
+      "sample_title": "百亿补贴：酷态科 CP26电能块15000毫安时自带线移动电源+7号电池2粒组合套装"
+    },
+    "酷态科cp12磁吸充电宝电芯10000毫安自带线移动电源": {
+      "min_price": 67.3,
+      "max_price": 67.3,
+      "avg_price": 67.3,
+      "last_price": 67.3,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "186999092",
+      "sample_title": "百亿补贴：酷态科 CP12磁吸充电宝电芯10000毫安自带线移动电源适用小米苹果"
+    },
+    "维达棉韧立体美无芯卷纸4层100克30卷共6斤卫生纸卷纸": {
+      "min_price": 23.88,
+      "max_price": 23.88,
+      "avg_price": 23.88,
+      "last_price": 23.88,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "186999337",
+      "sample_title": "百亿补贴、今日必买：维达 棉韧立体美无芯卷纸4层100克30卷共6斤卫生纸卷纸家庭装实惠箱装"
+    },
+    "德青源富硒鲜鸡蛋30枚3斤富硒自有农场源头礼盒装营养早餐": {
+      "min_price": 20.5,
+      "max_price": 20.5,
+      "avg_price": 20.5,
+      "last_price": 20.5,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187180231",
+      "sample_title": "德青源 富硒鲜鸡蛋30枚3斤富硒自有农场源头礼盒装营养早餐团"
+    },
+    "中兴问天7200maxwifi7万兆sfp路由器": {
+      "min_price": 519.0,
+      "max_price": 519.0,
+      "avg_price": 519.0,
+      "last_price": 519.0,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187205899",
+      "sample_title": "中兴 问天7200max WiFi7万兆SFP 路由器"
+    },
+    "维达超韧抽纸3层110抽s码24包厚实婴儿面巾纸餐巾纸卫": {
+      "min_price": 20.93,
+      "max_price": 20.93,
+      "avg_price": 20.93,
+      "last_price": 20.93,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187206101",
+      "sample_title": "维达 超韧抽纸3层110抽S码24包厚实婴儿面巾纸餐巾纸卫生纸家用整箱"
+    },
+    "品胜avs60w更配18duo品胜充电器适用苹果18pr": {
+      "min_price": 46.11,
+      "max_price": 46.11,
+      "avg_price": 46.11,
+      "last_price": 46.11,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187210785",
+      "sample_title": "品胜 AVS 60W更配18/Duo品胜充电器适用苹果18ProMax快充17/16手机"
+    },
+    "华为mate70pro优享版全网智能手机12512": {
+      "min_price": 2969.0,
+      "max_price": 2969.0,
+      "avg_price": 2969.0,
+      "last_price": 2969.0,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187632280",
+      "sample_title": "华为 Mate 70 Pro 优享版全网智能手机 12+512"
+    },
+    "一加155g手机16gb512gb第五代骁龙8至尊版": {
+      "min_price": 3998.97,
+      "max_price": 3998.97,
+      "avg_price": 3998.97,
+      "last_price": 3998.97,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187662240",
+      "sample_title": "国家补贴、PLUS会员：一加 15 5G手机 16GB+512GB 第五代骁龙8至尊版"
+    },
+    "美津浓astrox缓震防滑运动鞋": {
+      "min_price": 222.95,
+      "max_price": 222.95,
+      "avg_price": 222.95,
+      "last_price": 222.95,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187669228",
+      "sample_title": "美津浓 ASTRO X 缓震防滑运动鞋"
+    },
+    "斐乐舒芙蕾男女款防泼水羽绒服": {
+      "min_price": 785.37,
+      "max_price": 785.37,
+      "avg_price": 785.37,
+      "last_price": 785.37,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187662606",
+      "sample_title": "斐乐 舒芙蕾 男女款防泼水羽绒服"
+    },
+    "特步加绒防泼水双层风衣外套": {
+      "min_price": 78.55,
+      "max_price": 78.55,
+      "avg_price": 78.55,
+      "last_price": 78.55,
+      "count": 1,
+      "last_seen": 1796994646,
+      "last_article_id": "187673903",
+      "sample_title": "特步 加绒防泼水双层风衣外套"
     }
   },
   "night_buffer": [],
@@ -39631,5 +39964,5 @@
   "consecutive_failures": 0,
   "last_morning_report_date": "2026-12-11",
   "last_evening_report_date": "2026-12-11",
-  "last_run_at": "2026-12-11T21:00:49+08:00"
+  "last_run_at": "2026-12-11T21:10:46+08:00"
 }
