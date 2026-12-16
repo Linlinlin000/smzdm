@@ -191,21 +191,18 @@ def merge_similar_deals(deals: List[Deal]) -> Tuple[List[Deal], int]:
 
 
 def is_fast_lane_deal(deal: Deal, config: MonitorConfig) -> bool:
-    """Detect rapidly surging '神车' deals so they push immediately without waiting for 15 comments."""
-    # Never let <10 RMB cheap trinkets bypass via fast lane
-    if (
-        config.low_price_threshold > 0
-        and deal.price_value is not None
-        and deal.price_value < config.low_price_threshold
-    ):
+    """Detect rapidly surging '神车' deals so they push immediately without waiting for full comments."""
+    # Never let items below low_price_threshold or min_price_hard_floor bypass via fast lane
+    floor = max(config.low_price_threshold, config.min_price_hard_floor)
+    if floor > 0 and deal.price_value is not None and deal.price_value < floor:
         return False
 
-    if deal.worthy >= 25 and deal.worthy_rate >= 88.0:
+    if deal.worthy >= 40 and deal.worthy_rate >= 90.0:
         return True
-    if deal.collections >= 40 and deal.worthy_rate >= 85.0:
+    if deal.collections >= 60 and deal.worthy_rate >= 88.0:
         return True
     has_super_tag = any(tag in OFFICIAL_SUPER_MARKERS for tag in deal.official_tags)
-    if has_super_tag and deal.worthy >= 15 and deal.worthy_rate >= 85.0:
+    if has_super_tag and deal.worthy >= 25 and deal.worthy_rate >= 88.0:
         return True
     return False
 
@@ -213,17 +210,28 @@ def is_fast_lane_deal(deal: Deal, config: MonitorConfig) -> bool:
 def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
     """Check whether a deal meets the smart tiered 10-min real-time push rules.
 
-    - Custom keyword rules: always qualify once price/exclude/platform/freshness/URL-dedup pass.
-    - Hard min_price_hard_floor (if configured): drop general deals below it.
-    - Tier 1 (< 10 RMB 白菜区): strict mega-bargain gate (comments >= 60 AND worthy_rate >= 90%).
-    - Fast Lane (神车快车道, >= 10 RMB): worthy >= 25 & >= 88%, OR collections >= 40 & >= 85%,
-      OR official 绝对值/历史低价 & worthy >= 15 & >= 85%.
-    - Tier 2 (>= 300 RMB 高价值大件区): (comments >= 8 OR worthy >= 10) AND worthy_rate >= 80%
+    - Custom keyword rules: exempt from site-wide min_price_hard_floor, but must pass
+      the balanced reputation gate: (worthy >= 5 OR comments >= 5) AND worthy_rate >= 75%.
+    - Hard min_price_hard_floor (default 20 RMB): drop general site-wide deals below it.
+    - Tier 1 (< 10 RMB 白菜区, when hard floor < 10): comments >= 60 AND worthy_rate >= 90%.
+    - Fast Lane (神车快车道, >= max(10, hard_floor)): worthy >= 40 & >= 90%, OR collections >= 60 & >= 88%,
+      OR official 绝对值/历史低价 & worthy >= 25 & >= 88%.
+    - Tier 2 (>= 300 RMB 高价值大件区): (comments >= 12 OR worthy >= 15) AND worthy_rate >= 85%
       (stricter in promo_strict_mode).
-    - Tier 3 (10 ~ 299 RMB 常规区): comments >= min_comment_count (default 15) AND worthy_rate >= 75%.
+    - Tier 3 (standard tier): comments >= 25 AND worthy >= 15 AND worthy_rate >= 82%.
     """
     if deal.matched_rules:
-        return True
+        req_rate = config.custom_min_worthy_rate
+        req_worthy = config.custom_min_worthy_count
+        req_comments = config.custom_min_comment_count
+        if req_rate <= 0 and req_worthy <= 0 and req_comments <= 0:
+            return True
+        has_engagement = (
+            (req_worthy <= 0 and req_comments <= 0)
+            or (req_worthy > 0 and deal.worthy >= req_worthy)
+            or (req_comments > 0 and deal.comments >= req_comments)
+        )
+        return has_engagement and deal.worthy_rate >= req_rate
 
     if (
         config.min_price_hard_floor > 0
@@ -232,7 +240,7 @@ def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
     ):
         return False
 
-    # Tier 1: < 10 RMB strict gate
+    # Tier 1: < 10 RMB strict gate (only reached when user lowers min_price_hard_floor below 10)
     if (
         config.low_price_threshold > 0
         and deal.price_value is not None
@@ -242,7 +250,7 @@ def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
         req_rate = max(config.effective_min_worthy_rate, config.low_price_min_worthy_rate)
         return deal.comments >= req_comments and deal.worthy_rate >= req_rate
 
-    # Fast lane: surging hot deals don't wait for 15 comments
+    # Fast lane: surging hot deals don't wait for full comment threshold
     if is_fast_lane_deal(deal, config):
         deal.is_fast_lane = True
         return True
@@ -258,8 +266,10 @@ def passes_quality_gate(deal: Deal, config: MonitorConfig) -> bool:
         min_rate = max(config.effective_min_worthy_rate, config.high_price_min_worthy_rate)
         return deal.worthy_rate >= min_rate and (deal.comments >= min_cmt or deal.worthy >= min_w)
 
-    # Tier 3: standard 10 ~ 299 RMB items
+    # Tier 3: standard items (default 20 ~ 299 RMB)
     if deal.comments < config.effective_min_comment_count:
+        return False
+    if config.effective_min_worthy_count > 0 and deal.worthy < config.effective_min_worthy_count:
         return False
     if deal.worthy_rate < config.effective_min_worthy_rate:
         return False

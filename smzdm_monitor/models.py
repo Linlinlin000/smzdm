@@ -58,17 +58,20 @@ class MonitorConfig:
     platforms: List[str] = field(default_factory=list)  # empty means all platforms
     keyword_rules: List[KeywordRule] = field(default_factory=list)
     block_words: List[str] = field(default_factory=list)
-    min_worthy_rate: float = 75.0
-    min_worthy_count: int = 0
-    min_comment_count: int = 15
+    min_worthy_rate: float = 82.0
+    min_worthy_count: int = 15
+    min_comment_count: int = 25
+    custom_min_worthy_rate: float = 75.0
+    custom_min_worthy_count: int = 5
+    custom_min_comment_count: int = 5
     low_price_threshold: float = 10.0
     low_price_min_comments: int = 60
     low_price_min_worthy_rate: float = 90.0
     high_price_threshold: float = 300.0
-    high_price_min_comments: int = 8
-    high_price_min_worthy: int = 10
-    high_price_min_worthy_rate: float = 80.0
-    min_price_hard_floor: float = 0.0
+    high_price_min_comments: int = 12
+    high_price_min_worthy: int = 15
+    high_price_min_worthy_rate: float = 85.0
+    min_price_hard_floor: float = 20.0
     max_age_hours: int = 6
     digest_limit: int = 12
     morning_digest_limit: int = 18
@@ -88,7 +91,7 @@ class MonitorConfig:
 
     @property
     def effective_min_comment_count(self) -> int:
-        return max(self.min_comment_count, 30) if self.promo_strict_mode else self.min_comment_count
+        return max(self.min_comment_count, 35) if self.promo_strict_mode else self.min_comment_count
 
 
 @dataclass

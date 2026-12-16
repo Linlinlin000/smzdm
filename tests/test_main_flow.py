@@ -191,10 +191,10 @@ class TestMainFlow(unittest.TestCase):
 
             scraper = MagicMock(spec=SmzdmScraper)
             scraper._merge_raw_deal = SmzdmScraper._merge_raw_deal
-            d_kw = _deal("k1", "Apple AirPods 4 主动降噪耳机", 859.0, worthy=3, unworthy=0)
-            d_kw.comments = 2  # Custom keyword hits push even with < 15 comments
-            d_hot = _deal("r1", "罗技 MX Master 3S 无线鼠标", 499.0, worthy=12, unworthy=1)
-            d_hot.comments = 18  # >= 15 comments and >= 75% worthy
+            d_kw = _deal("k1", "Apple AirPods 4 主动降噪耳机", 859.0, worthy=6, unworthy=1)
+            d_kw.comments = 2  # Custom keyword hits push with >=5 worthy & >=75% rate even if <25 comments
+            d_hot = _deal("r1", "罗技 MX Master 3S 无线鼠标", 499.0, worthy=18, unworthy=1)
+            d_hot.comments = 18  # Big-ticket >=300 passes with >=12 comments / >=15 worthy & >=85% rate
             scraper.fetch_site_deals.return_value = ([d_hot], [])
             scraper.fetch_keyword_deals.return_value = ([d_kw], [])
 

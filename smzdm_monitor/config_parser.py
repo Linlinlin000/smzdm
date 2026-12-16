@@ -238,7 +238,17 @@ def parse_issue_config(markdown_body: str) -> MonitorConfig:
             continue
         key, val = m.group(1).strip(), m.group(2).strip()
         try:
-            if "值率" in key:
+            if "自定义" in key and "值率" in key:
+                num = float(val.replace("%", "").strip())
+                if 0 <= num <= 100:
+                    cfg.custom_min_worthy_rate = num
+                else:
+                    cfg.parse_warnings.append(f"自定义最低值率超出范围(0-100): {val}")
+            elif "自定义" in key and "值数" in key:
+                cfg.custom_min_worthy_count = max(0, int(val))
+            elif "自定义" in key and "评论" in key:
+                cfg.custom_min_comment_count = max(0, int(val))
+            elif "值率" in key:
                 num = float(val.replace("%", "").strip())
                 if 0 <= num <= 100:
                     cfg.min_worthy_rate = num
@@ -249,11 +259,14 @@ def parse_issue_config(markdown_body: str) -> MonitorConfig:
             elif "评论" in key:
                 cfg.min_comment_count = max(0, int(val))
             elif "最低价格" in key or "低价过滤" in key:
-                price_num = re.search(r"(\d+(?:\.\d+)?)", val)
-                if price_num:
-                    cfg.min_price_hard_floor = max(0.0, float(price_num.group(1)))
+                if val.lower() in ("关闭", "无", "none", "off"):
+                    cfg.min_price_hard_floor = 0.0
                 else:
-                    cfg.parse_warnings.append(f"最低价格格式错误: {val}")
+                    price_num = re.search(r"(\d+(?:\.\d+)?)", val)
+                    if price_num:
+                        cfg.min_price_hard_floor = max(0.0, float(price_num.group(1)))
+                    else:
+                        cfg.parse_warnings.append(f"最低价格格式错误: {val}")
             elif "时效" in key or "小时内" in key:
                 hours_num = re.search(r"(\d+)", val)
                 if hours_num:

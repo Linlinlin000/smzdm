@@ -687,7 +687,7 @@ class SmzdmScraper:
             logger.error("所有全站数据源均抓取失败: %s", "; ".join(errors))
         return list(collected.values()), errors
 
-    def fetch_keyword_deals(self, rules: List[KeywordRule], max_queries: int = 30) -> Tuple[List[Deal], List[str]]:
+    def fetch_keyword_deals(self, rules: List[KeywordRule], max_queries: int = 60) -> Tuple[List[Deal], List[str]]:
         """Actively search SMZDM for each custom product keyword rule."""
         queries: List[str] = []
         for rule in rules:
@@ -704,7 +704,7 @@ class SmzdmScraper:
 
         for idx, query in enumerate(queries):
             if idx > 0 and self.delay_seconds > 0:
-                time.sleep(self.delay_seconds)
+                time.sleep(min(self.delay_seconds, 0.8))
             fetched = False
             try:
                 batch = self.fetch_wxapp_list(keyword=query, order="time", day="1", limit=20)

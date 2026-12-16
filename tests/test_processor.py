@@ -127,29 +127,61 @@ class TestProcessor(unittest.TestCase):
             self.assertEqual([d.article_id for d in res.digest_deals], ["2"])
             self.assertEqual([d.article_id for d in res.high_priority_deals], ["2"])
 
-    def test_comment_15_and_worthy_rate_gate(self) -> None:
+    def test_comment_worthy_and_rate_standard_gate(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = StateStore(Path(tmp) / "state.json")
-            cfg = MonitorConfig(categories=["电脑数码"], min_worthy_rate=75.0, min_comment_count=15)
+            cfg = MonitorConfig(
+                categories=["电脑数码"],
+                min_worthy_rate=82.0,
+                min_worthy_count=15,
+                min_comment_count=25,
+                min_price_hard_floor=20.0,
+            )
             deals = [
                 _make_deal("c0", "0评0值精选冷门货", 99.0, worthy=0, unworthy=0, comments=0, official_tags=["精选"]),
-                _make_deal("c1", "评论不足15条", 99.0, worthy=8, unworthy=0, comments=14),
-                _make_deal("c2", "评论超15但全在骂不值(差评)", 99.0, worthy=3, unworthy=12, comments=25),
-                _make_deal("c3", "评论>=15且值率>=75%(哪怕值数仅6)", 199.0, worthy=6, unworthy=1, comments=16),
+                _make_deal("c1", "评论不足25条", 99.0, worthy=20, unworthy=1, comments=24),
+                _make_deal("c2", "值数不足15条", 99.0, worthy=14, unworthy=1, comments=30),
+                _make_deal("c3", "评论值数够但值率不足82%", 99.0, worthy=20, unworthy=8, comments=30),
+                _make_deal("c4", "评论>=25且值数>=15且值率>=82%", 199.0, worthy=18, unworthy=2, comments=26),
             ]
             res = process_deals(deals, cfg, state)
-            self.assertEqual([d.article_id for d in res.digest_deals], ["c3"])
+            self.assertEqual([d.article_id for d in res.digest_deals], ["c4"])
+
+    def test_custom_rule_balanced_reputation_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = StateStore(Path(tmp) / "state.json")
+            rule, _ = parse_keyword_rule("- 浴霸 | 200-300")
+            assert rule is not None
+            cfg = MonitorConfig(
+                categories=["家居家装"],
+                keyword_rules=[rule],
+                custom_min_worthy_rate=75.0,
+                custom_min_worthy_count=5,
+                custom_min_comment_count=5,
+                min_price_hard_floor=20.0,
+            )
+            deals = [
+                _make_deal("k0", "0互动水贴风暖浴霸", 259.0, category="家居家装", worthy=0, unworthy=0, comments=0),
+                _make_deal("k1", "互动太少风暖浴霸", 259.0, category="家居家装", worthy=3, unworthy=0, comments=2),
+                _make_deal("k2", "差评风暖浴霸", 259.0, category="家居家装", worthy=5, unworthy=5, comments=12),
+                _make_deal("k3", "奥普 暖风机风暖浴霸 QDP6020", 249.0, category="家居家装", worthy=6, unworthy=1, comments=2),
+                _make_deal("k4", "松下 集成吊顶风暖浴霸 FV-JDBN", 269.0, category="家居家装", worthy=4, unworthy=1, comments=6),
+            ]
+            res = process_deals(deals, cfg, state)
+            self.assertEqual(sorted(d.article_id for d in res.digest_deals), ["k3", "k4"])
 
     def test_fast_lane_and_big_ticket_tiered_gates(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = StateStore(Path(tmp) / "state.json")
-            cfg = MonitorConfig(categories=["家用电器", "电脑数码"], min_worthy_rate=75.0, min_comment_count=15)
-            d_fast = _make_deal("f1", "酷态科 65W 氮化镓充电器", 49.9, category="电脑数码", worthy=28, unworthy=2, comments=6)
-            d_big = _make_deal("b1", "科沃斯 扫地机器人 X8", 2999.0, category="家用电器", worthy=6, unworthy=1, comments=9)
-            d_mid_cold = _make_deal("m1", "普通鼠标", 99.0, category="电脑数码", worthy=6, unworthy=1, comments=9)
-            d_cheap_fast = _make_deal("cf1", "5元小配件", 5.0, category="电脑数码", worthy=30, unworthy=1, comments=10)
+            cfg = MonitorConfig(categories=["家用电器", "电脑数码"])
+            d_fast = _make_deal("f1", "酷态科 65W 氮化镓充电器", 49.9, category="电脑数码", worthy=45, unworthy=3, comments=8)
+            d_old_fast = _make_deal("f0", "不够新快车道的充电器", 49.9, category="电脑数码", worthy=28, unworthy=2, comments=8)
+            d_big = _make_deal("b1", "科沃斯 扫地机器人 X8", 2999.0, category="家用电器", worthy=16, unworthy=2, comments=9)
+            d_big_low = _make_deal("b0", "大件但值率不足85%", 2999.0, category="家用电器", worthy=16, unworthy=4, comments=15)
+            d_mid_cold = _make_deal("m1", "普通鼠标", 99.0, category="电脑数码", worthy=10, unworthy=1, comments=15)
+            d_cheap_fast = _make_deal("cf1", "15元小配件(低于20元硬底线)", 15.0, category="电脑数码", worthy=60, unworthy=1, comments=40)
 
-            res = process_deals([d_fast, d_big, d_mid_cold, d_cheap_fast], cfg, state)
+            res = process_deals([d_fast, d_old_fast, d_big, d_big_low, d_mid_cold, d_cheap_fast], cfg, state)
             ids = [d.article_id for d in res.digest_deals]
             self.assertEqual(sorted(ids), ["b1", "f1"])
             fast_item = next(d for d in res.digest_deals if d.article_id == "f1")
@@ -181,22 +213,28 @@ class TestProcessor(unittest.TestCase):
     def test_low_price_under_10_rmb_stricter_gate_and_hard_floor(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = StateStore(Path(tmp) / "state.json")
-            cfg = MonitorConfig(categories=["日用百货"], min_worthy_rate=75.0, min_comment_count=15)
+            # Default 20 RMB hard floor blocks all general deals < 20 RMB
+            cfg_default = MonitorConfig(categories=["日用百货"])
             deals = [
-                _make_deal("lp1", "9.9元普通纸巾", 9.9, category="日用百货", worthy=20, unworthy=1, comments=25),  # blocked (<60 comments)
-                _make_deal("lp2", "5.9元差评小零食", 5.9, category="日用百货", worthy=40, unworthy=15, comments=80),  # blocked (<90% rate)
-                _make_deal("lp3", "1.9元全网神车抽纸", 1.9, category="日用百货", worthy=95, unworthy=5, comments=90),  # passes (>=60 cmt & >=90%)
-                _make_deal("np1", "19.9元正常商品", 19.9, category="日用百货", worthy=12, unworthy=1, comments=16),  # passes normal gate
+                _make_deal("lp1", "9.9元普通纸巾", 9.9, category="日用百货", worthy=20, unworthy=1, comments=25),
+                _make_deal("lp2", "5.9元差评小零食", 5.9, category="日用百货", worthy=40, unworthy=15, comments=80),
+                _make_deal("lp3", "1.9元全网神车抽纸", 1.9, category="日用百货", worthy=95, unworthy=5, comments=90),
+                _make_deal("np1", "19.9元低于20元底线", 19.9, category="日用百货", worthy=25, unworthy=1, comments=30),
+                _make_deal("np2", "29.9元达标商品", 29.9, category="日用百货", worthy=20, unworthy=1, comments=28),
             ]
-            res = process_deals(deals, cfg, state)
-            self.assertEqual(sorted(d.article_id for d in res.digest_deals), ["lp3", "np1"])
+            res_default = process_deals(deals, cfg_default, state)
+            self.assertEqual([d.article_id for d in res_default.digest_deals], ["np2"])
 
-            # Optional hard floor blocks even mega-bargains under 10 RMB
-            cfg_hard = MonitorConfig(
-                categories=["日用百货"], min_worthy_rate=75.0, min_comment_count=15, min_price_hard_floor=10.0
+            # When hard floor is disabled (0), <10 RMB still requires >=60 comments & >=90% worthy rate
+            cfg_no_floor = MonitorConfig(
+                categories=["日用百货"],
+                min_worthy_rate=75.0,
+                min_worthy_count=10,
+                min_comment_count=15,
+                min_price_hard_floor=0.0,
             )
-            res_hard = process_deals(deals, cfg_hard, state)
-            self.assertEqual([d.article_id for d in res_hard.digest_deals], ["np1"])
+            res_no_floor = process_deals(deals, cfg_no_floor, state)
+            self.assertEqual(sorted(d.article_id for d in res_no_floor.digest_deals), ["lp3", "np1", "np2"])
 
     def test_mac_mini_m6_rule_under_4300(self) -> None:
         rule, err = parse_keyword_rule(
